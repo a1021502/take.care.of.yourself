@@ -32,8 +32,10 @@ function findBrowser() {
     process.env.CHROME_PATH,
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
     '/usr/bin/chromium',
-    '/usr/bin/google-chrome'
+    '/usr/bin/chromium-browser'
   ].filter(Boolean);
   return candidates.find((p) => fs.existsSync(p)) || null;
 }
@@ -59,18 +61,30 @@ function startStaticServer() {
   });
 }
 
-async function waitForDebuggerUrl(port, timeoutMs = 12000) {
+async function waitForDebuggerUrl(port, timeoutMs = 25000, getDiag = () => '') {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     try {
       const r = await fetch(`http://127.0.0.1:${port}/json/list`);
-      const list = await r.json();
-      const page = list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
-      if (page) return page.webSocketDebuggerUrl;
+      if (r.ok) {
+        const list = await r.json();
+        const page = list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
+        if (page) return page.webSocketDebuggerUrl;
+        if (Array.isArray(list) && list.length === 0) {
+          try {
+            const cr = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' });
+            if (cr.ok) {
+              const created = await cr.json();
+              if (created && created.webSocketDebuggerUrl) return created.webSocketDebuggerUrl;
+            }
+          } catch (e) {}
+        }
+      }
     } catch (e) {}
-    await new Promise((r) => setTimeout(r, 150));
+    await new Promise((r) => setTimeout(r, 180));
   }
-  throw new Error('Timed out waiting for headless browser CDP');
+  const extra = getDiag();
+  throw new Error(`Timed out waiting for headless browser CDP (${browserBin})${extra ? `\n${extra}` : ''}`);
 }
 
 class CDP {
@@ -126,21 +140,37 @@ if (!browserBin) {
 
 const { server, port, missingLocalPaths } = await startStaticServer();
 const debugPort = 9222 + Math.floor(Math.random() * 500);
-const userDataDir = path.join(process.env.TEMP || '/tmp', `safe-qa-${Date.now()}`);
+const userDataDir = path.join(process.env.TEMP || process.env.TMPDIR || '/tmp', `safe-qa-${Date.now()}`);
+fs.mkdirSync(userDataDir, { recursive: true });
 const launchArgs = [
   '--headless=new',
   '--disable-gpu',
   '--no-first-run',
   '--no-default-browser-check',
+  '--disable-extensions',
+  '--disable-background-networking',
+  '--disable-crash-reporter',
+  '--disable-breakpad',
+  '--mute-audio',
+  '--remote-debugging-address=127.0.0.1',
   `--remote-debugging-port=${debugPort}`,
+  '--remote-allow-origins=*',
   `--user-data-dir=${userDataDir}`,
-  ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
+  ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] : []),
   'about:blank'
 ];
-const proc = spawn(browserBin, launchArgs, { stdio: 'ignore' });
+const stderrChunks = [];
+let exitInfo = '';
+const proc = spawn(browserBin, launchArgs, { stdio: ['ignore', 'ignore', 'pipe'] });
+proc.stderr?.on('data', (chunk) => {
+  if (stderrChunks.length < 40) stderrChunks.push(String(chunk));
+});
+proc.on('exit', (code, sig) => {
+  exitInfo = `Browser exited early (code=${code}, signal=${sig})`;
+});
 
 try {
-  const wsUrl = await waitForDebuggerUrl(debugPort);
+  const wsUrl = await waitForDebuggerUrl(debugPort, 25000, () => [exitInfo, stderrChunks.join('').slice(-800)].filter(Boolean).join('\n'));
   const ws = new WebSocket(wsUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   const cdp = new CDP(ws);
