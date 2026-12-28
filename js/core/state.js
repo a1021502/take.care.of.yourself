@@ -3,13 +3,16 @@
  * Kept in one place so feature modules share the same state without duplicating it.
  */
 
-// 狀態變數
-let favorites = SafeStorage.getJSON('safeSpaceFavs', []);
+// 狀態變數（加上陣列與布林防禦，避免損毀備份卡死啟動流程）
+const _rawFavs = SafeStorage.getJSON('safeSpaceFavs', []);
+let favorites = Array.isArray(_rawFavs) ? _rawFavs.filter((x) => typeof x === 'string') : [];
 let userNickname = SafeStorage.getText('safeSpaceName', '');
-let isMusicOn = SafeStorage.getJSON('safeSpaceMusicOn', true);
-let isSfxOn = SafeStorage.getJSON('safeSpaceSfxOn', true);
-let isPetActive = SafeStorage.getJSON('safeSpacePetActive', true);
-let isDarkMode = SafeStorage.getJSON('safeSpaceDarkMode', false);
+let isMusicOn = Boolean(SafeStorage.getJSON('safeSpaceMusicOn', true));
+let isSfxOn = Boolean(SafeStorage.getJSON('safeSpaceSfxOn', true));
+let isPetActive = Boolean(SafeStorage.getJSON('safeSpacePetActive', true));
+let isDarkMode = Boolean(SafeStorage.getJSON('safeSpaceDarkMode', false));
+let isCalmMode = Boolean(SafeStorage.getJSON('safeSpaceCalmMode', false));
+let isSkipSplash = Boolean(SafeStorage.getJSON('safeSpaceSkipSplash', false));
 
 let selectedMoods = new Set();
 let isFavFilterActive = false;
@@ -31,3 +34,5 @@ const musicToggle = document.getElementById('setting-music-toggle');
 const sfxToggle = document.getElementById('setting-sfx-toggle');
 const petToggle = document.getElementById('setting-pet-toggle');
 const darkToggle = document.getElementById('setting-dark-toggle');
+const calmToggle = document.getElementById('setting-calm-toggle');
+const skipSplashToggle = document.getElementById('setting-skip-splash-toggle');

@@ -1,0 +1,342 @@
+/*
+ * Safe Space - Feature: Worry Jar (v3.0 10x Apothecary Celestial Vault & Courage Wall)
+ * Scoped strictly under .wj-app. Zero color emoji.
+ */
+
+.wj-app {
+    --wj-ink: #5C5552;
+    --wj-sub: #66605C;
+    --wj-surface: #FFFFFF;
+    --wj-surface-soft: #F7F3EC;
+    --wj-border: rgba(92, 85, 82, 0.13);
+    --wj-accent: #4E6E44;
+    --wj-accent-soft: rgba(78, 110, 68, 0.14);
+    --wj-warm: #A94735;
+    --wj-gold: #8F6A22;
+    --wj-mist: #4C6B7A;
+
+    width: 100%;
+    max-width: 580px;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    color: var(--wj-ink);
+    box-sizing: border-box;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body.dark-mode .wj-app {
+    --wj-ink: #EDE8E4;
+    --wj-sub: #AEA6A0;
+    --wj-surface: #383533;
+    --wj-surface-soft: #2E2B29;
+    --wj-border: rgba(255, 255, 255, 0.12);
+    --wj-accent: #9BC58B;
+    --wj-accent-soft: rgba(155, 197, 139, 0.18);
+    --wj-warm: #F2A799;
+    --wj-gold: #E8C185;
+    --wj-mist: #9AC0D1;
+}
+
+/* Top Shelf & Status Bar */
+.wj-topbar {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 2px 5px;
+}
+.wj-shelf-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+.wj-jar-tab {
+    padding: 6px 5px;
+    border-radius: 13px;
+    border: 1.5px solid var(--wj-border);
+    background: var(--wj-surface);
+    color: var(--wj-sub);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.18s;
+}
+.wj-jar-tab.active {
+    background: var(--wj-accent-soft);
+    border-color: var(--wj-accent);
+    color: var(--wj-accent);
+}
+.wj-tab-cnt {
+    font-size: 0.63rem;
+    padding: 1px 5px;
+    border-radius: 99px;
+    background: var(--wj-surface-soft);
+    color: var(--wj-ink);
+}
+
+.wj-ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.wj-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1.5px solid var(--wj-border);
+    background: var(--wj-surface);
+    color: var(--wj-ink);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+}
+.wj-btn:active { transform: scale(0.95); }
+.wj-btn.primary {
+    background: var(--wj-accent);
+    border-color: var(--wj-accent);
+    color: #FFFFFF;
+}
+body.dark-mode .wj-btn.primary { color: #20251E; }
+
+/* Central Physics Apothecary Jar Stage */
+.wj-jar-stage {
+    flex: 1 1 auto;
+    min-height: 195px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 22px;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 251, 240, 0.7), rgba(240, 232, 218, 0.35));
+    border: 1px solid var(--wj-border);
+}
+body.dark-mode .wj-jar-stage {
+    background: radial-gradient(circle at 50% 42%, rgba(56, 51, 46, 0.8), rgba(34, 31, 29, 0.85));
+}
+
+.wj-jar-canvas {
+    width: 100%;
+    height: 100%;
+    max-width: 440px;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+}
+.wj-jar-canvas:active { cursor: grabbing; }
+
+.wj-seal-banner {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--wj-surface);
+    border: 1.5px solid var(--wj-accent);
+    border-radius: 14px;
+    padding: 4px 12px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: var(--wj-ink);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    line-height: 1.35;
+    max-width: 94%;
+    z-index: 5;
+}
+
+/* Manual 3-Step Interactive Origami Ritual Overlay */
+.wj-fold-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(252, 250, 247, 0.9);
+    backdrop-filter: blur(6px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 18;
+    padding: 16px;
+}
+body.dark-mode .wj-fold-overlay { background: rgba(44, 41, 39, 0.9); }
+.wj-fold-overlay.show { display: flex; }
+
+.wj-fold-paper {
+    width: 215px;
+    height: 122px;
+    background: #FFFDF8;
+    border: 2px solid var(--wj-ink);
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #5C5552;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+}
+.wj-fold-paper.step1 { transform: perspective(500px) rotateX(38deg) scaleY(0.56) rotate(5deg); background: var(--fold-col, #EBF2EA); }
+.wj-fold-paper.step2 { transform: perspective(500px) rotateY(42deg) scale(0.46) rotate(32deg); border-radius: 26px; background: var(--fold-col, #CFE3C8); color: transparent; }
+.wj-fold-paper.step3 { transform: translateY(85px) scale(0.16) rotate(180deg); opacity: 0; color: transparent; }
+
+/* Bottom Composer Dock */
+.wj-dock {
+    flex: 0 0 auto;
+    background: var(--wj-surface);
+    border: 1.5px solid var(--wj-border);
+    border-radius: 19px;
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.wj-opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.wj-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.wj-w-pill {
+    min-height: 28px;
+    padding: 5px 9px;
+    border-radius: 99px;
+    border: 1.5px solid var(--wj-border);
+    background: var(--wj-surface-soft);
+    color: var(--wj-sub);
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.wj-w-pill.active {
+    border-color: var(--w-col, var(--wj-accent));
+    color: var(--w-col, var(--wj-accent));
+    background: var(--wj-surface);
+}
+body.dark-mode .wj-w-pill.active {
+    border-color: var(--wj-accent);
+    color: #EDE8E4;
+    background: rgba(155, 197, 139, 0.22);
+}
+
+.wj-input-row {
+    display: flex;
+    gap: 6px;
+}
+.wj-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 12px;
+    border-radius: 13px;
+    border: 1.5px solid var(--wj-border);
+    background: var(--wj-surface-soft);
+    color: var(--wj-ink);
+    font-family: inherit;
+    font-size: 0.84rem;
+    outline: none;
+}
+.wj-input:focus { border-color: var(--wj-accent); }
+
+/* Modals */
+.wj-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 41, 39, 0.58);
+    backdrop-filter: blur(6px);
+    z-index: 30;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+.wj-modal.open { display: flex; }
+.wj-modal-card {
+    width: 100%;
+    max-width: 390px;
+    max-height: 88%;
+    background: var(--wj-surface);
+    border: 1.5px solid var(--wj-border);
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    overflow-y: auto;
+}
+.wj-time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+.wj-time-opt {
+    padding: 8px 7px;
+    border-radius: 12px;
+    border: 1.5px solid var(--wj-border);
+    background: var(--wj-surface-soft);
+    color: var(--wj-ink);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.wj-time-opt.active {
+    border-color: var(--wj-accent);
+    background: var(--wj-accent-soft);
+    color: var(--wj-accent);
+}
+
+/* Courage Medal Wall */
+.wj-donut-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--wj-surface-soft);
+    border-radius: 16px;
+    padding: 12px;
+}
+.wj-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 185px;
+    overflow-y: auto;
+}
+.wj-hist-item {
+    background: var(--wj-surface-soft);
+    border: 1px solid var(--wj-border);
+    border-radius: 11px;
+    padding: 7px 10px;
+    font-size: 0.76rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}

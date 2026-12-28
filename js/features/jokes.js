@@ -1,1528 +1,1191 @@
 /*
- * Safe Space — 笑友聊天 / 笑話模組 v10.0
- *
- * UX:
- * 1. 左右滑選擇笑友
- * 2. 喜歡 → 配對成功
- * 3. 進入手機聊天室
- * 4. 笑友先自我介紹並邀請玩急轉彎
- * 5. 使用者從選項中選擇回覆；riddle 另提供自由輸入
- * 6. riddle 選項不直接放答案，避免變成考試
- * 7. 使用者送出後由笑友先公布答案；使用者回覆後才補上解釋與後續台詞
- * 8. dialogue / one_liner / story 直接以聊天形式講笑話
- * 9. 笑友公布答案或包袱後詢問感受
- *
- * 兼容：
- * - 目前舊版 index.html 的 const renderers {}
- * - Stage 1–3 的 feature-registry.js
+ * Safe Space - Feature: Jokes & Brain Teasers (20x Swipe Deck, 10x Intricate Buddy SVGs & Native Bilingual Edition)
+ * - 10x multi-layered hand-drawn SVG portraits for all 5 Comedy Buddies (gradients, scarves, plaid deerstalker, melting butter, stage mic, studio headphones!)
+ * - Integrated Tinder-style Left/Right Swipe Buddy Match Deck + List View toggle
+ * - Full 100% Bilingual (zh-TW + native English puns/riddles/banter from jokes-bank.json)
+ * - Smile Coins + Tea-House Snacks + Reverse Joke Rating Minigame + Combo Streaks + Custom SVG Stickers + Screen FX
  */
-(function () {
-    'use strict';
 
-    const DB = window.SAFE_SPACE_JOKES_DB;
-    if (!DB) {
-        console.error('[Safe Space] jokes-data.js 尚未載入。');
+renderers.renderJokes = (container) => {
+    const dataBank = window.SafeData && window.SafeData.get('jokes');
+    if (!dataBank) {
+        if (window.SafeData) {
+            window.SafeData.load('jokes', './js/data/jokes-bank.json')
+                .then(() => renderers.renderJokes(container))
+                .catch(() => {});
+        }
         return;
     }
 
-    const FRIENDS = Array.isArray(DB.friends) ? DB.friends : [];
-    const JOKES = Array.isArray(DB.jokes) ? DB.jokes : [];
+    const FAV_KEY = 'safeSpaceJokesFavs';
+    const PROG_KEY = 'safeSpaceJokesProgress';
+    const COIN_KEY = 'safeSpaceSmileCoins';
+    const ico = (name, size = 14) => window.SafeUI.ico(name, size);
+    const isEn = () => Boolean(window.SafeI18n && window.SafeI18n.isEn());
+    const L = window.SafeUI.L;
 
-    const FALLBACK_REPLIES = [
-        '好啊，你出題！',
-        '來吧，我準備好了 😂',
-        '我今天可以接受一點冷笑話。'
+    const bName = (b) => (isEn() && b.nameEn ? b.nameEn : b.name);
+    const bRole = (b) => (isEn() && b.roleEn ? b.roleEn : b.role);
+    const bStatus = (b) => (isEn() && b.statusEn ? b.statusEn : b.status);
+    const bGreeting = (b) => (isEn() && b.greetingEn ? b.greetingEn : b.greeting);
+    const bStickerReplies = (b) => (isEn() && b.stickerRepliesEn ? b.stickerRepliesEn : b.stickerReplies);
+    const bJokes = (b) => (isEn() && Array.isArray(b.jokesEn) && b.jokesEn.length ? b.jokesEn : b.jokes);
+    const bTags = (b) => (isEn() && Array.isArray(b.tagsEn) ? b.tagsEn : (b.tags || []));
+    const bPromptQ = (b) => (isEn() && b.promptQEn ? b.promptQEn : (b.promptQ || L('我的小檔案', 'About Me')));
+    const bPromptA = (b) => (isEn() && b.promptAEn ? b.promptAEn : (b.promptA || bStatus(b)));
+
+    const CATEGORIES = [
+        { id: 'all', zh: '全部笑友', en: 'All' },
+        { id: 'cold_pun', zh: '極地冷笑話', en: 'Cold Puns' },
+        { id: 'brain_teaser', zh: '腦筋急轉彎', en: 'Riddles' },
+        { id: 'cozy_humor', zh: '軟爛療癒', en: 'Cozy Wit' },
+        { id: 'manzai', zh: '漫才雙人組', en: 'Banter Duos' },
+        { id: 'late_trivia', zh: '深夜冷知識', en: 'Night Trivia' }
     ];
-
-    const REACTION_BY_STYLE = {
-        '冷面型': [
-            '你這個答案……很有自己的風格。',
-            '嗯，我有感受到你的冷靜。',
-            '很好，先把期待放低一點，等等就不會失望。'
-        ],
-        '諧音型': [
-            '這個答案很有「梗」喔。',
-            '你差一點就猜到我的笑點了。',
-            '放心，真正的梗現在才要出來。'
-        ],
-        '動物型': [
-            '你這個回答讓我忍不住想幫你加一個小尾巴。',
-            '我覺得這個答案很可愛。',
-            '先收藏起來，等一下笑話比較重要。'
-        ],
-        '食物型': [
-            '這個答案先放旁邊，我們先上菜。',
-            '有料喔，但還沒到主菜。',
-            '不管你選什麼，我這邊都已經切好下一塊了。'
-        ],
-        '校園型': [
-            '這題沒有計分，放心。',
-            '答題卡先不用緊張。',
-            '老師不在，我們可以亂猜。'
-        ],
-        '反轉型': [
-            '你以為你猜的是答案，其實你只是走進我設的門。',
-            '很好，你已經開始懷疑這題了。',
-            '不要相信直覺——但也不要太相信我。'
-        ],
-        '科技型': [
-            '系統已收到你的答案。',
-            '正在分析……分析結果：可以繼續笑。',
-            '你的回覆成功通過娛樂性測試。'
-        ],
-        '荒謬型': [
-            '這個答案居然合理到有點不合理。',
-            '我欣賞你的腦洞，但我的更大。',
-            '很好，世界又朝著奇怪的方向前進了一步。'
-        ],
-        '溫柔型': [
-            '這個答案很好呀，沒有答錯這回事。',
-            '謝謝你認真陪我玩。',
-            '我們不用急，笑話慢慢來就好。'
-        ],
-        '短梗型': [
-            '收到。',
-            '可以。',
-            '很好，來了。'
-        ],
-        '生活擬人型': [
-            '這回答可以先放在桌上。',
-            '我覺得這個答案有生活感。',
-            '來，下一頁繼續。'
-        ],
-        '長篇純笑話': [
-            '不用急，故事講慢一點才有味道。',
-            '我先確認一下：你現在還在聽嗎？😂',
-            '這題沒有標準答案，只有我的故事。'
-        ]
+    const catLabel = (catId) => {
+        const c = CATEGORIES.find(x => x.id === catId);
+        return c ? L(c.zh, c.en) : L('笑友', 'Buddy');
     };
 
-    function escapeHTML(value) {
-        return String(value ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
-    }
+    const VERIFIED_BADGE_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.4l2.2 2.1 3.1-.3.9 3 2.8 1.4-.9 3 .9 3-2.8 1.4-.9 3-3.1-.3L12 21.6l-2.2-2.1-3.1.3-.9-3-2.8-1.4.9-3-.9-3 2.8-1.4.9-3 3.1.3Z" fill="#7A9F6E"/><path d="M8.4 12.2l2.3 2.4 5-5.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-    function randomItem(list) {
-        return list[Math.floor(Math.random() * list.length)];
-    }
+    // Full-Bleed Atmospheric Studio Scene SVGs behind each Dating Card portrait
+    const { buildScenicBackdrop, getBuddyAvatar, STICKERS, TEA_SNACKS } = window.SafeJokesArt || {};
 
-    function shuffle(list) {
-        const copy = [...list];
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
+    const REVERSE_JOKES = dataBank.reverseJokes;
+    const BUDDIES = dataBank.buddies;
+
+    let state = {
+        view: 'lobby', // lobby | chat | favs
+        lobbyMode: 'swipe', // swipe | list
+        catFilter: 'all',
+        deckIndex: 0,
+        cardSlide: 0, // 0: portrait | 1: prompt & treat | 2: sample joke preview
+        buddy: null,
+        currentJoke: null,
+        jokePhase: 'idle',
+        combo: 0,
+        coins: SafeStorage.getJSON(COIN_KEY, 6),
+        drawer: null,
+        roomTemp: 26,
+        favs: SafeStorage.getJSON(FAV_KEY, []),
+        progress: SafeStorage.getJSON(PROG_KEY, {})
+    };
+
+    const getFilteredBuddies = () => {
+        if (state.catFilter === 'all') return BUDDIES;
+        const list = BUDDIES.filter(b => b.category === state.catFilter);
+        return list.length ? list : BUDDIES;
+    };
+
+    let timerPool = window.createScopedTimerPool();
+    let chatAmbRaf = null;
+    let ambVisHandler = null;
+    const rewardedJokeUids = new Set();
+    const schedule = (fn, ms) => timerPool.after(fn, ms);
+    const clearAllTimers = () => {
+        timerPool.clearAll();
+        timerPool = window.createScopedTimerPool();
+        if (chatAmbRaf) { cancelAnimationFrame(chatAmbRaf); chatAmbRaf = null; }
+        if (ambVisHandler) { document.removeEventListener('visibilitychange', ambVisHandler); ambVisHandler = null; }
+    };
+
+    const DUO_PARTNERS = {
+        manzai: {
+            a: ['抹茶（裝傻擔當）', 'Matcha (Goofball)'],
+            b: ['紅豆（吐槽擔當）', 'RedBean (Roaster)'],
+            danmakuZh: ['紅豆神吐槽！', '抹茶冷靜！', '宇治金時滿分', '哈哈哈太鬧了'],
+            danmakuEn: ['ROASTED!', 'Calm down Matcha!', 'Uji Duo 10/10', 'Haha too real!']
+        },
+        sesame_peanut: {
+            a: ['黑芝麻（裝傻擔當）', 'Sesame (Goofball)'],
+            b: ['花生醬（吐槽擔當）', 'Peanut (Roaster)'],
+            danmakuZh: ['花生神補刀！', '芝麻別再裝傻啦', '湯圓派對滿分', '香濃爆擊！'],
+            danmakuEn: ['Crunchy roast!', 'Classic Sesame!', 'Nutty duo 10/10', 'Too smooth!']
+        },
+        coffee_milk: {
+            a: ['濃縮咖啡（裝傻擔當）', 'Espresso (Goofball)'],
+            b: ['溫鮮奶（吐槽擔當）', 'Warm Milk (Roaster)'],
+            danmakuZh: ['拿鐵拉花滿分！', '濃縮別太嗨！', '溫鮮奶神收尾', '醒腦又好笑'],
+            danmakuEn: ['Extra shot!', 'Smooth foam save!', 'Latte banter 10/10', 'Wide awake now!']
+        },
+        taro_yam: {
+            a: ['芋圓（裝傻擔當）', 'Taro (Goofball)'],
+            b: ['地瓜圓（吐槽擔當）', 'Sweet Potato (Roaster)'],
+            danmakuZh: ['地瓜圓神吐槽！', '芋圓太軟Q了', '九份雙圓滿分', '甜湯神默契'],
+            danmakuEn: ['Bouncy punchline!', 'Sweet Potato strikes!', 'Chewy duo 10/10', 'Golden banter!']
         }
-        return copy;
-    }
+    };
+    const getDuoMeta = (b, subSender) => {
+        if (!b || !b.isGroup) return { avId: b ? b.id : 'ice', sender: b ? bName(b) : '' };
+        const isRoaster = subSender === 'redbean';
+        const info = DUO_PARTNERS[b.id] || DUO_PARTNERS.manzai;
+        const avId = b.id === 'manzai' ? (isRoaster ? 'redbean_sub' : 'matcha_sub') : b.id;
+        return { avId, sender: L(isRoaster ? info.b[0] : info.a[0], isRoaster ? info.b[1] : info.a[1]) };
+    };
 
-    function vibrate(pattern = 30) {
-        try {
-            if (navigator.vibrate) navigator.vibrate(pattern);
-        } catch (_) {}
-    }
+    const bounceHeaderAvatar = () => {
+        const av = container.querySelector('#jk-head-av');
+        if (!av) return;
+        av.classList.remove('bounce');
+        void av.offsetWidth;
+        av.classList.add('bounce');
+    };
 
-    function playUiSound(kind) {
-        // 兼容未來的共用音效服務；現在沒有也不會報錯。
-        try {
-            if (window.SafeSpaceAudio && typeof window.SafeSpaceAudio.play === 'function') {
-                window.SafeSpaceAudio.play(kind);
+    const startChatAmbienceCanvas = (buddy) => {
+        if (chatAmbRaf) { cancelAnimationFrame(chatAmbRaf); chatAmbRaf = null; }
+        if (ambVisHandler) { document.removeEventListener('visibilitychange', ambVisHandler); ambVisHandler = null; }
+        const cv = container.querySelector('#jk-amb-canvas');
+        if (!cv || !buddy) return;
+        const c2d = cv.getContext('2d');
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const r = cv.getBoundingClientRect();
+        const w = Math.max(260, r.width || 400), h = Math.max(260, r.height || 460);
+        cv.width = w * dpr; cv.height = h * dpr;
+        c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const motes = Array.from({ length: 24 }, () => ({
+            x: Math.random() * w, y: Math.random() * h,
+            r: 1.8 + Math.random() * 3, vy: 0.25 + Math.random() * 0.55, ph: Math.random() * 6.28
+        }));
+
+        let lastAmbTs = 0;
+        const loop = (now) => {
+            if (document.hidden || state.view !== 'chat' || !cv.isConnected) { chatAmbRaf = null; lastAmbTs = 0; return; }
+            const dtScale = lastAmbTs ? Math.min(2, Math.max(0.4, (now - lastAmbTs) / 16.67)) : 1;
+            lastAmbTs = now;
+            const curR = cv.getBoundingClientRect();
+            const cw = Math.max(260, Math.round(curR.width || w)), ch = Math.max(260, Math.round(curR.height || h));
+            if (cv.width !== Math.floor(cw * dpr) || cv.height !== Math.floor(ch * dpr)) {
+                cv.width = Math.floor(cw * dpr); cv.height = Math.floor(ch * dpr);
+                c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
-        } catch (_) {}
-    }
+            c2d.clearRect(0, 0, cw, ch);
+            if (buddy.isGroup || buddy.category === 'manzai') {
+                for (let s = 0; s < 2; s++) {
+                    const bx = s === 0 ? cw * 0.22 : cw * 0.78;
+                    const sway = Math.sin(now * 0.0009 + s * 2.2) * 55;
+                    const gr = c2d.createLinearGradient(bx, 0, bx + sway, ch * 0.85);
+                    gr.addColorStop(0, s === 0 ? 'rgba(122,159,110,0.14)' : 'rgba(214,125,104,0.12)');
+                    gr.addColorStop(1, 'rgba(255,255,255,0)');
+                    c2d.fillStyle = gr;
+                    c2d.beginPath(); c2d.moveTo(bx - 16, 0); c2d.lineTo(bx + 16, 0); c2d.lineTo(bx + sway + 95, ch); c2d.lineTo(bx + sway - 95, ch); c2d.closePath(); c2d.fill();
+                }
+            } else if (buddy.category === 'late_trivia') {
+                const rad = 40 + ((now * 0.03) % 180);
+                c2d.strokeStyle = `rgba(155, 110, 159, ${Math.max(0, 0.2 - rad / 950)})`;
+                c2d.lineWidth = 1.6;
+                c2d.beginPath(); c2d.arc(cw * 0.5, ch * 0.35, rad, 0, Math.PI * 2); c2d.stroke();
+            }
 
-    function getFriendStyle(friend) {
-        const text = friend?.style || friend?.tone || '';
-        if (text.includes('諧音')) return '諧音型';
-        if (text.includes('動物')) return '動物型';
-        if (text.includes('食物')) return '食物型';
-        if (text.includes('校園')) return '校園型';
-        if (text.includes('反轉')) return '反轉型';
-        if (text.includes('科技')) return '科技型';
-        if (text.includes('荒謬')) return '荒謬型';
-        if (text.includes('溫柔')) return '溫柔型';
-        if (text.includes('短梗')) return '短梗型';
-        if (text.includes('長篇純笑話')) return '長篇純笑話';
-        if (text.includes('生活擬人')) return '生活擬人型';
-        return '冷面型';
-    }
-
-    function createState() {
-        return {
-            screen: 'browse',
-            stack: shuffle(FRIENDS),
-            index: 0,
-            currentFriend: null,
-            matchedFriendId: null,
-            currentJoke: null,
-            selectedIntro: null,
-            selectedGuess: null,
-            usedJokes: new Set(),
-            jokeRoundCount: 0,
-            sessionMaxJokes: randomBetween(1, 3),
-            locked: false,
-            sessionId: 0,
-            timers: new Set(),
-            chatHistory: []
+            motes.forEach((m) => {
+                if (buddy.category === 'cold_pun') {
+                    const chillMul = 1 + Math.max(0, (26 - state.roomTemp) / 14);
+                    m.y += m.vy * chillMul * dtScale;
+                    m.x += Math.sin(now * 0.002 + m.ph) * 0.5 * dtScale;
+                    if (m.y > ch + 8) { m.y = -8; m.x = Math.random() * cw; }
+                    c2d.strokeStyle = `rgba(120, 180, 220, ${0.24 + (chillMul - 1) * 0.14})`;
+                    c2d.lineWidth = 1.2;
+                    c2d.beginPath(); c2d.moveTo(m.x - m.r, m.y); c2d.lineTo(m.x + m.r, m.y); c2d.moveTo(m.x, m.y - m.r); c2d.lineTo(m.x, m.y + m.r); c2d.stroke();
+                } else {
+                    m.y -= m.vy * 0.65 * dtScale;
+                    m.x += Math.sin(now * 0.0016 + m.ph) * 0.4 * dtScale;
+                    if (m.y < -8) { m.y = ch + 8; m.x = Math.random() * cw; }
+                    c2d.fillStyle = buddy.category === 'late_trivia' ? 'rgba(215, 191, 224, 0.32)' : buddy.category === 'cozy_humor' ? 'rgba(214, 163, 115, 0.28)' : 'rgba(212, 163, 115, 0.24)';
+                    c2d.beginPath(); c2d.arc(m.x, m.y, m.r * 0.72, 0, Math.PI * 2); c2d.fill();
+                }
+            });
+            if (!window.SafeFX?.prefersReducedMotion?.()) chatAmbRaf = requestAnimationFrame(loop);
+            else chatAmbRaf = null;
         };
-    }
-
-    // 配對成功後，matchedFriendId 是唯一可信的人物來源。
-    // currentFriend 只是快取，這可避免滑卡索引變動時聊天室拿到別人。
-    function getMatchedFriend(state) {
-        if (!state?.matchedFriendId) return null;
-        return FRIENDS.find(friend => friend.id === state.matchedFriendId) || state.currentFriend || null;
-    }
-
-    function invalidateSession(state) {
-        state.sessionId += 1;
-        state.timers.forEach(timerId => clearTimeout(timerId));
-        state.timers.clear();
-    }
-
-    function later(state, callback, delay, sessionId = state.sessionId) {
-        const timerId = setTimeout(() => {
-            state.timers.delete(timerId);
-            if (sessionId !== state.sessionId) return;
-            callback();
-        }, delay);
-        state.timers.add(timerId);
-        return timerId;
-    }
-
-    // 模擬真人回覆：依訊息長度、訊息用途與隨機抖動決定等待時間。
-    // 不是單純固定 500ms，避免使用者很快看出「機械節拍」。
-    function humanDelay(text = '', phase = 'normal') {
-        const chars = [...String(text)].filter(ch => !/\s/.test(ch)).length;
-        const baseByPhase = { opening: 650, response: 540, question: 650, answer: 760, punchline: 820, story: 850, reaction: 680, closing: 600, normal: 560 };
-        const speedByPhase = { opening: 18, response: 15, question: 18, answer: 20, punchline: 21, story: 19, reaction: 16, closing: 15, normal: 16 };
-        const base = baseByPhase[phase] ?? baseByPhase.normal;
-        const perChar = speedByPhase[phase] ?? speedByPhase.normal;
-        const naturalVariation = (Math.random() - 0.5) * 500;
-        const hesitation = Math.random() < 0.22 ? 250 + Math.random() * 850 : 0;
-        const punctuationPause = /[！？。…]$/.test(String(text).trim()) ? 120 + Math.random() * 260 : 0;
-        const lengthComponent = Math.min(chars, 100) * perChar;
-        const min = phase === 'story' ? 900 : 650;
-        const max = phase === 'story' ? 3600 : 2900;
-        return Math.round(Math.min(max, Math.max(min, base + lengthComponent + naturalVariation + hesitation + punctuationPause)));
-    }
-
-    function randomBetween(min, max) {
-        return Math.round(min + Math.random() * (max - min));
-    }
-
-    // 依序傳送多則訊息。每一則訊息前都會短暫顯示「正在輸入」，
-    // 下一則則在前一則出現後再重新思考一小段時間。
-    function queueFriendMessages(container, state, friend, messages, onDone, sessionId = state.sessionId) {
-        const queue = messages
-            .map(item => typeof item === 'string' ? { text: item } : item)
-            .filter(item => item && String(item.text ?? '').trim() !== '');
-
-        let index = 0;
-
-        const sendNext = () => {
-            if (!isSessionActive(state, friend.id, sessionId)) return;
-            if (index >= queue.length) {
-                if (typeof onDone === 'function') onDone();
-                return;
+        ambVisHandler = () => {
+            if (!document.hidden && !chatAmbRaf && state.view === 'chat' && cv.isConnected && !window.SafeFX?.prefersReducedMotion?.()) {
+                chatAmbRaf = requestAnimationFrame(loop);
             }
+        };
+        document.addEventListener('visibilitychange', ambVisHandler);
+        if (!document.hidden) chatAmbRaf = requestAnimationFrame(loop);
+    };
 
-            const item = queue[index++];
-            const typing = showTyping(container, friend);
-            const wait = Number.isFinite(item.delay) ? item.delay : humanDelay(item.text, item.phase || 'normal');
+    const getBuddyProg = (id) => {
+        if (!state.progress[id]) state.progress[id] = { seen: [], chats: 0 };
+        return state.progress[id];
+    };
+    const saveAll = () => {
+        SafeStorage.setJSON(PROG_KEY, state.progress);
+        SafeStorage.setJSON(COIN_KEY, state.coins);
+    };
+    const getLvlMeta = (chats) => {
+        if (chats >= 14) return { lvl: 5, title: L('茶樓傳奇', 'Teahouse Legend'), pct: 100 };
+        if (chats >= 10) return { lvl: 4, title: L('靈魂損友', 'Soul Sidekick'), pct: ((chats - 10) / 4) * 100 };
+        if (chats >= 6) return { lvl: 3, title: L('相聲搭檔', 'Comedy Duo'), pct: ((chats - 6) / 4) * 100 };
+        if (chats >= 3) return { lvl: 2, title: L('茶樓常客', 'Regular Guest'), pct: ((chats - 3) / 3) * 100 };
+        return { lvl: 1, title: L('剛加好友', 'New Buddy'), pct: (chats / 3) * 100 };
+    };
 
-            later(state, () => {
-                if (!isSessionActive(state, friend.id, sessionId)) return;
-                typing?.remove();
-                appendChatMessage(container, 'friend', item.text, {
-                    avatar: friend.emoji,
-                    story: !!item.story,
-                    dialogue: !!item.dialogue
-                });
+    const playBuddyVoice = (basePitch = 380, syllables = 2) => {
+        if (!window.canPlaySfx || !window.canPlaySfx()) return;
+        const ctx = window.getSafeAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        for (let i = 0; i < syllables; i++) {
+            const t = now + i * 0.068;
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            const f = basePitch * (0.92 + Math.random() * 0.24);
+            o.frequency.setValueAtTime(f, t);
+            o.frequency.exponentialRampToValueAtTime(f * 1.15, t + 0.045);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.065, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.062);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(t); o.stop(t + 0.065);
+        }
+    };
 
-                if (index >= queue.length) {
-                    if (typeof onDone === 'function') onDone();
+    const playRimshot = () => {
+        if (!window.canPlaySfx || !window.canPlaySfx()) return;
+        const ctx = window.getSafeAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const hit = (t, f1, f2, v) => {
+            const o = ctx.createOscillator(); const g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + 0.09);
+            g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+            o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.14);
+        };
+        hit(now, 210, 95, 0.18);
+        hit(now + 0.15, 150, 68, 0.21);
+        const src = ctx.createBufferSource(); src.buffer = window.getSharedNoiseBuffer(0.7);
+        const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5200;
+        const cg = ctx.createGain();
+        cg.gain.setValueAtTime(0.001, now + 0.3); cg.gain.linearRampToValueAtTime(0.15, now + 0.32); cg.gain.exponentialRampToValueAtTime(0.001, now + 0.82);
+        src.connect(hp); hp.connect(cg); cg.connect(ctx.destination);
+        src.start(now + 0.3); src.stop(now + 0.85);
+        window.triggerHaptic?.([12, 36, 18]);
+    };
+
+    const playFrostWind = () => {
+        if (!window.canPlaySfx || !window.canPlaySfx()) return;
+        const ctx = window.getSafeAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource(); src.buffer = window.getSharedNoiseBuffer(1.5);
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(920, now); bp.frequency.exponentialRampToValueAtTime(400, now + 1.2); bp.Q.value = 4.5;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.1, now + 0.2); g.gain.exponentialRampToValueAtTime(0.001, now + 1.3);
+        src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+        src.start(now); src.stop(now + 1.35);
+    };
+
+    const playChime = () => {
+        if (!window.canPlaySfx || !window.canPlaySfx()) return;
+        const ctx = window.getSafeAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+            const o = ctx.createOscillator(); const g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.055);
+            g.gain.setValueAtTime(0.075, now + i * 0.055); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.3);
+            o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.34);
+        });
+    };
+
+    const triggerBuddyFx = (fxType) => {
+        const layer = container.querySelector('#jk-fx-layer');
+        if (!layer) return;
+        if (fxType === 'frost') {
+            playFrostWind();
+            state.roomTemp = Math.max(2, state.roomTemp - 7);
+            const tEl = container.querySelector('#jk-temp-pill');
+            if (tEl) tEl.textContent = L(`室溫 ${state.roomTemp}°C`, `${state.roomTemp}°C`);
+            const vig = layer.querySelector('.jk-frost-vignette');
+            if (vig) { vig.classList.add('show'); schedule(() => vig.classList.remove('show'), 2400); }
+            const crow = document.createElement('div');
+            crow.className = 'jk-fx-item jk-fx-crow';
+            crow.innerHTML = `<svg width="46" height="28" viewBox="0 0 48 28" fill="none"><path d="M4 18 Q14 4 24 14 Q34 4 44 16 Q34 14 24 20 Q14 14 4 18Z" fill="#5C5552" opacity="0.72"/></svg>`;
+            layer.appendChild(crow); schedule(() => crow.remove(), 2400);
+            for (let i = 0; i < 8; i++) {
+                const fl = document.createElement('div'); fl.className = 'jk-fx-item jk-fx-flake';
+                fl.style.left = (8 + Math.random() * 84) + '%'; fl.style.animationDelay = (i * 0.13) + 's';
+                fl.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="#78B4DC" stroke-width="2" stroke-linecap="round"/></svg>`;
+                layer.appendChild(fl); schedule(() => fl.remove(), 2900);
+            }
+        } else if (fxType === 'bulb') {
+            playChime();
+            const b = document.createElement('div'); b.className = 'jk-fx-item jk-fx-bulb'; b.innerHTML = ico('lightbulb', 52);
+            layer.appendChild(b); schedule(() => b.remove(), 1400);
+        } else if (fxType === 'danmaku' || fxType === 'manzai') {
+            playRimshot();
+            const duoInfo = (state.buddy && DUO_PARTNERS[state.buddy.id]) || DUO_PARTNERS.manzai;
+            const words = isEn() ? duoInfo.danmakuEn : duoInfo.danmakuZh;
+            words.forEach((txt, i) => {
+                const d = document.createElement('div'); d.className = 'jk-fx-item jk-fx-danmaku';
+                d.style.top = (16 + i * 16) + '%'; d.style.animationDelay = (i * 0.24) + 's'; d.textContent = txt;
+                layer.appendChild(d); schedule(() => d.remove(), 2700);
+            });
+        } else {
+            playChime();
+            const isViolet = fxType === 'petals' || fxType === 'owl';
+            for (let i = 0; i < 7; i++) {
+                const fl = document.createElement('div'); fl.className = 'jk-fx-item jk-fx-flake';
+                fl.style.left = (10 + Math.random() * 80) + '%'; fl.style.animationDelay = (i * 0.11) + 's';
+                fl.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 4C16 7 17 13 12 19C7 13 8 7 12 4Z" fill="${isViolet ? '#E4C6EE' : '#F4D5A6'}" stroke="#5C5552" stroke-width="1.3"/></svg>`;
+                layer.appendChild(fl); schedule(() => fl.remove(), 2900);
+            }
+        }
+    };
+
+    const renderShell = () => {
+        container.innerHTML = `
+            <div class="jk-app">
+                <div class="jk-view ${state.view === 'lobby' ? '' : 'hidden'}" id="jk-v-lobby"></div>
+                <div class="jk-view ${state.view === 'chat' ? '' : 'hidden'}" id="jk-v-chat"></div>
+                <div class="jk-view ${state.view === 'favs' ? '' : 'hidden'}" id="jk-v-favs"></div>
+            </div>
+        `;
+        if (state.view === 'lobby') renderLobby(container.querySelector('#jk-v-lobby'));
+        else if (state.view === 'chat') renderChat(container.querySelector('#jk-v-chat'));
+        else if (state.view === 'favs') renderFavs(container.querySelector('#jk-v-favs'));
+    };
+
+    const renderLobby = (el) => {
+        const pool = getFilteredBuddies();
+        const safeIdx = ((state.deckIndex % pool.length) + pool.length) % pool.length;
+        state.deckIndex = safeIdx;
+        const curB = pool[safeIdx];
+        const nextB = pool[(safeIdx + 1) % pool.length];
+        const curLv = getLvlMeta(getBuddyProg(curB.id).chats);
+        const nextLv = getLvlMeta(getBuddyProg(nextB.id).chats);
+        const favSnackObj = TEA_SNACKS.find(s => s.id === curB.favSnack) || TEA_SNACKS[0];
+        const sameCatList = BUDDIES.filter(b => b.category === curB.category);
+        const sameCatPos = sameCatList.findIndex(b => b.id === curB.id) + 1;
+        const avStyle = curB.avatarStyle || { bg: ['#EBF2EA', '#D5E4D1'], scene: 'garden' };
+        const nextAvStyle = nextB.avatarStyle || { bg: ['#EBF2EA', '#D5E4D1'], scene: 'garden' };
+        const sampleJoke = (bJokes(curB)[0] && bJokes(curB)[0].q) || bStatus(curB);
+
+        const renderHeroInner = (b, lv, slideIdx) => {
+            if (slideIdx === 1) {
+                return `<div class="jk-hero-slide-card">
+                    <span class="jk-slide-kicker">${ico('sparkles', 12)} ${L('茶樓快問快答', 'Profile Prompt')}</span>
+                    <div style="font-size:0.7rem;color:var(--jk-sub);font-weight:700;">${escapeHTML(bPromptQ(b))}</div>
+                    <div class="jk-slide-body">${L(`「${escapeHTML(bPromptA(b))}」`, `"${escapeHTML(bPromptA(b))}"`)}</div>
+                    <div style="display:flex;align-items:center;gap:6px;margin-top:4px;padding-top:6px;border-top:1px dashed var(--jk-border);font-size:0.72rem;font-weight:800;">
+                        ${favSnackObj.svg}<span>${L('最愛茶點：', 'Favorite Treat: ')}${L(favSnackObj.name, favSnackObj.nameEn)}</span>
+                    </div>
+                </div>`;
+            }
+            if (slideIdx === 2) {
+                return `<div class="jk-hero-slide-card">
+                    <span class="jk-slide-kicker">${ico('lightbulb', 12)} ${L('主打笑話搶先看', 'Signature Joke Preview')}</span>
+                    <div class="jk-slide-body">${escapeHTML(sampleJoke)}</div>
+                    <div style="font-size:0.7rem;color:var(--jk-sub);margin-top:2px;">${L('右滑配對進茶室揭曉爆笑答案！', 'Swipe right to match and hear the punchline!')}</div>
+                </div>`;
+            }
+            return `<div class="jk-swipe-portrait">${getBuddyAvatar(b.id, 152, lv.lvl)}</div>`;
+        };
+
+        el.innerHTML = `
+            <div class="jk-lobby-bar">
+                <span class="jk-coin-pill">${ico('sparkles', 13)}<span>${L('微笑幣', 'Coins')} ${state.coins}</span></span>
+                <div style="display:flex;gap:5px;">
+                    <button class="jk-pill-btn ${state.lobbyMode === 'swipe' ? 'active' : ''}" id="jk-mode-swipe">${L('滑卡配對', 'Swipe')}</button>
+                    <button class="jk-pill-btn ${state.lobbyMode === 'list' ? 'active' : ''}" id="jk-mode-list">${L('名單', 'List')} (${pool.length})</button>
+                    <button class="jk-pill-btn" id="jk-open-favs" aria-label="${L(`私房笑點簿，已收藏 ${state.favs.length} 則`, `Saved jokes (${state.favs.length})`)}">${ico('starFilled', 13)}<span>${state.favs.length}</span></button>
+                </div>
+            </div>
+            <div class="jk-cat-strip" id="jk-cat-strip">
+                ${CATEGORIES.map(c => {
+                    const cnt = c.id === 'all' ? BUDDIES.length : BUDDIES.filter(b => b.category === c.id).length;
+                    return `<button class="jk-cat-chip ${state.catFilter === c.id ? 'active' : ''}" data-cat="${c.id}"><span>${L(c.zh, c.en)}</span><span class="jk-cat-cnt">${cnt}</span></button>`;
+                }).join('')}
+            </div>
+
+            ${state.lobbyMode === 'swipe' ? `
+                <div class="jk-swipe-stage">
+                    <div class="jk-deck-wrap" id="jk-deck-wrap">
+                        <!-- Next Card Peeking Behind -->
+                        <div class="jk-swipe-card behind" style="--b-color:${nextB.color};--b-soft:${nextB.soft};--b-bg1:${nextAvStyle.bg[0]};--b-bg2:${nextAvStyle.bg[1]};">
+                            <div class="jk-card-hero">
+                                <div class="jk-hero-scene">${buildScenicBackdrop(nextAvStyle.scene, nextB.color)}</div>
+                                <div class="jk-swipe-portrait">${getBuddyAvatar(nextB.id, 140, nextLv.lvl)}</div>
+                                <div class="jk-hero-fade"></div>
+                            </div>
+                            <div class="jk-profile-sheet">
+                                <div class="jk-profile-name-row">
+                                    <span class="jk-profile-name">${escapeHTML(bName(nextB))}</span>
+                                    <span class="jk-genre-badge">${escapeHTML(catLabel(nextB.category))}</span>
+                                </div>
+                                <div class="jk-profile-role">${escapeHTML(bRole(nextB))}</div>
+                            </div>
+                        </div>
+
+                        <!-- Active Full-Bleed Dating Profile Card -->
+                        <div class="jk-swipe-card" id="jk-active-card" style="--b-color:${curB.color};--b-soft:${curB.soft};--b-bg1:${avStyle.bg[0]};--b-bg2:${avStyle.bg[1]};">
+                            <div class="jk-story-bars">
+                                ${[0, 1, 2].map(s => `<div class="jk-story-seg ${s === state.cardSlide ? 'active' : ''}"></div>`).join('')}
+                            </div>
+                            <div class="jk-card-top-badges">
+                                <span class="jk-live-pill"><span class="jk-live-dot"></span><span>${L('在線中', 'Online')} · ${curB.distance || '0.5 km'}</span></span>
+                                <span class="jk-compat-pill">${ico('sparkles', 11)}<span>${curB.matchPct || 97}% ${L('笑點契合', 'Match')}</span></span>
+                            </div>
+                            <div class="jk-swipe-stamp pass" id="jk-stamp-pass">${L('換下一位', 'NOPE')}</div>
+                            <div class="jk-swipe-stamp match" id="jk-stamp-match">${L('開聊配對!', 'LIKE!')}</div>
+
+                            <div class="jk-card-hero" id="jk-hero-tap">
+                                <div class="jk-hero-scene">${buildScenicBackdrop(avStyle.scene, curB.color)}</div>
+                                ${renderHeroInner(curB, curLv, state.cardSlide)}
+                                <div class="jk-hero-fade"></div>
+                            </div>
+
+                            <div class="jk-profile-sheet">
+                                <div class="jk-profile-name-row">
+                                    <div class="jk-profile-title">
+                                        <span class="jk-profile-name">${escapeHTML(bName(curB))}</span>
+                                        <span class="jk-profile-age">${curB.age || 25}</span>
+                                        <span class="jk-verified-badge" title="${L('認證幽默笑友', 'Verified Comedy Buddy')}">${VERIFIED_BADGE_SVG}</span>
+                                    </div>
+                                    <span class="jk-genre-badge">${escapeHTML(catLabel(curB.category))} · ${sameCatPos}/${sameCatList.length}</span>
+                                </div>
+                                <div class="jk-profile-role">${escapeHTML(bRole(curB))} · Lv.${curLv.lvl} ${curLv.title}</div>
+                                <div class="jk-tags-row">
+                                    ${bTags(curB).slice(0, 3).map(t => `<span class="jk-interest-tag">#${escapeHTML(t)}</span>`).join('')}
+                                </div>
+                                <div class="jk-prompt-box">
+                                    <span class="jk-prompt-q">${escapeHTML(bPromptQ(curB))}</span>
+                                    <span class="jk-prompt-a">${escapeHTML(bPromptA(curB))}</span>
+                                </div>
+                                <div class="jk-card-foot-hint">
+                                    <span>${L(`第 ${safeIdx + 1} / ${pool.length} 位笑友`, `Profile ${safeIdx + 1} of ${pool.length}`)}</span>
+                                    <span>${L('輕點卡片翻看檔案 · 左滑跳過 · 右滑開聊', 'Tap photo for more · Swipe L/R')}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="jk-swipe-actions">
+                        <button class="jk-swipe-btn" id="jk-act-prev" aria-label="${L('回到上一位', 'Rewind')}" title="${L('回到上一位', 'Rewind')}">${ico('undo', 18)}</button>
+                        <button class="jk-swipe-btn pass" id="jk-act-pass" aria-label="${L('換下一位', 'Pass')}" title="${L('換下一位', 'Pass')}">${ico('close', 22)}</button>
+                        <button class="jk-swipe-btn spark" id="jk-act-rand" aria-label="${L('命運隨機配對', 'Surprise Match')}" title="${L('命運隨機配對', 'Surprise Match')}">${ico('sparkles', 20)}</button>
+                        <button class="jk-swipe-btn match" id="jk-act-match" aria-label="${L('配對開聊', 'Match & Chat')}" title="${L('配對開聊', 'Match & Chat')}">${ico('heartFilled', 24)}</button>
+                        <button class="jk-swipe-btn" id="jk-act-slide" aria-label="${L('切換檔案頁', 'Next Photo')}" title="${L('切換檔案頁', 'Next Slide')}">${ico('book', 17)}</button>
+                    </div>
+                </div>
+            ` : `
+                <div class="jk-buddy-scroll">
+                    ${pool.map(b => {
+                        const prog = getBuddyProg(b.id);
+                        const lv = getLvlMeta(prog.chats);
+                        return `
+                            <div class="jk-buddy-card" role="button" tabindex="0" data-buddy="${b.id}" style="--b-color:${b.color};--b-soft:${b.soft};">
+                                <div class="jk-avatar-wrap">${getBuddyAvatar(b.id, 52, lv.lvl)}<span class="jk-online-dot"></span></div>
+                                <div class="jk-buddy-info">
+                                    <div class="jk-buddy-top">
+                                        <span class="jk-buddy-name">${escapeHTML(bName(b))} <small style="color:var(--jk-sub);font-weight:700;">${b.age || 25}</small></span>
+                                        <span class="jk-lvl-tag">${escapeHTML(catLabel(b.category))}</span>
+                                    </div>
+                                    <div class="jk-buddy-role">${escapeHTML(bRole(b))} · Lv.${lv.lvl}</div>
+                                    <div class="jk-xp-bar"><div class="jk-xp-fill" style="width:${Math.min(100, lv.pct)}%"></div></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `}
+        `;
+
+        el.querySelector('#jk-mode-swipe').onclick = () => { state.lobbyMode = 'swipe'; renderShell(); };
+        el.querySelector('#jk-mode-list').onclick = () => { state.lobbyMode = 'list'; renderShell(); };
+        el.querySelector('#jk-open-favs').onclick = () => { state.view = 'favs'; renderShell(); };
+        el.querySelectorAll('[data-cat]').forEach(btn => {
+            btn.onclick = () => {
+                state.catFilter = btn.dataset.cat;
+                state.deckIndex = 0;
+                state.cardSlide = 0;
+                renderShell();
+            };
+        });
+        el.querySelectorAll('[data-buddy]').forEach(c => {
+            c.onclick = () => openBuddyChat(c.dataset.buddy);
+            c.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openBuddyChat(c.dataset.buddy);
+                }
+            });
+        });
+
+        // Wire Authentic Dating-App Swipe + Tap-to-Flip Slides!
+        const card = el.querySelector('#jk-active-card');
+        if (card) {
+            const stPass = el.querySelector('#jk-stamp-pass');
+            const stMatch = el.querySelector('#jk-stamp-match');
+            let dragging = false, sx = 0, sy = 0, dx = 0, moved = false, swipeCommitting = false;
+
+            const commitSwipe = (dir) => {
+                if (swipeCommitting) return;
+                swipeCommitting = true;
+                card.classList.remove('dragging');
+                card.style.transform = `translateX(${dir * 400}px) rotate(${dir * 20}deg)`;
+                card.style.opacity = '0';
+                if (dir > 0) {
+                    playChime();
+                    window.SafeFX?.burst(card, { count: 22, shape: ['star', 'petal'], colors: [curB.color, '#7A9F6E', '#F4DC9A', '#D67D68'] });
+                    window.triggerHaptic?.([12, 24, 15]);
+                    schedule(() => openBuddyChat(curB.id), 220);
+                } else {
+                    playBuddyVoice(280, 1);
+                    schedule(() => {
+                        state.deckIndex = (state.deckIndex + 1) % pool.length;
+                        state.cardSlide = 0;
+                        renderShell();
+                    }, 220);
+                }
+            };
+
+            card.addEventListener('pointerdown', (e) => {
+                if (swipeCommitting) return;
+                dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0;
+                card.classList.add('dragging');
+                card.setPointerCapture?.(e.pointerId);
+            });
+            card.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                dx = e.clientX - sx;
+                const dy = (e.clientY - sy) * 0.22;
+                if (Math.abs(dx) > 8 || Math.abs(e.clientY - sy) > 8) moved = true;
+                card.style.transform = `translate(${dx}px, ${dy}px) rotate(${(dx * 0.055).toFixed(1)}deg)`;
+                if (stMatch) stMatch.style.opacity = String(Math.min(1, Math.max(0, dx / 72)));
+                if (stPass) stPass.style.opacity = String(Math.min(1, Math.max(0, -dx / 72)));
+            });
+            const endDrag = (e) => {
+                if (!dragging) return;
+                dragging = false;
+                window.SafeUI?.safeReleasePointer(card, e && e.pointerId);
+                if (e && e.type === 'pointercancel') {
+                    card.classList.remove('dragging');
+                    card.style.transform = '';
+                    if (stMatch) stMatch.style.opacity = '0';
+                    if (stPass) stPass.style.opacity = '0';
                     return;
                 }
+                if (!moved) {
+                    // Quick tap flips through the 3 dating profile slides!
+                    const r = card.getBoundingClientRect();
+                    const tapLeft = (e.clientX - r.left) < r.width * 0.35;
+                    state.cardSlide = (state.cardSlide + (tapLeft ? 2 : 1)) % 3;
+                    playBuddyVoice(480, 1);
+                    renderShell();
+                    return;
+                }
+                if (dx > 76) commitSwipe(1);
+                else if (dx < -76) commitSwipe(-1);
+                else {
+                    card.classList.remove('dragging');
+                    card.style.transform = '';
+                    if (stMatch) stMatch.style.opacity = '0';
+                    if (stPass) stPass.style.opacity = '0';
+                }
+            };
+            card.addEventListener('pointerup', endDrag);
+            card.addEventListener('pointercancel', endDrag);
 
-                const between = Number.isFinite(item.after)
-                    ? item.after
-                    : randomBetween(240, 620);
-
-                later(state, sendNext, between, sessionId);
-            }, wait, sessionId);
-        };
-
-        sendNext();
-    }
-
-    function isSessionActive(state, friendId, sessionId) {
-        return sessionId === state.sessionId && state.matchedFriendId === friendId && !!getMatchedFriend(state);
-    }
-
-    function getJokesForFriend(friend, state) {
-        const active = JOKES.filter(joke => joke.enabled !== false);
-        const categories = new Set(friend?.categories || []);
-
-        let pool = active.filter(joke => Array.isArray(joke.friendIds) && joke.friendIds.includes(friend?.id) && !state.usedJokes.has(joke.id));
-        if (!pool.length) pool = active.filter(joke => categories.has(joke.category) && !state.usedJokes.has(joke.id));
-        if (!pool.length) pool = active.filter(joke => Array.isArray(joke.friendIds) && joke.friendIds.includes(friend?.id));
-        if (!pool.length) pool = active.filter(joke => categories.has(joke.category));
-        if (!pool.length) pool = active.filter(joke => !state.usedJokes.has(joke.id));
-        if (!pool.length) pool = active;
-        return pool;
-    }
-
-    function chooseJokeKind(friend, pool) {
-        const bias = friend?.kindBias || { dialogue: 0.55, one_liner: 0.35, riddle: 0.10, story: 0.05 };
-        const available = [...new Set(pool.map(item => item.kind))];
-        if (!available.length) return 'one_liner';
-
-        const storyOnly = available.length === 1 && available[0] === 'story';
-        if (storyOnly) return 'story';
-
-        const weighted = available
-            .filter(kind => kind !== 'story' || Number(bias.story ?? 0) > 0.25)
-            .map(kind => ({ kind, weight: Math.max(0, Number(bias[kind] ?? 0)) }));
-        const total = weighted.reduce((sum, item) => sum + item.weight, 0);
-        if (!total) return weighted[0]?.kind || available[0];
-
-        let cursor = Math.random() * total;
-        for (const item of weighted) {
-            cursor -= item.weight;
-            if (cursor <= 0) return item.kind;
+            el.querySelector('#jk-act-prev').onclick = () => {
+                state.deckIndex = (state.deckIndex - 1 + pool.length) % pool.length;
+                state.cardSlide = 0;
+                playBuddyVoice(360, 1);
+                renderShell();
+            };
+            el.querySelector('#jk-act-pass').onclick = () => commitSwipe(-1);
+            el.querySelector('#jk-act-match').onclick = () => commitSwipe(1);
+            el.querySelector('#jk-act-rand').onclick = () => {
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                playChime();
+                openBuddyChat(pick.id);
+            };
+            el.querySelector('#jk-act-slide').onclick = () => {
+                state.cardSlide = (state.cardSlide + 1) % 3;
+                playBuddyVoice(480, 1);
+                renderShell();
+            };
         }
-        return weighted[weighted.length - 1].kind;
-    }
-
-    function chooseJokeForFriend(friend, state) {
-        const pool = getJokesForFriend(friend, state);
-        const kind = chooseJokeKind(friend, pool);
-        const sameKind = pool.filter(joke => joke.kind === kind);
-        return randomItem(sameKind.length ? sameKind : pool);
-    }
-
-    function makeQuestionChoices(joke) {
-        if (Array.isArray(joke?.options) && joke.options.length >= 3) {
-            return shuffle(joke.options).slice(0, 3);
-        }
-
-        const correct = joke.answer;
-        const sameCategory = JOKES.filter(item =>
-            item.id !== joke.id &&
-            item.answer &&
-            item.answer !== correct &&
-            item.category === joke.category
-        ).map(item => item.answer);
-
-        const backup = JOKES.filter(item =>
-            item.id !== joke.id &&
-            item.answer &&
-            item.answer !== correct
-        ).map(item => item.answer);
-
-        const candidateSource = sameCategory.length >= 2 ? sameCategory : backup;
-        const distractors = shuffle([...new Set(candidateSource)]).slice(0, 2);
-        const choices = shuffle([correct, ...distractors]);
-        return choices.length === 3 ? choices : [correct, '我先猜一個', '這題有陷阱'];
-    }
-
-    function getIntroChoices(friend) {
-        const choicesByStyle = {
-            '諧音型': ['好啊，你出題！', '我有預感這題很冷。', '先說，我不一定接得到你的梗。'],
-            '動物型': ['好呀，來一題可愛的！', '我準備好了 🐾', '來吧，我今天有空。'],
-            '食物型': ['好啊，先上菜！', '來一道招牌的。', '我接受這份笑話套餐。'],
-            '校園型': ['好啊，你出題！', '老師不在，我要亂猜了。', '考試前先來玩一題。'],
-            '反轉型': ['我準備好了。', '你最好不要騙我。', '來，讓我看看有多難。'],
-            '科技型': ['已連線，請出題。', '收到，開始測試。', '我現在 CPU 很閒。'],
-            '荒謬型': ['來啊，越怪越好。', '我已經準備放棄正常思考。', '腦洞模式 ON。'],
-            '溫柔型': ['好啊，我陪你玩。', '可以呀，慢慢來。', '來一題輕鬆的就好。'],
-            '短梗型': FALLBACK_REPLIES,
-            '生活擬人型': ['好啊，翻下一頁。', '來吧，我已經坐好了。', '可以，今天就從這題開始。'],
-            '長篇純笑話': ['好啊，你慢慢講。', '我今天有空，來個長一點的。', '不用急，我聽你說。']
-        };
-        const style = getFriendStyle(friend);
-        return choicesByStyle[style] || FALLBACK_REPLIES;
-    }
-
-    function getGuessChoices(joke) {
-        return [
-            '我有一個直覺答案 🤔',
-            '這題感覺有陷阱',
-            '我先亂猜一下 😂'
-        ];
-    }
-
-    function appendChatMessage(container, role, text, options = {}) {
-        const feed = container.querySelector('.joke-chat-feed');
-        if (!feed) return;
-        const row = document.createElement('div');
-        row.className = `joke-msg-row ${role === 'user' ? 'is-user' : 'is-friend'}`;
-        const storyClass = options.story ? ' joke-story-message' : '';
-        row.innerHTML = `
-            ${role === 'friend' ? `<div class="joke-msg-avatar">${escapeHTML(options.avatar || '🙂')}</div>` : ''}
-            <div class="joke-message ${role === 'user' ? 'joke-message-user' : 'joke-message-friend'}${storyClass}">
-                ${escapeHTML(text)}
-            </div>
-        `;
-        feed.appendChild(row);
-        requestAnimationFrame(() => feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }));
-        return row;
-    }
-
-    function addMessageReaction(userRow, emoji) {
-        if (!userRow || !emoji) return;
-        const bubble = userRow.querySelector('.joke-message-user');
-        if (!bubble) return;
-
-        const reaction = document.createElement('span');
-        reaction.className = 'joke-msg-reaction';
-        reaction.setAttribute('aria-label', `笑友回應 ${emoji}`);
-        reaction.textContent = emoji;
-        bubble.appendChild(reaction);
-        return reaction;
-    }
-
-    function showTyping(container, friend) {
-        const feed = container.querySelector('.joke-chat-feed');
-        if (!feed) return null;
-        const row = document.createElement('div');
-        row.className = 'joke-msg-row is-friend joke-typing-row';
-        row.innerHTML = `
-            <div class="joke-msg-avatar">${escapeHTML(friend.emoji || '🙂')}</div>
-            <div class="joke-message joke-message-friend joke-typing">
-                <span></span><span></span><span></span>
-            </div>
-        `;
-        feed.appendChild(row);
-        requestAnimationFrame(() => feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }));
-        return row;
-    }
-
-    function render(container, state) {
-        if (!container) return;
-
-        if (state.screen === 'browse') renderBrowse(container, state);
-        else if (state.screen === 'match') renderMatch(container, state);
-        else if (state.screen === 'chat') renderChat(container, state);
-    }
-
-    function renderShellHeader(friend = null) {
-        if (!friend) return '';
-
-        return `
-            <div class="joke-chat-header">
-                <button class="joke-header-back" type="button" data-joke-action="back">←</button>
-                <div class="joke-header-avatar">${escapeHTML(friend.emoji)}</div>
-                <div class="joke-header-info">
-                    <div class="joke-header-name">${escapeHTML(friend.name)}</div>
-                    <div class="joke-header-status">${escapeHTML(friend.status)}</div>
-                </div>
-                <div class="joke-header-online"><span></span> 在線</div>
-            </div>
-        `;
-    }
-
-    function renderBrowse(container, state) {
-        const friend = state.stack[state.index];
-        if (!friend) {
-            state.stack = shuffle(FRIENDS);
-            state.index = 0;
-            renderBrowse(container, state);
-            return;
-        }
-
-        const progress = `${Math.min(state.index + 1, state.stack.length)} / ${state.stack.length}`;
-        container.innerHTML = `
-            <div class="joke-app joke-browse-app">
-                ${renderShellHeader()}
-
-                <div class="joke-browse-intro">
-                    <div class="joke-browse-title">今天想找哪位笑友？</div>
-                    <div class="joke-browse-subtitle">左右滑一下，看看誰最懂你的笑點。</div>
-                </div>
-
-                <div class="joke-card-stage" data-swipe-surface>
-                    <div class="joke-deck-shadow"></div>
-                    <article class="joke-profile-card" data-swipe-card tabindex="0">
-                        <div class="joke-profile-cover"></div>
-                        <div class="joke-profile-avatar-wrap">
-                            <div class="joke-profile-avatar">${escapeHTML(friend.emoji)}</div>
-                            <div class="joke-profile-online-dot"></div>
-                        </div>
-                        <div class="joke-profile-body">
-                            <div class="joke-profile-name-row">
-                                <h3>${escapeHTML(friend.name)}</h3>
-                                <span class="joke-profile-heart">♡</span>
-                            </div>
-                            <div class="joke-profile-tone">${escapeHTML(friend.tone)}</div>
-                            <div class="joke-profile-style">${escapeHTML(friend.style)}</div>
-                            <p>${escapeHTML(friend.bio)}</p>
-                            <div class="joke-profile-status">「${escapeHTML(friend.status)}」</div>
-                        </div>
-                    </article>
-                    <div class="joke-swipe-stamp joke-stamp-like">LIKE ♥</div>
-                    <div class="joke-swipe-stamp joke-stamp-nope">PASS</div>
-                </div>
-
-                <div class="joke-swipe-hint">← 左滑略過　　右滑喜歡 →</div>
-
-                <div class="joke-swipe-actions">
-                    <button type="button" class="joke-circle-action joke-pass" data-joke-action="pass" aria-label="略過">×</button>
-                    <div class="joke-progress">${progress}</div>
-                    <button type="button" class="joke-circle-action joke-like" data-joke-action="like" aria-label="喜歡">♥</button>
-                </div>
-
-                <div class="joke-browse-note">這裡的笑友都是 Safe Space 裡的虛構角色，不是真人。</div>
-            </div>
-        `;
-
-        bindSwipe(container, state);
-    }
-
-    function bindSwipe(container, state) {
-        const surface = container.querySelector('[data-swipe-surface]');
-        const card = container.querySelector('[data-swipe-card]');
-        if (!surface || !card) return;
-
-        surface.style.touchAction = 'none';
-        card.style.touchAction = 'none';
-        surface.style.overscrollBehavior = 'none';
-        card.style.webkitTouchCallout = 'none';
-        card.style.webkitUserSelect = 'none';
-        card.style.userSelect = 'none';
-
-        let active = false;
-        let inputType = null;
-        let startX = 0;
-        let startY = 0;
-        let dx = 0;
-        let dy = 0;
-        let moved = false;
-        let lastTouchEnd = 0;
-
-        const startDrag = (x, y, type) => {
-            if (state.locked) return;
-            active = true;
-            inputType = type;
-            startX = x;
-            startY = y;
-            dx = 0;
-            dy = 0;
-            moved = false;
-            card.classList.add('is-pointer-down');
-        };
-
-        const moveDrag = (x, y, event) => {
-            if (!active || state.locked) return;
-            dx = x - startX;
-            dy = y - startY;
-            if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
-            event?.preventDefault?.();
-            const rotation = Math.max(-18, Math.min(18, dx * 0.055));
-            card.style.transform = `translate3d(${dx}px, ${dy * 0.12}px, 0) rotate(${rotation}deg)`;
-            card.classList.toggle('is-dragging-right', dx > 28);
-            card.classList.toggle('is-dragging-left', dx < -28);
-        };
-
-        const resetDrag = () => {
-            active = false;
-            inputType = null;
-            card.classList.remove('is-pointer-down', 'is-dragging-right', 'is-dragging-left');
-            card.style.transform = '';
-            dx = 0;
-            dy = 0;
-        };
-
-        const finishDrag = () => {
-            if (!active) return;
-            const finalDx = dx;
-            active = false;
-            inputType = null;
-            card.classList.remove('is-pointer-down', 'is-dragging-right', 'is-dragging-left');
-            if (finalDx > 105) settleSwipe(container, state, 'like', card);
-            else if (finalDx < -105) settleSwipe(container, state, 'pass', card);
-            else card.style.transform = '';
-            dx = 0;
-            dy = 0;
-        };
-
-        const onTouchStart = (event) => {
-            if (!event.touches?.length) return;
-            const t = event.touches[0];
-            startDrag(t.clientX, t.clientY, 'touch');
-        };
-        const onTouchMove = (event) => {
-            if (inputType !== 'touch' || !event.touches?.length) return;
-            const t = event.touches[0];
-            moveDrag(t.clientX, t.clientY, event);
-        };
-        const onTouchEnd = (event) => {
-            if (inputType !== 'touch') return;
-            event.preventDefault();
-            lastTouchEnd = Date.now();
-            finishDrag();
-        };
-
-        surface.addEventListener('touchstart', onTouchStart, { passive: false });
-        surface.addEventListener('touchmove', onTouchMove, { passive: false });
-        surface.addEventListener('touchend', onTouchEnd, { passive: false });
-        surface.addEventListener('touchcancel', onTouchEnd, { passive: false });
-
-        if ('PointerEvent' in window) {
-            card.addEventListener('pointerdown', (event) => {
-                if (event.pointerType === 'touch') return;
-                if (event.pointerType === 'mouse' && event.button !== 0) return;
-                startDrag(event.clientX, event.clientY, 'pointer');
-                try { card.setPointerCapture(event.pointerId); } catch (_) {}
-            }, { passive: false });
-            card.addEventListener('pointermove', (event) => {
-                if (event.pointerType === 'touch') return;
-                moveDrag(event.clientX, event.clientY, event);
-            }, { passive: false });
-            card.addEventListener('pointerup', (event) => {
-                if (event.pointerType === 'touch') return;
-                finishDrag();
-            });
-            card.addEventListener('pointercancel', (event) => {
-                if (event.pointerType === 'touch') return;
-                resetDrag();
-            });
-        }
-
-        surface.addEventListener('click', (event) => {
-            if (moved && Date.now() - lastTouchEnd < 500) {
-                event.preventDefault();
-                event.stopPropagation();
-                moved = false;
-            }
-        }, true);
-    }
-
-    function settleSwipe(container, state, action, card) {
-        state.locked = true;
-        playUiSound(action === 'like' ? 'match' : 'dismiss');
-        vibrate(action === 'like' ? [18, 35, 18] : 18);
-        card.classList.add(action === 'like' ? 'swipe-out-right' : 'swipe-out-left');
-        const stamp = container.querySelector(action === 'like' ? '.joke-stamp-like' : '.joke-stamp-nope');
-        if (stamp) stamp.classList.add('show');
-        const swipeSession = state.sessionId;
-        later(state, () => handleSwipeResult(container, state, action), 420, swipeSession);
-    }
-
-    function handleSwipeResult(container, state, action) {
-        const friend = state.stack[state.index];
-        state.locked = false;
-        if (action === 'like') {
-            // ★ 配對完成後立刻鎖定人物 ID；後續 Match / Chat 都只認這個 ID。
-            state.currentFriend = friend;
-            state.matchedFriendId = friend.id;
-            state.currentJoke = null;
-            state.selectedIntro = null;
-            state.selectedGuess = null;
-            invalidateSession(state);
-            state.sessionId += 1;
-            state.screen = 'match';
-            render(container, state);
-            return;
-        }
-        state.index += 1;
-        if (state.index >= state.stack.length) {
-            state.stack = shuffle(FRIENDS);
-            state.index = 0;
-        }
-        render(container, state);
-    }
-
-    function renderMatch(container, state) {
-        const friend = getMatchedFriend(state);
-        if (!friend) {
-            state.screen = 'browse';
-            state.currentFriend = null;
-            state.matchedFriendId = null;
-            render(container, state);
-            return;
-        }
-        state.currentFriend = friend;
-        container.innerHTML = `
-            <div class="joke-app joke-match-app">
-                <div class="joke-match-glow"></div>
-                <div class="joke-match-heart">♥</div>
-                <div class="joke-match-label">IT'S A MATCH!</div>
-                <div class="joke-match-title">你和 ${escapeHTML(friend.name)} 配對成功了</div>
-                <div class="joke-match-avatar">${escapeHTML(friend.emoji)}</div>
-                <div class="joke-match-name">${escapeHTML(friend.name)}</div>
-                <div class="joke-match-style">${escapeHTML(friend.style)}</div>
-                <p class="joke-match-copy">${escapeHTML(friend.status)}</p>
-                <button type="button" class="joke-primary-btn" data-joke-action="enter-chat">💬 進入聊天室</button>
-                <button type="button" class="joke-text-btn" data-joke-action="back">先看看別人</button>
-            </div>
-        `;
-    }
-
-    function renderChat(container, state) {
-        const friend = getMatchedFriend(state);
-        if (!friend) {
-            state.screen = 'browse';
-            state.currentFriend = null;
-            state.matchedFriendId = null;
-            render(container, state);
-            return;
-        }
-
-        // 聊天室每次 render 都重新綁定到「已配對 ID」，避免畫面跟錯人。
-        state.currentFriend = friend;
-
-        container.innerHTML = `
-            <div class="joke-app joke-chat-app">
-                ${renderShellHeader(friend)}
-                <div class="joke-chat-feed" aria-live="polite"></div>
-                <div class="joke-chat-composer" id="joke-composer"></div>
-            </div>
-        `;
-
-        beginChat(container, state);
-    }
-
-    function beginChat(container, state) {
-        const friend = getMatchedFriend(state);
-        if (!friend) return;
-
-        // 每次正式進聊天室，都建立新的 session。舊聊天室殘留的 setTimeout 全部失效。
-        invalidateSession(state);
-        state.sessionId += 1;
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-        const style = getFriendStyle(friend);
-        const introChoices = getIntroChoices(friend);
-
-        const invitation = friend?.kindBias?.story
-            ? '今天不考你，我想慢慢講一個小故事給你聽。'
-            : '今天有空的話，我想跟你玩一個小小的笑話。';
-
-        state.locked = true;
-        state.jokeRoundCount = 0;
-        state.sessionMaxJokes = randomBetween(1, 3);
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            [
-                { text: friend.intro, phase: 'opening' },
-                { text: invitation, phase: style === '長篇純笑話' ? 'story' : 'opening' }
-            ],
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                state.locked = false;
-                showComposerChoices(container, state, introChoices, 'intro');
-            },
-            sessionId
-        );
-    }
-
-    function showComposerChoices(container, state, choices, type) {
-        const composer = container.querySelector('#joke-composer');
-        if (!composer) return;
-
-        if (type === 'guess') {
-            composer.innerHTML = `
-                <div class="joke-composer-label">你可以怎麼回？不用急著猜對。</div>
-                <div class="joke-choice-grid joke-guess-reaction-grid">
-                    ${choices.map((choice, index) => `
-                        <button type="button" class="joke-choice-btn" data-joke-action="guess-choice" data-value="${index}">
-                            ${escapeHTML(choice)}
-                        </button>
-                    `).join('')}
-                </div>
-                <div class="joke-free-guess">
-                    <input id="joke-free-guess-input" class="joke-free-guess-input" type="text" maxlength="120" autocomplete="off" placeholder="或自己打一句猜測……">
-                    <button type="button" class="joke-free-guess-send" data-joke-action="submit-free-guess">送出</button>
-                </div>
-            `;
-            return;
-        }
-
-        composer.innerHTML = `
-            <div class="joke-composer-label">你想怎麼回？</div>
-            <div class="joke-choice-grid">
-                ${choices.map((choice, index) => `
-                    <button type="button" class="joke-choice-btn" data-joke-action="${type === 'intro' ? 'intro-choice' : 'guess-choice'}" data-value="${index}">
-                        ${escapeHTML(choice)}
-                    </button>
-                `).join('')}
-            </div>
-        `;
-    }
-
-    function showNextButton(container, action, label) {
-        const composer = container.querySelector('#joke-composer');
-        if (!composer) return;
-        composer.innerHTML = `
-            <button type="button" class="joke-primary-btn joke-full-btn" data-joke-action="${action}">${escapeHTML(label)}</button>
-        `;
-    }
-
-    function handleAction(container, state, action, value) {
-        switch (action) {
-            case 'pass':
-                settleSwipe(container, state, 'pass', container.querySelector('[data-swipe-card]'));
-                break;
-            case 'like':
-                settleSwipe(container, state, 'like', container.querySelector('[data-swipe-card]'));
-                break;
-            case 'enter-chat':
-                state.screen = 'chat';
-                state.locked = false;
-                render(container, state);
-                break;
-            case 'intro-choice':
-                handleIntroChoice(container, state, Number(value));
-                break;
-            case 'guess-choice':
-                handleGuessChoice(container, state, Number(value));
-                break;
-            case 'submit-free-guess':
-                submitFreeGuess(container, state);
-                break;
-            case 'answer-response':
-                submitAnswerResponse(container, state, Number(value));
-                break;
-            case 'leave-reply':
-                completeFriendLeave(container, state, Number(value));
-                break;
-            case 'continue-joke':
-                continueJoke(container, state, Number(value));
-                break;
-            case 'end-chat':
-                handleEndChatChoice(container, state, Number(value));
-                break;
-            case 'explain':
-                showJokeExplanation(container, state);
-                break;
-            case 'feel-good':
-                finishRound(container, state, 'feel-good');
-                break;
-            case 'feel-mild':
-                finishRound(container, state, 'feel-mild');
-                break;
-            case 'feel-flat':
-                finishRound(container, state, 'feel-flat');
-                break;
-            case 'next-friend':
-                goNextFriend(container, state);
-                break;
-            case 'back':
-                goBack(container, state);
-                break;
-            default:
-                break;
-        }
-    }
-
-    function handleIntroChoice(container, state, index) {
-        const friend = getMatchedFriend(state);
-        if (!friend) return;
-        const options = getIntroChoices(friend);
-        const selected = options[index] || options[0];
-        const style = getFriendStyle(friend);
-        const reactions = REACTION_BY_STYLE[style] || REACTION_BY_STYLE['冷面型'];
-        const reaction = randomItem(reactions);
-
-        state.selectedIntro = selected;
-        appendChatMessage(container, 'user', selected);
-        state.locked = true;
-        container.querySelector('#joke-composer').innerHTML = '';
-
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            [{ text: reaction, phase: 'reaction' }],
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                prepareJoke(container, state);
-            },
-            sessionId
-        );
-    }
-
-    function isRiddleJoke(joke) {
-        return joke?.kind === 'riddle';
-    }
-
-    function isDialogueJoke(joke) {
-        return joke?.kind === 'dialogue';
-    }
-
-    function isOneLinerJoke(joke) {
-        return joke?.kind === 'one_liner';
-    }
-
-    function isStoryJoke(joke) {
-        return joke?.kind === 'story' || joke?.category === 'story';
-    }
-
-    function prepareJoke(container, state) {
-        const friend = getMatchedFriend(state);
-        if (!friend) return;
-
-        const joke = chooseJokeForFriend(friend, state);
-        state.currentJoke = joke;
-        state.usedJokes.add(joke.id);
-        state.jokeRoundCount += 1;
-        state.locked = true;
-
-        const composer = container.querySelector('#joke-composer');
-        if (composer) composer.innerHTML = '';
-
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-
-        // 長篇故事：拆成數個訊息泡泡，並在每則前重新顯示輸入中。
-        if (isStoryJoke(joke)) {
-            const storyLines = String(joke.text || joke.question || '')
-                .split(/\n+/)
-                .map(line => line.trim())
-                .filter(Boolean);
-
-            queueFriendMessages(
-                container,
-                state,
-                friend,
-                [
-                    { text: '這次不考你，我直接講個故事。', phase: 'opening', after: randomBetween(380, 720) },
-                    ...storyLines.map(line => ({ text: line, phase: 'story', story: true }))
-                ],
-                () => finishDirectJoke(container, state, sessionId, friendId, joke, 'story'),
-                sessionId
-            );
-            return;
-        }
-
-        // 短對話：每一句台詞都分開送出，模擬真人逐句打字。
-        if (isDialogueJoke(joke)) {
-            const lines = String(joke.text || '')
-                .split(/\n+/)
-                .map(line => line.trim())
-                .filter(Boolean);
-
-            queueFriendMessages(
-                container,
-                state,
-                friend,
-                [
-                    { text: '這次來一段小短劇。', phase: 'opening', after: randomBetween(300, 580) },
-                    ...lines.map(line => ({ text: line, phase: 'normal', dialogue: true }))
-                ],
-                () => finishDirectJoke(container, state, sessionId, friendId, joke, 'dialogue'),
-                sessionId
-            );
-            return;
-        }
-
-        // 一句／短笑話：直接講，但仍保留真人式等待。
-        if (isOneLinerJoke(joke)) {
-            queueFriendMessages(
-                container,
-                state,
-                friend,
-                [{ text: joke.text || joke.question || '', phase: 'punchline' }],
-                () => finishDirectJoke(container, state, sessionId, friendId, joke, 'one_liner'),
-                sessionId
-            );
-            return;
-        }
-
-        // 真正的急轉彎才進入猜題。
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            [
-                { text: '好，這次是真的讓你猜看看 😏', phase: 'opening', after: randomBetween(280, 560) },
-                { text: joke.question || '', phase: 'question' }
-            ],
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                showComposerChoices(container, state, getGuessChoices(joke), 'guess');
-                state.locked = false;
-            },
-            sessionId
-        );
-    }
-
-    function finishDirectJoke(container, state, sessionId, friendId, joke, kind) {
-        const friend = getMatchedFriend(state);
-        // 這裡只負責非 riddle；原 v6.1 的條件寫反，導致 story/dialogue/one_liner 全部在這裡直接 return，
-        // 因而笑友講完最後一句後 composer 永遠不會恢復。
-        if (!friend || !joke || isRiddleJoke(joke) || !isSessionActive(state, friendId, sessionId)) return;
-
-        const tag = {
-            story: '故事講完了。這次不用猜，單純陪你笑一下就好。',
-            dialogue: '好了，短劇散場。剛才那個場面，你有沒有覺得很熟悉？😂',
-            one_liner: '嗯，這種就是不用想太久，聽完就可以直接吐槽我的那種。'
-        }[kind] || '笑話講完了，謝謝你陪我玩一下。';
-
-        const messages = [];
-        if (joke.reveal) {
-            messages.push({ text: joke.reveal, phase: 'punchline' });
-        }
-        messages.push({ text: tag, phase: 'closing' });
-
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            messages,
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                showFeelingChoices(container, state);
-                state.locked = false;
-                vibrate(25);
-                playUiSound('success');
-            },
-            sessionId
-        );
-    }
-
-    function handleGuessChoice(container, state, index) {
-        const joke = state.currentJoke;
-        if (!joke || !isRiddleJoke(joke)) return;
-        const choices = getGuessChoices(joke);
-        submitGuessReply(container, state, choices[index] || choices[0]);
-    }
-
-    function submitFreeGuess(container, state) {
-        const input = container.querySelector('#joke-free-guess-input');
-        if (!input || !input.value.trim()) {
-            input?.focus();
-            return;
-        }
-        submitGuessReply(container, state, input.value.trim());
-    }
-
-    function submitGuessReply(container, state, selected) {
-        const friend = getMatchedFriend(state);
-        const joke = state.currentJoke;
-        if (!friend || !joke || !isRiddleJoke(joke) || state.locked) return;
-
-        state.selectedGuess = selected;
-        appendChatMessage(container, 'user', selected);
-        state.locked = true;
-        const composer = container.querySelector('#joke-composer');
-        if (composer) composer.innerHTML = '';
-
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-        const answerText = joke.answer ? `答案是：${joke.answer}！` : '答案揭曉囉！';
-        const reaction = randomItem([
-            '嗯……這個答案我先收下。',
-            '這個猜法我懂 😂',
-            '好，我不賣關子了。'
-        ]);
-
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            [
-                { text: reaction, phase: 'reaction', after: randomBetween(360, 760) },
-                { text: answerText, phase: 'answer' }
-            ],
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                showAnswerResponseChoices(container, state);
-                state.locked = false;
-            },
-            sessionId
-        );
-    }
-
-    function showAnswerResponseChoices(container, state) {
-        const composer = container.querySelector('#joke-composer');
-        if (!composer) return;
-        composer.innerHTML = `
-            <div class="joke-composer-label">知道答案之後，你想怎麼回？</div>
-            <div class="joke-choice-grid joke-answer-response-grid">
-                <button type="button" class="joke-choice-btn" data-joke-action="answer-response" data-value="0">喔～原來是這樣！</button>
-                <button type="button" class="joke-choice-btn" data-joke-action="answer-response" data-value="1">等等，我懂了 😂</button>
-                <button type="button" class="joke-choice-btn" data-joke-action="answer-response" data-value="2">你繼續，我想聽後面 👂</button>
-            </div>
-        `;
-    }
-
-    function submitAnswerResponse(container, state, index) {
-        const friend = getMatchedFriend(state);
-        const joke = state.currentJoke;
-        if (!friend || !joke || !isRiddleJoke(joke) || state.locked) return;
-
-        const replies = [
-            '喔～原來是這樣！',
-            '等等，我懂了 😂',
-            '你繼續，我想聽後面 👂'
-        ];
-        const reply = replies[index] || replies[0];
-        appendChatMessage(container, 'user', reply);
-        state.locked = true;
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-
-        const explanation = joke.explain || '重點就在最後那一下反轉：前面的情境讓你往一個方向想，最後再把它換個角度看。';
-        const followupsByStyle = {
-            '冷面型': ['你剛剛是不是有一瞬間很認真地相信答案就是你猜的那個？', '冷笑話講完，我會負責把空氣留給你。'],
-            '諧音型': ['我承認，這種笑點真的很仰賴最後那個字。', '如果你沒有笑，也可以把責任推給我的諧音。'],
-            '動物型': ['其實這題最可愛的地方，是答案完全沒打算跟你講道理。', '好啦，這隻腦袋今天先到這裡。'],
-            '食物型': ['這個包袱大概就是最後一口才出現。', '我覺得它還可以配一杯飲料。'],
-            '校園型': ['這題如果出現在考卷上，我大概會先懷疑老師。', '反正這不是成績，猜不到也沒關係。'],
-            '反轉型': ['你剛剛走的路很合理，可惜這題故意在最後轉彎。', '這就是我最喜歡的地方：前面都認真，最後才耍賴。'],
-            '科技型': ['簡單說，就是前面建立了一個假邏輯，最後執行了不同的程式。', '系統暫時不需要更新，你已經懂了。'],
-            '荒謬型': ['它沒有多深奧，只是最後突然決定不講武德。', '有些笑話就是這樣，邏輯走到一半就請假了。'],
-            '溫柔型': ['不用很用力理解啦，抓到那個小小反差就好。', '有懂就好，不懂也可以把它當成一個小腦洞。'],
-            '短梗型': ['重點就一個：最後那一下。', '好，包袱收乾淨。'],
-            '生活擬人型': ['就是把日常裡很普通的事情，稍微歪一下。', '生活本身有時候就很會開玩笑。'],
-            '長篇純笑話': ['這種題目不是要你考滿分，是陪你繞一下再回來。', '好，這個小故事的轉彎處你現在有抓到了。']
-        };
-        const style = getFriendStyle(friend);
-        const followups = followupsByStyle[style] || followupsByStyle['冷面型'];
-
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            [
-                { text: `其實梗在這裡：${explanation}`, phase: 'punchline', after: randomBetween(520, 980) },
-                { text: randomItem(followups), phase: 'response' }
-            ],
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                showFeelingChoices(container, state);
-                state.locked = false;
-            },
-            sessionId
-        );
-    }
-
-    function showJokeExplanation(container, state) {
-        const joke = state.currentJoke;
-        if (!joke?.explain) return;
-        const composer = container.querySelector('#joke-composer');
-        if (!composer) return;
-        const panel = composer.querySelector('.joke-explain-panel');
-        const trigger = composer.querySelector('.joke-explain-card');
-        if (!panel || !trigger) return;
-        const isOpen = panel.classList.toggle('is-open');
-        trigger.classList.toggle('is-open', isOpen);
-        trigger.setAttribute('aria-expanded', String(isOpen));
-    }
-
-    function showFeelingChoices(container, state, includeExplain = true) {
-        const composer = container.querySelector('#joke-composer');
-        if (!composer) return;
-        const explainHtml = includeExplain && state.currentJoke?.explain ? `
-            <div class="joke-explain-wrap">
-                <button type="button" class="joke-explain-card" data-joke-action="explain" aria-expanded="false">
-                    <span class="joke-explain-icon">💡</span>
-                    <span class="joke-explain-copy"><strong>想知道為什麼好笑？</strong><small>看看這題的梗怎麼落下來</small></span>
-                    <span class="joke-explain-arrow">⌄</span>
-                </button>
-                <div class="joke-explain-panel"><div class="joke-explain-inner">${escapeHTML(state.currentJoke.explain)}</div></div>
-            </div>
-        ` : '';
-        composer.innerHTML = `
-            ${explainHtml}
-            <div class="joke-composer-label">這次的笑話：</div>
-            <div class="joke-feel-grid">
-                <button type="button" data-joke-action="feel-good">😂 有笑到</button>
-                <button type="button" data-joke-action="feel-mild">🙂 微微笑</button>
-                <button type="button" data-joke-action="feel-flat">😐 我在努力</button>
-            </div>
-        `;
-    }
-
-    function getConversationLeaveChance(friend, roundCount) {
-        const style = getFriendStyle(friend);
-        const base = {
-            '長篇純笑話': 0.18,
-            '冷面型': 0.12,
-            '諧音型': 0.14,
-            '動物型': 0.10,
-            '食物型': 0.12,
-            '校園型': 0.10,
-            '反轉型': 0.14,
-            '科技型': 0.12,
-            '荒謬型': 0.12,
-            '溫柔型': 0.08,
-            '短梗型': 0.11,
-            '生活擬人型': 0.10
-        }[style] ?? 0.12;
-        return Math.min(0.45, base + Math.max(0, roundCount - 1) * 0.08);
-    }
-
-    function getFarewellMessages(friend) {
-        const style = getFriendStyle(friend);
-        const byStyle = {
-            '長篇純笑話': [
-                '好啦，我今天的故事庫先收起來。',
-                '改天再找你，我還有幾個故事沒有講完。'
-            ],
-            '冷面型': [
-                '我先撤了，免得今天冷笑話超標。',
-                '下次見。記得替我跟氣氛說聲對不起。'
-            ],
-            '諧音型': [
-                '我先閃了，再講下去可能會諧過頭。',
-                '今天就到這裡，梗先留著。'
-            ],
-            '動物型': [
-                '我要去找點東西吃了，先溜～ 🐾',
-                '下次再來陪你玩！'
-            ],
-            '食物型': [
-                '我先去忙了，麵包還在等我顧火。',
-                '今天先到這裡，下次再端新的上來。'
-            ],
-            '校園型': [
-                '好啦，下課鐘聲響了，我先走一步。',
-                '下次再來，不然我真的要遲到了。'
-            ],
-            '反轉型': [
-                '我先走囉。你以為這是結尾？對，就是結尾。',
-                '下次見，別太早猜到我的套路。'
-            ],
-            '科技型': [
-                '我先暫停服務一下，CPU 需要休息。',
-                '聊天連線先到這裡，下次再重新連線。'
-            ],
-            '荒謬型': [
-                '我突然有事情要去做——至於是什麼，我也不知道。',
-                '先撤退。今天的正常思考額度用完了。'
-            ],
-            '溫柔型': [
-                '今天先聊到這裡就好。',
-                '你不用一直待在這裡，也可以去做自己的事。下次見。'
-            ],
-            '短梗型': [
-                '好啦，我先走。',
-                '下次再丟一個短的給你。'
-            ],
-            '生活擬人型': [
-                '我先去忙一下日常，今天就聊到這裡。',
-                '下次再見。生活還沒演完。'
-            ]
-        };
-        return byStyle[style] || byStyle['溫柔型'];
-    }
-
-    const LEAVE_REPLY_CHOICES = [
-        { text: '好呀，下次見 👋', reaction: '👋' },
-        { text: '好，去忙吧～😊', reaction: '😊' },
-        { text: '掰掰！謝謝你今天陪我聊 ❤️', reaction: '❤️' }
-    ];
-
-    function appendLeaveNotice(container, state, friend) {
-        const feed = container.querySelector('.joke-chat-feed');
-        if (!feed) return;
-        const notice = document.createElement('div');
-        notice.className = 'joke-chat-leave-notice';
-        notice.innerHTML = `<span class="joke-chat-leave-dot"></span><strong>${escapeHTML(friend.name)}</strong><span>已離開聊天室</span>`;
-        feed.appendChild(notice);
-        feed.scrollTop = feed.scrollHeight;
-    }
-
-    function showLeaveReplyChoices(container, state) {
-        const friend = getMatchedFriend(state);
-        const composer = container.querySelector('#joke-composer');
-        if (!friend || !composer) return;
-
-        composer.innerHTML = `
-            <div class="joke-composer-label">要怎麼回 ${escapeHTML(friend.name)}？</div>
-            <div class="joke-choice-grid joke-leave-reply-grid">
-                ${LEAVE_REPLY_CHOICES.map((choice, index) => `
-                    <button type="button" class="joke-choice-btn joke-leave-reply-btn" data-joke-action="leave-reply" data-value="${index}">
-                        ${escapeHTML(choice.text)}
-                    </button>
-                `).join('')}
-            </div>
-        `;
-        state.locked = false;
-    }
-
-    function completeFriendLeave(container, state, replyIndex) {
-        const friend = getMatchedFriend(state);
-        if (!friend || state.locked) return;
-        const choice = LEAVE_REPLY_CHOICES[replyIndex] || LEAVE_REPLY_CHOICES[0];
-
-        const userRow = appendChatMessage(container, 'user', choice.text);
-        const composer = container.querySelector('#joke-composer');
-        if (composer) composer.innerHTML = '';
-
-        state.locked = true;
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-
-        // 模擬「看到訊息後按了一個表情反應」：先在使用者訊息上掛反應，再送最後一句。
-        later(state, () => {
-            if (!isSessionActive(state, friendId, sessionId)) return;
-            addMessageReaction(userRow, choice.reaction);
-            playUiSound('success');
-            vibrate(18);
-
-            const finalReplies = {
-                '👋': ['收到～那我先走啦！👋', '好呀，下次再來找我聊。'],
-                '😊': ['好，先去忙一下～你也慢慢來。', '收到，那我先離開一下囉 😊'],
-                '❤️': ['我也很開心今天有陪你聊一下。', '那就先這樣，謝謝你陪我玩～ ❤️']
-            }[choice.reaction] || ['好呀，那我先走啦！'];
-
-            queueFriendMessages(
-                container,
-                state,
-                friend,
-                [{ text: randomItem(finalReplies), phase: 'closing' }],
-                () => {
-                    if (!isSessionActive(state, friendId, sessionId)) return;
-                    appendLeaveNotice(container, state, friend);
-                    state.locked = false;
-                    showNextButton(container, 'next-friend', '❤️ 回到笑友列表');
-                },
-                sessionId
-            );
-        }, randomBetween(420, 900), sessionId);
-    }
-
-    function handleEndChatChoice(container, state, replyIndex = 0) {
-        const friend = getMatchedFriend(state);
-        if (!friend || state.locked) return;
-        const options = [
-            '🌿 今天先這樣，我先去忙了。',
-            '🌿 今天先這樣，謝謝你陪我聊。',
-            '🌿 我先離開囉，下次見。'
-        ];
-        appendChatMessage(container, 'user', options[replyIndex] || options[0]);
-        endConversation(container, state, 'user');
-    }
-
-    function endConversation(container, state, reason = 'auto') {
-        const friend = getMatchedFriend(state);
-        if (!friend || state.locked) return;
-        state.locked = true;
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-        const farewell = getFarewellMessages(friend);
-
-        // 這裡只講「為什麼先離開」，不直接宣布離開；說完理由後再讓使用者回覆。
-        const reasonMessages = reason === 'user'
-            ? [
-                { text: '好呀，我剛好也差不多要去忙一下了。', phase: 'response' },
-                { text: randomItem(farewell), phase: 'closing' }
-            ]
-            : [
-                { text: randomItem(farewell), phase: 'closing' }
-            ];
-
-        const composer = container.querySelector('#joke-composer');
-        if (composer) composer.innerHTML = '';
-
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            reasonMessages,
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                showLeaveReplyChoices(container, state);
-            },
-            sessionId
-        );
-    }
-
-    function getContinueChoices() {
-        return [
-            { text: '好啊，再來一個！😂', action: 'continue-joke', value: 0 },
-            { text: '可以，我還沒聽夠 👀', action: 'continue-joke', value: 1 },
-            { text: '今天先這樣，謝謝你 🌿', action: 'end-chat', value: 0 }
-        ];
-    }
-
-    function showContinueChoices(container, state) {
-        const friend = getMatchedFriend(state);
-        const composer = container.querySelector('#joke-composer');
-        if (!friend || !composer) return;
-        const choices = getContinueChoices();
-
-        composer.innerHTML = `
-            <div class="joke-composer-label">還要再聊一個嗎？</div>
-            <div class="joke-choice-grid joke-continue-choice-grid">
-                ${choices.map(choice => `
-                    <button type="button" class="joke-choice-btn joke-continue-choice-btn" data-joke-action="${choice.action}" data-value="${choice.value}">
-                        ${escapeHTML(choice.text)}
-                    </button>
-                `).join('')}
-            </div>
-        `;
-    }
-
-    function maybeContinueAfterRound(container, state) {
-        const friend = getMatchedFriend(state);
-        if (!friend || state.locked) return;
-
-        const reachedMax = state.jokeRoundCount >= state.sessionMaxJokes;
-        const shouldLeave = reachedMax || Math.random() < getConversationLeaveChance(friend, state.jokeRoundCount);
-
-        if (shouldLeave) {
-            endConversation(container, state, 'auto');
-            return;
-        }
-        showContinueChoices(container, state);
-    }
-
-    function finishRound(container, state, mood) {
-        const friend = getMatchedFriend(state);
-        if (!friend || state.locked) return;
-        const messages = {
-            'feel-good': '我就知道！😎 那我今天的工作完成一半了。',
-            'feel-mild': '微微笑也算成功，我收下這個小小成就。',
-            'feel-flat': '沒關係，今天笑不出來也不用勉強。我們先一起待一下。'
-        };
-        const userMessages = {
-            'feel-good': '😂 有笑到',
-            'feel-mild': '🙂 微微笑',
-            'feel-flat': '😐 我在努力'
-        };
-
-        appendChatMessage(container, 'user', userMessages[mood]);
-        state.locked = true;
-
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            [{ text: messages[mood], phase: 'response' }],
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                state.locked = false;
-                maybeContinueAfterRound(container, state);
-            },
-            sessionId
-        );
-    }
-
-    function continueJoke(container, state, choiceIndex = 0) {
-        const friend = getMatchedFriend(state);
-        if (!friend || state.locked) return;
-        if (state.jokeRoundCount >= state.sessionMaxJokes) {
-            maybeContinueAfterRound(container, state);
-            return;
-        }
-
-        const choices = getContinueChoices().filter(choice => choice.action === 'continue-joke');
-        const selectedChoice = choices[choiceIndex] || choices[0];
-        appendChatMessage(container, 'user', selectedChoice.text);
-        const composer = container.querySelector('#joke-composer');
-        if (composer) composer.innerHTML = '';
-        state.locked = true;
-        const sessionId = state.sessionId;
-        const friendId = friend.id;
-        const transition = randomItem([
-            '好啊，我還有一個想到就想講的。',
-            '行，那我再找一個比較適合你的。',
-            '可以，第二回合開始。'
-        ]);
-        queueFriendMessages(
-            container,
-            state,
-            friend,
-            [{ text: transition, phase: 'response' }],
-            () => {
-                if (!isSessionActive(state, friendId, sessionId)) return;
-                prepareJoke(container, state);
-            },
-            sessionId
-        );
-    }
-
-    function goNextFriend(container, state) {
-        invalidateSession(state);
-        state.screen = 'browse';
-        state.currentFriend = null;
-        state.matchedFriendId = null;
+    };
+
+    const openBuddyChat = (buddyId) => {
+        clearAllTimers();
+        state.buddy = BUDDIES.find(b => b.id === buddyId) || BUDDIES[0];
         state.currentJoke = null;
-        state.selectedGuess = null;
-        state.selectedIntro = null;
-        state.jokeRoundCount = 0;
-        state.sessionMaxJokes = randomBetween(1, 3);
-        state.locked = false;
-        state.index += 1;
-        if (state.index >= state.stack.length) {
-            state.stack = shuffle(FRIENDS);
-            state.index = 0;
+        state.jokePhase = 'idle';
+        state.combo = 0;
+        state.drawer = null;
+        state.roomTemp = 26;
+        state.view = 'chat';
+        renderShell();
+
+        const b = state.buddy;
+        const greets = bGreeting(b);
+        if (b.isGroup) {
+            greets.forEach((g, idx) => schedule(() => {
+                pushMsg({ role: 'bot', subSender: g.sender, text: g.text });
+                if (idx === greets.length - 1) schedule(() => sendNextJoke(), 620);
+            }, 220 + idx * 620));
+        } else {
+            greets.forEach((line, idx) => schedule(() => {
+                pushMsg({ role: 'bot', text: line });
+                if (idx === greets.length - 1) schedule(() => sendNextJoke(), 580);
+            }, 200 + idx * 580));
         }
-        state.sessionId += 1;
-        render(container, state);
-    }
+    };
 
-    function goBack(container, state) {
-        if (state.screen === 'chat' || state.screen === 'match') {
-            invalidateSession(state);
-            state.screen = 'browse';
-            state.currentFriend = null;
-            state.matchedFriendId = null;
-            state.currentJoke = null;
-            state.jokeRoundCount = 0;
-            state.sessionMaxJokes = randomBetween(1, 3);
-            state.locked = false;
-            state.sessionId += 1;
-            render(container, state);
-            return true;
+    const pickUnseenJoke = (buddy, forceSecret = false) => {
+        const list = bJokes(buddy);
+        const prog = getBuddyProg(buddy.id);
+        const lvl = getLvlMeta(prog.chats).lvl;
+        let pool = list.filter((j, i) => (forceSecret ? j.secret : (!j.secret || lvl >= 2)) && !prog.seen.includes(i));
+        if (pool.length === 0) {
+            if (!forceSecret) prog.seen = [];
+            pool = list.filter(j => forceSecret ? j.secret : (!j.secret || lvl >= 2));
         }
-        return false;
-    }
+        const pickObj = pool[Math.floor(Math.random() * pool.length)] || list[0];
+        const idx = list.indexOf(pickObj);
+        if (!prog.seen.includes(idx)) prog.seen.push(idx);
+        saveAll();
+        const cloned = { ...pickObj, _uid: `${buddy.id}_${isEn() ? 'en' : 'zh'}_${idx}` };
+        if (Array.isArray(pickObj.opts) && pickObj.opts.length > 1) {
+            const order = pickObj.opts.map((_, i) => i);
+            for (let i = order.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+            }
+            cloned.opts = order.map((o) => pickObj.opts[o]);
+            if (typeof pickObj.ans === 'number') {
+                cloned.ans = order.indexOf(pickObj.ans);
+            }
+        }
+        return cloned;
+    };
 
-    function mountFeature(container) {
-        const state = createState();
-        container.classList.add('joke-feature-host');
+    const updateHeaderStats = () => {
+        const b = state.buddy;
+        if (!b) return;
+        const lv = getLvlMeta(getBuddyProg(b.id).chats);
+        const lvlEl = container.querySelector('#jk-chat-lvl');
+        const coinEl = container.querySelector('#jk-chat-coins');
+        const comboEl = container.querySelector('#jk-combo-pill');
+        if (lvlEl) lvlEl.textContent = `Lv.${lv.lvl} ${lv.title}`;
+        if (coinEl) coinEl.textContent = state.coins;
+        if (comboEl) {
+            comboEl.classList.toggle('show', state.combo >= 2);
+            comboEl.textContent = L(`連擊 x${state.combo}`, `Combo x${state.combo}`);
+        }
+    };
 
-        // 使用事件委派，確保之後動態生成的聊天選項也能正常點擊。
-        const onClick = (event) => {
-            const button = event.target.closest?.('[data-joke-action]');
-            if (!button || !container.contains(button)) return;
-            if (state.locked) return;
-            handleAction(container, state, button.dataset.jokeAction, button.dataset.value || '');
+    const showTyping = (show) => {
+        const list = container.querySelector('#jk-messages');
+        if (!list) return;
+        const ex = list.querySelector('#jk-typing-row');
+        if (ex) ex.remove();
+        if (show) {
+            const row = document.createElement('div');
+            row.className = 'jk-msg-row bot'; row.id = 'jk-typing-row';
+            const lvl = getLvlMeta(getBuddyProg(state.buddy.id).chats).lvl;
+            const duo = getDuoMeta(state.buddy, 'matcha');
+            row.innerHTML = `<div class="jk-mini-avatar">${getBuddyAvatar(duo.avId, 26, lvl)}</div><div class="jk-bubble jk-typing"><span></span><span></span><span></span></div>`;
+            list.appendChild(row);
+            list.scrollTop = list.scrollHeight;
+        }
+    };
+
+    const pushMsg = (msg) => {
+        if (msg.role === 'bot') {
+            playBuddyVoice(state.buddy ? state.buddy.pitch : 380, msg.type === 'spoiler' ? 3 : 2);
+            bounceHeaderAvatar();
+        } else if (msg.role === 'user') playBuddyVoice(540, 1);
+
+        const list = container.querySelector('#jk-messages');
+        if (!list) return;
+        const b = state.buddy;
+        const lvl = getLvlMeta(getBuddyProg(b.id).chats).lvl;
+        const row = document.createElement('div');
+        row.className = `jk-msg-row ${msg.role}`;
+
+        if (msg.role === 'system') {
+            row.innerHTML = `<div class="jk-bubble">${escapeHTML(msg.text)}</div>`;
+        } else if (msg.role === 'user') {
+            if (msg.type === 'sticker') {
+                const st = STICKERS.find(s => s.id === msg.stickerId) || STICKERS[0];
+                row.innerHTML = `<div class="jk-bubble jk-sticker-bubble">${st.svg}</div>`;
+            } else {
+                row.innerHTML = `<div class="jk-bubble">${escapeHTML(msg.text).replace(/\n/g, '<br>')}</div>`;
+            }
+        } else {
+            const duo = getDuoMeta(b, msg.subSender);
+            const avId = duo.avId;
+            const sender = duo.sender;
+            if (msg.type === 'spoiler') {
+                const isSaved = state.favs.some(f => f.uid === msg.jokeUid);
+                row.innerHTML = `
+                    <div class="jk-mini-avatar">${getBuddyAvatar(avId, 26, lvl)}</div>
+                    <div class="jk-msg-col">
+                        <span class="jk-sender-name">${escapeHTML(sender)}</span>
+                        <div class="jk-spoiler-wrap" role="button" tabindex="0" aria-expanded="false" aria-label="${L('點擊或按 Enter 揭曉謎底', 'Tap or press Enter to reveal punchline')}">
+                            <div class="jk-spoiler-content">
+                                <div>${escapeHTML(msg.a).replace(/\n/g, '<br>')}</div>
+                            </div>
+                            <div class="jk-spoiler-mist">${ico('sparkles', 13)}<span>${L('點擊或向右滑開謎底', 'Tap or swipe to reveal punchline')}</span></div>
+                        </div>
+                        <div class="jk-spoiler-foot" aria-hidden="true">
+                            <span>${escapeHTML(bName(b))}</span>
+                            <button type="button" class="jk-save-star ${isSaved ? 'saved' : ''}" tabindex="-1">${ico(isSaved ? 'starFilled' : 'star', 11)}<span>${isSaved ? L('已收藏', 'Saved') : L('收藏', 'Save')}</span></button>
+                        </div>
+                    </div>
+                `;
+                const wrap = row.querySelector('.jk-spoiler-wrap');
+                const foot = row.querySelector('.jk-spoiler-foot');
+                const saveBtn = row.querySelector('.jk-save-star');
+                let sx = 0, down = false;
+                const reveal = () => {
+                    if (wrap.classList.contains('revealed')) return;
+                    wrap.classList.add('revealed');
+                    wrap.setAttribute('aria-expanded', 'true');
+                    foot?.setAttribute('aria-hidden', 'false');
+                    saveBtn?.removeAttribute('tabindex');
+                    triggerBuddyFx(b.fx);
+                    bounceHeaderAvatar();
+                    const fxColors = b.fx === 'frost' ? ['#78B4DC', '#CBE7F5', '#FFFFFF'] : (b.fx === 'petals' || b.fx === 'owl') ? ['#D7BFE0', '#F4DC9A', '#9B6E9F'] : ['#7A9F6E', '#D4A373', '#D67D68', '#F4DC9A'];
+                    window.SafeFX?.burst(wrap, { count: 18, shape: ['star', 'petal'], colors: fxColors, speed: 4.5 });
+                };
+                wrap.onclick = () => reveal();
+                wrap.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault(); reveal();
+                    }
+                });
+                wrap.addEventListener('pointerdown', (e) => { down = true; sx = e.clientX; });
+                wrap.addEventListener('pointermove', (e) => { if (down && Math.abs(e.clientX - sx) > 28) { down = false; sx = 0; reveal(); } });
+                const clearSpoilerPtr = () => { down = false; sx = 0; };
+                wrap.addEventListener('pointerup', clearSpoilerPtr);
+                wrap.addEventListener('pointercancel', clearSpoilerPtr);
+                wrap.addEventListener('pointerleave', clearSpoilerPtr);
+
+                saveBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    const btn = e.currentTarget;
+                    const idx = state.favs.findIndex(f => f.uid === msg.jokeUid);
+                    if (idx >= 0) { state.favs.splice(idx, 1); btn.classList.remove('saved'); btn.innerHTML = `${ico('star', 11)}<span>${L('收藏', 'Save')}</span>`; }
+                    else {
+                        state.favs.unshift({ uid: msg.jokeUid, q: msg.q, a: msg.a, buddyName: bName(b) });
+                        btn.classList.add('saved');
+                        btn.innerHTML = `${ico('starFilled', 11)}<span>${L('已收藏', 'Saved')}</span>`;
+                        playChime();
+                    }
+                    SafeStorage.setJSON(FAV_KEY, state.favs);
+                };
+            } else {
+                row.innerHTML = `
+                    <div class="jk-mini-avatar">${getBuddyAvatar(avId, 26, lvl)}</div>
+                    <div class="jk-msg-col">
+                        <span class="jk-sender-name">${escapeHTML(sender)}</span>
+                        <div class="jk-bubble">${escapeHTML(msg.text).replace(/\n/g, '<br>')}${msg.score ? `<div class="jk-score-card">${ico('starFilled', 13)}<span>${L(`梗王評分：${msg.score} / 10 分`, `Comedy Score: ${msg.score} / 10`)}</span></div>` : ''}</div>
+                    </div>
+                `;
+            }
+        }
+        list.appendChild(row);
+        list.scrollTop = list.scrollHeight;
+    };
+
+    const sendNextJoke = (forceSecret = false) => {
+        if (!state.buddy) return;
+        state.jokePhase = 'idle';
+        updateDock();
+        showTyping(true);
+        schedule(() => {
+            showTyping(false);
+            const joke = pickUnseenJoke(state.buddy, forceSecret);
+            state.currentJoke = joke;
+            state.jokePhase = 'question';
+            if (joke.secret) pushMsg({ role: 'system', text: L('私藏彩蛋解鎖：笑友拿出壓箱底神梗！', 'Secret Gem Unlocked: Your buddy pulled out a rare joke!') });
+            pushMsg({ role: 'bot', subSender: state.buddy.isGroup ? 'matcha' : null, text: joke.q });
+            updateDock();
+        }, 620);
+    };
+
+    const sendPunchline = (prefix = null, bonusCoins = 1) => {
+        if (!state.currentJoke || state.jokePhase === 'revealed') return;
+        const j = state.currentJoke;
+        state.jokePhase = 'revealed';
+        updateDock();
+        showTyping(true);
+        schedule(() => {
+            showTyping(false);
+            if (prefix) pushMsg({ role: 'bot', subSender: state.buddy.isGroup ? 'redbean' : null, text: prefix });
+            schedule(() => {
+                pushMsg({ role: 'bot', subSender: state.buddy.isGroup ? 'redbean' : null, type: 'spoiler', jokeUid: j._uid, q: j.q, a: j.a });
+                const prog = getBuddyProg(state.buddy.id);
+                const prevLv = getLvlMeta(prog.chats).lvl;
+                prog.chats++;
+                state.coins += bonusCoins;
+                saveAll();
+                updateHeaderStats();
+                if (!rewardedJokeUids.has(j._uid)) {
+                    rewardedJokeUids.add(j._uid);
+                    window.SafeSanctuary?.recordActivity({ featureId: 'jokes', labelZh: '笑友茶室舒心一笑', labelEn: 'Comedy Buddy Laugh', dewdrops: 1, silent: true });
+                }
+                const nextLv = getLvlMeta(prog.chats);
+                if (nextLv.lvl > prevLv) {
+                    state.coins += 3;
+                    saveAll();
+                    updateHeaderStats();
+                    pushMsg({ role: 'system', text: L(`交情升級！成為「${nextLv.title}」，獎勵 +3 微笑幣！`, `Bond Level Up! Now "${nextLv.title}" (+3 Smile Coins!)`) });
+                }
+                updateDock();
+            }, prefix ? 380 : 100);
+        }, 520);
+    };
+
+    const handleGuess = (txt, optIdx = null) => {
+        if (!state.currentJoke || state.jokePhase !== 'question') return;
+        pushMsg({ role: 'user', text: txt });
+        if (optIdx !== null && optIdx === state.currentJoke.ans) {
+            state.combo++;
+            const gain = state.combo >= 2 ? 3 : 2;
+            sendPunchline(
+                state.combo >= 2
+                    ? L(`腦洞連擊 x${state.combo}！完全猜中！（微笑幣 +${gain}）`, `Brain Combo x${state.combo}! Spot on! (+${gain} Coins)`)
+                    : L(`賓果答對啦！（微笑幣 +${gain}）快撥開確認完整解答：`, `Bingo! (+${gain} Coins) Reveal the punchline below:`),
+                gain
+            );
+        } else {
+            state.combo = 0;
+            sendPunchline(
+                optIdx === null
+                    ? L(`「${txt}」這猜法超有創意！來看看我的版本：`, `"${txt}" — love that creative guess! Here is my punchline:`)
+                    : L('哈哈差一點點，不過你的腦洞也很有趣！撥開看答案：', 'Haha so close—great imagination though! Reveal the answer:'),
+                1
+            );
+        }
+    };
+
+    const giftSnack = (snackId) => {
+        const sn = TEA_SNACKS.find(s => s.id === snackId);
+        if (!sn || !state.buddy) return;
+        const snLbl = L(sn.name, sn.nameEn);
+        if (state.coins < sn.cost) {
+            pushMsg({ role: 'system', text: L(`微笑幣不足（需 ${sn.cost} 枚），多猜幾題就能免費賺微笑幣囉！`, `Need ${sn.cost} Smile Coins—play a couple jokes to earn more!`) });
+            return;
+        }
+        state.coins -= sn.cost;
+        const prog = getBuddyProg(state.buddy.id);
+        pushMsg({ role: 'user', text: L(`請你吃一份【${snLbl}】！`, `Treated you to [${snLbl}]!`) });
+        toggleDrawer(null);
+
+        schedule(() => {
+            const prevLv = getLvlMeta(prog.chats).lvl;
+            if (snackId === state.buddy.favSnack) {
+                prog.chats += 3;
+                saveAll();
+                updateHeaderStats();
+                playChime();
+                bounceHeaderAvatar();
+                window.SafeFX?.burst(container.querySelector('#jk-head-av'), { count: 22, shape: ['star', 'petal'], colors: ['#F4DC9A', '#D4A373', '#7A9F6E', '#EBA695'], speed: 4.8 });
+                pushMsg({ role: 'bot', subSender: state.buddy.isGroup ? 'redbean' : null, text: L(`天啊！！【${snLbl}】是我最愛的夢幻茶點！好感度大爆發 +3！為你加碼一則私藏神梗！`, `WHOA!! [${snLbl}] is my all-time favorite treat! Bond +3! Unlocking a Secret Gem joke for you!`) });
+                schedule(() => sendNextJoke(true), 700);
+            } else if (snackId === state.buddy.dislikeSnack) {
+                prog.chats += 1;
+                saveAll();
+                updateHeaderStats();
+                playRimshot();
+                pushMsg({
+                    role: 'bot', subSender: state.buddy.isGroup ? 'matcha' : null,
+                    text: state.buddy.fx === 'frost'
+                        ? L(`燙燙燙！！給我【${snLbl}】我差點當場融化成一碗溫開水啦！(；▽；)`, `HOT HOT HOT!! [${snLbl}] nearly melted me into a puddle! (；▽；)`)
+                        : L(`哎呀【${snLbl}】好反差喔，不過看在你這麼暖心的份上還是吃光光！`, `Ooh, [${snLbl}] is a wild plot twist—still eating every bite since you brought it!`)
+                });
+            } else {
+                prog.chats += 1;
+                saveAll();
+                updateHeaderStats();
+                pushMsg({ role: 'bot', subSender: state.buddy.isGroup ? 'matcha' : null, text: L(`哇謝謝你請我吃【${snLbl}】！配著講笑話太幸福了（好感 +1）`, `Thank you for the [${snLbl}]! Jokes taste even better with snacks (Bond +1)`) });
+            }
+            const nextLv = getLvlMeta(prog.chats);
+            if (nextLv.lvl > prevLv) {
+                state.coins += 3;
+                saveAll();
+                updateHeaderStats();
+                pushMsg({ role: 'system', text: L(`交情升級！成為「${nextLv.title}」，獎勵 +3 微笑幣！`, `Bond Level Up! Now "${nextLv.title}" (+3 Smile Coins!)`) });
+            }
+        }, 420);
+    };
+
+    const tellReverseJoke = (idx) => {
+        const rj = REVERSE_JOKES[idx];
+        if (!rj || !state.buddy) return;
+        toggleDrawer(null);
+        const qStr = isEn() && rj.qEn ? rj.qEn : rj.q;
+        const aStr = isEn() && rj.aEn ? rj.aEn : rj.a;
+        pushMsg({ role: 'user', text: `${qStr}\n${L('答案：', 'Answer: ')}${aStr}` });
+        showTyping(true);
+        schedule(() => {
+            showTyping(false);
+            const score = 7 + Math.floor(Math.random() * 4);
+            const comments = isEn() ? {
+                cold_pun: score >= 9 ? 'Sub-zero perfection! You actually chilled me—official Arctic apprentice!' : 'Nice chill factor! One degree colder and we can turn off the AC!',
+                brain_teaser: score >= 9 ? 'Whoa, that twist almost stumped a master sleuth! Respect!' : 'Clever clue placement—high marks from the agency!',
+                cozy_humor: 'Haha now I feel even cozier melting into the couch—you have natural comedic timing.',
+                manzai: 'Adding this straight into our next stage set! Partner, write this down!',
+                late_trivia: 'Soft, witty, and adorable—our late-night listeners would smile so warmly.'
+            } : {
+                cold_pun: score >= 9 ? '這溫度很到位，連我都被你冷到了！收你當極地徒弟！' : '不錯不錯，再冰一點就可以省更多冷氣費了！',
+                brain_teaser: score >= 9 ? '喔喔這反轉角度居然差點考倒謎題專家！佩服！' : '線索埋得挺巧的，我給你高分過關！',
+                cozy_humor: '哈哈哈笑完更想躺平了，你超有講笑話的天分耶。',
+                manzai: '哇這段直接收進我們下次巡演劇本！搭檔快抄筆記！',
+                late_trivia: '軟綿綿又很機智呢，深夜聽眾一定會被你逗笑的。'
+            };
+            state.coins += 2;
+            saveAll();
+            updateHeaderStats();
+            const replyTxt = comments[state.buddy.category] || comments.cold_pun;
+            pushMsg({ role: 'bot', subSender: state.buddy.isGroup ? 'redbean' : null, text: `${replyTxt} (${L('+2 微笑幣', '+2 Coins')})`, score });
+            playChime();
+        }, 680);
+    };
+
+    const toggleDrawer = (which) => {
+        state.drawer = state.drawer === which ? null : which;
+        container.querySelector('#jk-drawer-snacks')?.classList.toggle('open', state.drawer === 'snacks');
+        container.querySelector('#jk-drawer-reverse')?.classList.toggle('open', state.drawer === 'reverse');
+    };
+
+    const updateDock = () => {
+        const quickEl = container.querySelector('#jk-quick-replies');
+        if (!quickEl || !state.buddy) return;
+        const j = state.currentJoke;
+
+        if (state.jokePhase === 'question' && j) {
+            quickEl.innerHTML = `
+                ${(j.opts || []).map((o, i) => `<button class="jk-reply-chip" data-opt="${i}">${escapeHTML(o)}</button>`).join('')}
+                <button class="jk-reply-chip" data-act="hint">${ico('lightbulb', 11)} ${L('提示', 'Hint')}</button>
+                <button class="jk-reply-chip primary" data-act="giveup">${L('猜不到快說！', 'Tell me!')}</button>
+            `;
+            quickEl.querySelectorAll('[data-opt]').forEach(b => { b.onclick = () => handleGuess(b.textContent, parseInt(b.dataset.opt, 10)); });
+            const hb = quickEl.querySelector('[data-act="hint"]');
+            if (hb) hb.onclick = () => {
+                pushMsg({ role: 'user', text: L('給我一點小提示！', 'Give me a tiny hint!') });
+                hb.disabled = true; hb.style.opacity = '0.45';
+                schedule(() => pushMsg({ role: 'bot', subSender: state.buddy.isGroup ? 'redbean' : null, text: `${L('小提示：', 'Hint: ')}${j.hint}` }), 380);
+            };
+            quickEl.querySelector('[data-act="giveup"]').onclick = () => {
+                pushMsg({ role: 'user', text: L('投降！快公布答案！', 'I give up—spill it!') });
+                state.combo = 0;
+                sendPunchline(null, 1);
+            };
+        } else if (state.jokePhase === 'revealed') {
+            const manzaiBranches = state.buddy.isGroup && j && j.branchA
+                ? `<button class="jk-reply-chip" data-br="A">${escapeHTML(j.branchA[0])}</button><button class="jk-reply-chip" data-br="B">${escapeHTML(j.branchB[0])}</button>`
+                : '';
+            quickEl.innerHTML = `
+                <button class="jk-reply-chip primary" id="jk-btn-more">${ico('refresh', 11)} ${L('再聽一個', 'Another Joke')}</button>
+                ${manzaiBranches}
+                <button class="jk-reply-chip" id="jk-btn-switch">${L('換笑友', 'Switch Buddy')}</button>
+            `;
+            quickEl.querySelector('#jk-btn-more').onclick = () => { pushMsg({ role: 'user', text: L('再來一個！', 'Hit me with another!') }); sendNextJoke(false); };
+            quickEl.querySelector('#jk-btn-switch').onclick = () => { clearAllTimers(); state.view = 'lobby'; renderShell(); };
+            quickEl.querySelectorAll('[data-br]').forEach(btn => {
+                btn.onclick = () => {
+                    const br = btn.dataset.br === 'A' ? j.branchA : j.branchB;
+                    quickEl.querySelectorAll('[data-br]').forEach(x => x.remove());
+                    pushMsg({ role: 'user', text: br[0] + '!' });
+                    schedule(() => pushMsg({ role: 'bot', subSender: 'redbean', text: br[1] }), 350);
+                    schedule(() => pushMsg({ role: 'bot', subSender: 'matcha', text: br[2] }), 820);
+                };
+            });
+        } else {
+            quickEl.innerHTML = '';
+        }
+    };
+
+    const renderChat = (el) => {
+        const b = state.buddy;
+        const lv = getLvlMeta(getBuddyProg(b.id).chats);
+        el.innerHTML = `
+            <div class="jk-chat-shell ${b.wp || ''}">
+                <canvas class="jk-amb-canvas" id="jk-amb-canvas"></canvas>
+                <div class="jk-fx-layer" id="jk-fx-layer"><div class="jk-frost-vignette"></div></div>
+                <div class="jk-chat-header">
+                    <div class="jk-chat-head-left">
+                        <button type="button" class="jk-pill-btn" id="jk-back-lobby" style="padding:4px 7px;" aria-label="${L('返回笑友大廳', 'Back to Buddy Lobby')}">${ico('arrowLeft', 13)}</button>
+                        <div class="jk-mini-avatar jk-head-avatar" id="jk-head-av" role="button" tabindex="0" aria-label="${L('戳戳笑友打招呼', 'Poke buddy')}" title="${L('戳戳笑友打招呼', 'Poke buddy')}" style="flex:0 0 38px;height:38px;">${getBuddyAvatar(b.id, 34, lv.lvl)}</div>
+                        <div>
+                            <div class="jk-chat-name">${escapeHTML(bName(b))}</div>
+                            <div class="jk-chat-status">
+                                <span class="jk-lvl-tag" id="jk-chat-lvl" style="--b-color:${b.color};--b-soft:${b.soft};">Lv.${lv.lvl} ${lv.title}</span>
+                                <span class="jk-combo-pill" id="jk-combo-pill"></span>
+                                ${b.fx === 'frost' ? `<span class="jk-temp-pill" id="jk-temp-pill">${L(`室溫 ${state.roomTemp}°C`, `${state.roomTemp}°C`)}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="jk-head-tools">
+                        <button class="jk-tool-chip gold" id="jk-toggle-snacks">${ico('sparkles', 12)}<span>${L('茶點', 'Snack')} (<b id="jk-chat-coins">${state.coins}</b>)</span></button>
+                        <button class="jk-tool-chip" id="jk-toggle-reverse">${L('反考他', 'Quiz')}</button>
+                        <button class="jk-tool-chip gold" id="jk-rimshot-btn">${ico('music', 11)}<span>${L('咚嚓', 'Rimshot')}</span></button>
+                    </div>
+                </div>
+
+                <div class="jk-messages" id="jk-messages"></div>
+
+                <div class="jk-drawer" id="jk-drawer-snacks">
+                    <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--jk-sub);font-weight:700;">
+                        <span>${L('送中笑友最愛茶點可解鎖私藏神梗！', 'Gift their favorite treat to unlock a Secret Gem joke!')}</span>
+                        <button class="jk-tool-chip" id="jk-close-sn">${L('收起', 'Hide')}</button>
+                    </div>
+                    <div class="jk-snack-grid">
+                        ${TEA_SNACKS.map(s => `<button class="jk-snack-btn" data-gift="${s.id}">${s.svg}<span>${L(s.name, s.nameEn)}</span><span style="color:var(--jk-gold);">${s.cost} ${L('幣', 'c')}</span></button>`).join('')}
+                    </div>
+                </div>
+
+                <div class="jk-drawer" id="jk-drawer-reverse">
+                    <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--jk-sub);font-weight:700;">
+                        <span>${L(`挑一則笑話丟給${bName(b)}，看他給幾分並賺微笑幣！`, `Pitch a joke to ${bName(b)} for a 1–10 score + Smile Coins!`)}</span>
+                        <button class="jk-tool-chip" id="jk-close-rv">${L('收起', 'Hide')}</button>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                        ${REVERSE_JOKES.map((r, i) => {
+                            const qTxt = isEn() && r.qEn ? r.qEn : r.q;
+                            return `<button class="jk-reply-chip" data-rev="${i}">${escapeHTML(qTxt.slice(0, 26))}…</button>`;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <div class="jk-dock">
+                    <div class="jk-quick-replies" id="jk-quick-replies"></div>
+                    <div class="jk-input-row">
+                        <input type="text" class="jk-text-input" id="jk-custom-input" aria-label="${L('輸入回答或跟笑友拌嘴', 'Type a guess or banter')}" placeholder="${L('打字亂猜答案或跟笑友拌嘴…', 'Type a wild guess or banter…')}" maxlength="60">
+                        <button class="jk-send-btn" id="jk-send-custom" aria-label="${L('傳送', 'Send')}">${ico('send', 15)}</button>
+                    </div>
+                    <div class="jk-sticker-bar">
+                        ${STICKERS.map(st => `<button class="jk-sticker-btn" data-sticker="${st.id}">${st.svg}<span>${L(st.label, st.labelEn)}</span></button>`).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        el.querySelector('#jk-back-lobby').onclick = () => { clearAllTimers(); state.view = 'lobby'; renderShell(); };
+        requestAnimationFrame(() => startChatAmbienceCanvas(b));
+
+        const headAv = el.querySelector('#jk-head-av');
+        const pokeHeadAvatar = () => {
+            bounceHeaderAvatar();
+            playBuddyVoice(b.pitch, 2);
+            window.SafeFX?.burst(headAv, { count: 10, shape: 'star', colors: [b.color, '#F4DC9A'] });
+            pushMsg({ role: 'system', text: L(`你輕輕戳了戳${bName(b)}的臉頰，軟呼呼的！`, `You gently poked ${bName(b)}'s squishy cheek!`) });
         };
-        container.addEventListener('click', onClick);
+        if (headAv) {
+            headAv.onclick = pokeHeadAvatar;
+            headAv.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokeHeadAvatar(); }
+            });
+        }
+        const tempEl = el.querySelector('#jk-temp-pill');
+        if (tempEl) {
+            tempEl.setAttribute('role', 'button');
+            tempEl.setAttribute('tabindex', '0');
+            const warmRoom = () => {
+                state.roomTemp = Math.min(26, state.roomTemp + 6);
+                tempEl.textContent = L(`室溫 ${state.roomTemp}°C`, `${state.roomTemp}°C`);
+                window.SafeFX?.burst(tempEl, { count: 10, shape: 'petal', colors: ['#EBA695', '#F4DC9A'] });
+            };
+            tempEl.onclick = warmRoom;
+            tempEl.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); warmRoom(); }
+            });
+        }
+        el.querySelector('#jk-rimshot-btn').onclick = playRimshot;
+        el.querySelector('#jk-toggle-snacks').onclick = () => toggleDrawer('snacks');
+        el.querySelector('#jk-toggle-reverse').onclick = () => toggleDrawer('reverse');
+        el.querySelector('#jk-close-sn').onclick = () => toggleDrawer(null);
+        el.querySelector('#jk-close-rv').onclick = () => toggleDrawer(null);
+        el.querySelectorAll('[data-gift]').forEach(btn => { btn.onclick = () => giftSnack(btn.dataset.gift); });
+        el.querySelectorAll('[data-rev]').forEach(btn => { btn.onclick = () => tellReverseJoke(parseInt(btn.dataset.rev, 10)); });
 
-        render(container, state);
-        window.currentFeatureBack = () => goBack(container, state);
-
-        return {
-            destroy() {
-                invalidateSession(state);
-                window.currentFeatureBack = null;
-                container.removeEventListener('click', onClick);
-                container.classList.remove('joke-feature-host');
-                container.innerHTML = '';
+        const inputEl = el.querySelector('#jk-custom-input');
+        const submitCustom = () => {
+            const val = inputEl.value.trim();
+            if (!val) return;
+            inputEl.value = '';
+            if (state.jokePhase === 'question') handleGuess(val, null);
+            else {
+                pushMsg({ role: 'user', text: val });
+                schedule(() => pushMsg({ role: 'bot', subSender: b.isGroup ? 'matcha' : null, text: L(`收到「${val}」！要不要再聽下一個段子或請我吃茶點呀？`, `Heard "${val}"! Want another joke or ready for teahouse snacks?`) }), 380);
             }
         };
-    }
+        el.querySelector('#jk-send-custom').onclick = submitCustom;
+        inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitCustom(); });
 
-    function renderJokes(container) {
-        const lifecycle = mountFeature(container);
-        // ★ 把 destroy 真正交給 Safe Space Router，避免舊聊天室計時器/事件殘留。
-        window.currentFeatureCleanup = lifecycle?.destroy || null;
-    }
+        el.querySelectorAll('.jk-sticker-btn').forEach(btn => {
+            btn.onclick = () => {
+                const sid = btn.dataset.sticker;
+                pushMsg({ role: 'user', type: 'sticker', stickerId: sid });
+                const rep = bStickerReplies(b)[sid];
+                if (rep) {
+                    schedule(() => {
+                        if (typeof rep === 'string') pushMsg({ role: 'bot', text: rep });
+                        else {
+                            pushMsg({ role: 'bot', subSender: rep.sender, text: rep.text });
+                            if (rep.follow) schedule(() => pushMsg({ role: 'bot', subSender: rep.follow.sender, text: rep.follow.text }), 500);
+                        }
+                    }, 380);
+                }
+            };
+        });
+        updateDock();
+    };
 
-    // 註冊給目前版本與 Stage 1–3 版本的 renderer registry。
-    window.renderJokes = renderJokes;
-    try {
-        if (typeof renderers !== 'undefined' && renderers) {
-            renderers.renderJokes = renderJokes;
-        }
-    } catch (_) {}
-})();
+    const renderFavs = (el) => {
+        el.innerHTML = `
+            <div class="jk-lobby-bar">
+                <strong style="font-size:0.9rem;">${L('我的私房笑點簿', 'Saved Favorite Jokes')}</strong>
+                <button class="jk-pill-btn" id="jk-favs-back">${ico('arrowLeft', 12)}<span>${L('回茶樓大廳', 'Back')}</span></button>
+            </div>
+            <div class="jk-buddy-scroll">
+                ${state.favs.length === 0
+                    ? `<div style="text-align:center;padding:48px 16px;color:var(--jk-sub);">${ico('star', 34)}<div style="margin-top:8px;">${L('還沒收藏私房笑點，快找笑友聊一輪吧！', 'No saved jokes yet—chat with a buddy and tap Save!')}</div></div>`
+                    : state.favs.map((f, i) => `
+                        <div class="jk-fav-card">
+                            <div style="font-size:0.86rem;font-weight:700;">${escapeHTML(f.q).replace(/\n/g, '<br>')}</div>
+                            <div style="font-size:0.84rem;color:var(--jk-accent);font-weight:700;">${escapeHTML(f.a).replace(/\n/g, '<br>')}</div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:var(--jk-sub);">
+                                <span>${L('來自：', 'From: ')}${escapeHTML(f.buddyName)}</span>
+                                <div style="display:flex;gap:5px;">
+                                    <button class="jk-pill-btn" style="padding:2px 8px;" data-cp="${i}">${ico('copy', 11)}<span>${L('複製', 'Copy')}</span></button>
+                                    <button type="button" class="jk-pill-btn" style="padding:2px 8px;" data-dl="${i}" aria-label="${L('刪除收藏笑話', 'Delete saved joke')}">${ico('trash', 11)}</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')
+                }
+            </div>
+        `;
+        el.querySelector('#jk-favs-back').onclick = () => { state.view = 'lobby'; renderShell(); };
+        el.querySelectorAll('[data-cp]').forEach(btn => {
+            btn.onclick = async () => {
+                const it = state.favs[parseInt(btn.dataset.cp, 10)];
+                if (!it) return;
+                const ok = window.SafeClipboard ? await window.SafeClipboard.copy(`${it.q}\n${it.a}`) : false;
+                btn.innerHTML = ok ? `${ico('check', 11)}<span>${L('已複製', 'Copied')}</span>` : `${ico('copy', 11)}<span>${L('失敗', 'Err')}</span>`;
+            };
+        });
+        el.querySelectorAll('[data-dl]').forEach(btn => {
+            btn.onclick = () => { state.favs.splice(parseInt(btn.dataset.dl, 10), 1); SafeStorage.setJSON(FAV_KEY, state.favs); renderShell(); };
+        });
+    };
+
+    window.currentFeatureBack = () => {
+        if (state.drawer) { toggleDrawer(null); return true; }
+        if (state.view !== 'lobby') { clearAllTimers(); state.view = 'lobby'; renderShell(); return true; }
+        return false;
+    };
+    window.currentFeatureCleanup = () => clearAllTimers();
+
+    renderShell();
+};

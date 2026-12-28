@@ -1,0 +1,17 @@
+# Dependencies & build outputs
+node_modules/
+www/
+.qa-screenshots/
+
+# Secrets & local deployment configs
+server/wrangler.toml
+.env
+.env.*
+
+# Local mobile QA harness, venv & generated run traces
+mobile-agent-testers/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log

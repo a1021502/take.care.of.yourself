@@ -8,39 +8,76 @@ let speechTimeout;
 let lastInteractionTime = 0;
 
 const comfortMessages = [
-    '記得喝水喔 <span class="kaomoji">( ˘ ³˘)♥</span>',
-    '深呼吸～ <span class="kaomoji">( ´ ▽ ` )ﾉ</span>',
-    '我在這裡陪你 <span class="kaomoji">(´• ω •`)</span>',
-    '你做得很好 <span class="kaomoji">(๑•̀ㅂ•́)و✧</span>',
-    '休息一下吧 <span class="kaomoji">_(:3 」∠ )_</span>',
-    '慢慢來 <span class="kaomoji">(・∀・)</span>',
-    '放輕鬆～ <span class="kaomoji">(￣▽￣)~*</span>',
-    '感受當下 <span class="kaomoji">(❁´◡`❁)</span>',
-    '抱抱 <span class="kaomoji">(つ´ω`)つ</span>'
+    ['記得喝水喔 <span class="kaomoji">( ˘ ³˘)♥</span>', 'Remember to sip some water <span class="kaomoji">( ˘ ³˘)♥</span>'],
+    ['深呼吸～ <span class="kaomoji">( ´ ▽ ` )ﾉ</span>', 'Take a gentle breath~ <span class="kaomoji">( ´ ▽ ` )ﾉ</span>'],
+    ['我在這裡陪你 <span class="kaomoji">(´• ω •`)</span>', 'I am right here with you <span class="kaomoji">(´• ω •`)</span>'],
+    ['你做得很好 <span class="kaomoji">(๑•̀ㅂ•́)و✧</span>', 'You are doing great <span class="kaomoji">(๑•̀ㅂ•́)و✧</span>'],
+    ['休息一下吧 <span class="kaomoji">_(:3 」∠ )_</span>', 'Take a soft little rest <span class="kaomoji">_(:3 」∠ )_</span>'],
+    ['慢慢來 <span class="kaomoji">(・∀・)</span>', 'No rush, go slowly <span class="kaomoji">(・∀・)</span>'],
+    ['放輕鬆～ <span class="kaomoji">(￣▽￣)~*</span>', 'Let your shoulders drop~ <span class="kaomoji">(￣▽￣)~*</span>'],
+    ['感受當下 <span class="kaomoji">(❁´◡`❁)</span>', 'Notice this gentle moment <span class="kaomoji">(❁´◡`❁)</span>'],
+    ['抱抱 <span class="kaomoji">(つ´ω`)つ</span>', 'Sending a soft hug <span class="kaomoji">(つ´ω`)つ</span>']
 ];
 
-function initPetSystem() {
-    const savedX = localStorage.getItem('petX');
-    const savedY = localStorage.getItem('petY');
-
-    if (savedX && savedY) {
-        petEl.style.left = savedX + 'px';
-        petEl.style.top = savedY + 'px';
-    } else {
-        petEl.style.left = (window.innerWidth - 100) + 'px';
-        petEl.style.top = '100px';
-    }
-
-    setupPetInteraction();
-    updatePetVisibility();
-    if (isPetActive) startPetBehavior();
+function clampPetToViewport() {
+    if (!petEl) return;
+    const rawX = parseFloat(petEl.style.left);
+    const rawY = parseFloat(petEl.style.top);
+    if (Number.isNaN(rawX) || Number.isNaN(rawY)) return;
+    const clampedX = Math.min(Math.max(12, window.innerWidth - 92), Math.max(12, rawX));
+    const clampedY = Math.min(Math.max(76, window.innerHeight - 96), Math.max(76, rawY));
+    petEl.style.left = Math.round(clampedX) + 'px';
+    petEl.style.top = Math.round(clampedY) + 'px';
 }
 
-function updatePetVisibility() {
-    if (isPetActive) {
+function updatePetAriaLabel() {
+    if (!petEl) return;
+    const isEn = window.SafeI18n && window.SafeI18n.isEn();
+    petEl.setAttribute('aria-label', isEn
+        ? 'Dough Spirit: Tap or press Enter for a gentle comfort note'
+        : '麵糰精靈：點擊或按 Enter 獲得安撫小語');
+    const petSpeech = document.getElementById('pet-speech');
+    if (petSpeech && petSpeech.classList.contains('show')) {
+        petSpeech.innerHTML = isEn ? 'I am right here~ <span class="kaomoji">(❁´◡`❁)</span>' : '我在這裡陪你～ <span class="kaomoji">(❁´◡`❁)</span>';
+    }
+}
+
+function initPetSystem() {
+    const savedX = SafeStorage.getText('petX', '');
+    const savedY = SafeStorage.getText('petY', '');
+
+    if (savedX && savedY) {
+        const clampedX = Math.min(window.innerWidth - 92, Math.max(12, parseFloat(savedX)));
+        const clampedY = Math.min(window.innerHeight - 96, Math.max(76, parseFloat(savedY)));
+        petEl.style.left = clampedX + 'px';
+        petEl.style.top = clampedY + 'px';
+    } else {
+        petEl.style.left = (window.innerWidth - 96) + 'px';
+        petEl.style.top = '88px';
+    }
+
+    petEl.setAttribute('role', 'button');
+    petEl.setAttribute('tabindex', '0');
+    updatePetAriaLabel();
+    petEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            resumeAudioContext();
+            triggerInteraction();
+        }
+    });
+
+    window.addEventListener('resize', clampPetToViewport);
+    setupPetInteraction();
+    updatePetVisibility(true);
+}
+
+function updatePetVisibility(silent = false) {
+    const calmOn = Boolean(typeof document !== 'undefined' && document.body && document.body.classList.contains('calm-mode'));
+    if (isPetActive && !calmOn) {
         petEl.style.display = 'block';
         startPetBehavior();
-        showSpeech('我回來了！', 2000);
+        if (!silent) showSpeech(window.SafeI18n && window.SafeI18n.isEn() ? 'I am back!' : '我回來了！', 2000);
     } else {
         petEl.style.display = 'none';
         stopPetBehavior();
@@ -50,7 +87,10 @@ function updatePetVisibility() {
 function startPetBehavior() {
     clearInterval(petMoveInterval);
     petMoveInterval = setInterval(() => {
-        if(!isDragging) movePetRandomly();
+        if (isDragging || document.hidden) return;
+        const activeModal = document.getElementById('active-feature-container');
+        if (activeModal && activeModal.style.display === 'flex') return;
+        movePetRandomly();
     }, 12000);
 }
 
@@ -60,20 +100,43 @@ function stopPetBehavior() {
 
 function movePetRandomly() {
     petEl.classList.add('auto-moving');
-    const maxX = window.innerWidth - 90;
-    const maxY = window.innerHeight - 90;
-    const randomX = Math.max(20, Math.random() * maxX);
-    const randomY = Math.max(80, Math.random() * maxY);
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    // Stay gently along side margins so the mascot never drifts over center feature cards
+    const sideGutter = Math.max(12, (vw - 660) / 2 - 90);
+    let targetX;
+    if (vw >= 780) {
+        const onRight = Math.random() > 0.35;
+        targetX = onRight
+            ? vw - 94 - Math.random() * Math.min(60, sideGutter)
+            : 14 + Math.random() * Math.min(60, sideGutter);
+    } else {
+        // Mobile: stay tucked near top-right or right edge away from main buttons
+        targetX = vw - 86;
+    }
+    const targetY = 88 + Math.random() * Math.max(40, vh - 210);
 
-    petEl.style.left = randomX + 'px';
-    petEl.style.top = randomY + 'px';
-
-    localStorage.setItem('petX', randomX);
-    localStorage.setItem('petY', randomY);
+    petEl.style.left = Math.round(targetX) + 'px';
+    petEl.style.top = Math.round(targetY) + 'px';
 }
 
 function setupPetInteraction() {
-    let startX, startY, initialLeft, initialTop, moveDistance = 0;
+    let startX, startY, prevX, prevY, initialLeft, initialTop, maxDisp = 0;
+
+    const attachDragListeners = () => {
+        window.addEventListener('mousemove', doDrag);
+        window.addEventListener('mouseup', endDrag);
+        window.addEventListener('touchmove', doDrag, { passive: false });
+        window.addEventListener('touchend', endDrag);
+        window.addEventListener('touchcancel', endDrag);
+    };
+    const detachDragListeners = () => {
+        window.removeEventListener('mousemove', doDrag);
+        window.removeEventListener('mouseup', endDrag);
+        window.removeEventListener('touchmove', doDrag);
+        window.removeEventListener('touchend', endDrag);
+        window.removeEventListener('touchcancel', endDrag);
+    };
 
     const startDrag = (e) => {
         if(!isPetActive) return;
@@ -82,8 +145,10 @@ function setupPetInteraction() {
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
         startX = clientX; startY = clientY;
+        prevX = clientX; prevY = clientY;
         initialLeft = petEl.offsetLeft; initialTop = petEl.offsetTop;
-        moveDistance = 0;
+        maxDisp = 0;
+        attachDragListeners();
         resumeAudioContext();
     };
 
@@ -94,17 +159,22 @@ function setupPetInteraction() {
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
         const dx = clientX - startX;
         const dy = clientY - startY;
-        moveDistance += Math.abs(dx) + Math.abs(dy);
+        const disp = Math.hypot(dx, dy);
+        if (disp > maxDisp) maxDisp = disp;
+        prevX = clientX; prevY = clientY;
         petEl.style.left = (initialLeft + dx) + 'px';
         petEl.style.top = (initialTop + dy) + 'px';
     };
 
-    const endDrag = (e) => {
+    const endDrag = () => {
         if (!isDragging) return;
         isDragging = false;
-        localStorage.setItem('petX', parseInt(petEl.style.left));
-        localStorage.setItem('petY', parseInt(petEl.style.top));
-        if (moveDistance < 10) {
+        detachDragListeners();
+        clampPetToViewport();
+        if (maxDisp >= 10) {
+            SafeStorage.setText('petX', parseInt(petEl.style.left, 10) || 12);
+            SafeStorage.setText('petY', parseInt(petEl.style.top, 10) || 88);
+        } else {
             const now = Date.now();
             if (now - lastInteractionTime > 300) {
                 triggerInteraction();
@@ -113,28 +183,73 @@ function setupPetInteraction() {
         }
     };
     petEl.addEventListener('mousedown', startDrag);
-    window.addEventListener('mousemove', doDrag);
-    window.addEventListener('mouseup', endDrag);
-    petEl.addEventListener('touchstart', startDrag, {passive: false});
-    window.addEventListener('touchmove', doDrag, {passive: false});
-    window.addEventListener('touchend', endDrag);
+    petEl.addEventListener('touchstart', startDrag, { passive: true });
+}
+
+function playPetChime() {
+    if (!window.canPlaySfx || !window.canPlaySfx()) return;
+    if (window.SafeAudio && typeof window.SafeAudio.chord === 'function') {
+        window.SafeAudio.chord([523.25, 659.25], { type: 'sine', dur: 0.14, vol: 0.055, stagger: 0.045 });
+        return;
+    }
+    const ctx = window.getSafeAudioContext?.();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.045);
+        g.gain.setValueAtTime(0.055, now + i * 0.045);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.14);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now + i * 0.045); osc.stop(now + i * 0.045 + 0.15);
+    });
 }
 
 function triggerInteraction() {
-    if (navigator.vibrate) navigator.vibrate(50);
-    if (isSfxOn) playExhaleSound();
+    window.triggerHaptic?.(20);
+    if (isSfxOn) playPetChime();
     const body = petEl.querySelector('.pet-svg-body');
     body.classList.remove('pet-shake');
     void petEl.offsetWidth;
     body.classList.add('pet-shake');
-    const msg = comfortMessages[Math.floor(Math.random() * comfortMessages.length)];
+    window.SafeFX?.burst(petEl, {
+        count: 10,
+        shape: ['star', 'petal'],
+        colors: ['#F4DC9A', '#7A9F6E', '#F4C4B8', '#D4A373'],
+        speed: 3.2,
+        ringRadius: 42
+    });
+    const pair = comfortMessages[Math.floor(Math.random() * comfortMessages.length)];
+    const msg = Array.isArray(pair) ? (window.SafeI18n && window.SafeI18n.isEn() ? pair[1] : pair[0]) : pair;
     showSpeech(msg, 3500);
+}
+
+function alignSpeechBubble(petSpeech) {
+    if (!petSpeech || !petEl) return;
+    const vw = window.innerWidth || 360;
+    const petRect = petEl.getBoundingClientRect();
+    const petCenterX = petRect.left + petRect.width / 2;
+    const maxBubbleW = Math.min(240, vw - 24);
+    petSpeech.style.maxWidth = `${maxBubbleW}px`;
+    const estW = Math.min(maxBubbleW, Math.max(120, petSpeech.scrollWidth || 180));
+    // Compute clamped left in viewport coords, then convert to pet-local offset
+    const desiredLeft = Math.max(12, Math.min(vw - estW - 12, petCenterX - estW / 2));
+    const localLeft = desiredLeft - petRect.left;
+    const tailX = Math.max(18, Math.min(estW - 18, petCenterX - desiredLeft));
+    petSpeech.style.left = `${Math.round(localLeft)}px`;
+    petSpeech.style.right = 'auto';
+    petSpeech.style.setProperty('--tail-x', `${Math.round(tailX)}px`);
+    petSpeech.style.transformOrigin = `${Math.round(tailX)}px bottom`;
 }
 
 function showSpeech(text, duration) {
     if (speechTimeout) clearTimeout(speechTimeout);
     const petSpeech = document.getElementById('pet-speech');
+    if (!petSpeech) return;
     petSpeech.innerHTML = text;
+    alignSpeechBubble(petSpeech);
     petSpeech.classList.add('show');
     speechTimeout = setTimeout(() => {
         petSpeech.classList.remove('show');

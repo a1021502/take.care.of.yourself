@@ -2,50 +2,107 @@
  * Safe Space - Core Theme & Splash
  * Extracted from the original monolithic index(2).html.
  */
-        /* --- 🎨 核心視覺變數 (日夜切換系統) --- */
+        /* --- 核心視覺變數 (日夜切換系統) --- */
         :root {
             /* 日間模式 (預設) */
-            --primary: #7A9F6E;       /* 抹茶綠 */
-            --primary-dark: #58754F;
+            --primary: #7A9F6E;       /* 抹茶綠（裝飾／標題） */
+            --primary-btn: #4E6E44;   /* WCAG AA 按鈕深抹茶綠（白字對比 5.66:1） */
+            --primary-dark: #3E5A36;
             --primary-light: #EBF2EA;
             --bg: #FCFAF7;            /* 米白 */
             --card-bg: #FFFFFF;
-            --text-main: #5C5552;     /* 深暖灰 */
-            --text-sub: #9E9894;
-            --accent-warm: #D67D68;
+            --text-main: #524B48;     /* 深暖灰 */
+            --text-sub: #66605C;      /* WCAG AA 暖石灰（米白與淺綠底皆 >= 4.5:1） */
+            --accent-warm: #A94735;   /* WCAG AA 溫暖陶土紅（白底對比 5.4:1） */
             --radius-box: 24px;
             --radius-btn: 16px;
-            --shadow-soft: 0 8px 20px rgba(122, 159, 110, 0.15);
+            --shadow-soft: 0 8px 20px rgba(74, 58, 44, 0.12);
+            --shadow-card: 0 6px 18px rgba(74, 58, 44, 0.08);
             --glass: rgba(255, 255, 255, 0.90);
-            --border-color: rgba(0,0,0,0.05);
-            --pet-glow: drop-shadow(0 4px 6px rgba(0,0,0,0.15)); /* 麵團陰影 */
+            --border-color: rgba(82, 75, 72, 0.12);
+            --pet-glow: drop-shadow(0 4px 7px rgba(74, 58, 44, 0.16)); /* 麵糰暖陰影 */
+            /* 統一三曲線溫室動效憲法 (Art Direction) */
+            --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+            --ease-dough: cubic-bezier(0.34, 1.38, 0.64, 1);
+            --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+            /* 共享手繪圖示自適應底色 Token（解決暗色模式對比崩潰） */
+            --ico-tint-sage: #EBF2EA;
+            --ico-tint-warm: #F5E6C8;
+            --ico-tint-blush: #FCEAE6;
+            --ico-tint-sky: #D9EFF8;
+            --ico-tint-paper: #FDF8F0;
+            --ico-tint-lavender: #F3EBF5;
+            --ico-tint-surface: #FFFFFF;
+            --ico-halo-opacity: 0.62;
+            /* 麵糰精靈角色模型表光影變數 (10 點鐘暖陽) */
+            --dough-hi: #FFFDF9;
+            --dough-mid: #F9F2E7;
+            --dough-shade: #E8DDD0;
+            --dough-stroke: #5C5552;
+            --dough-blush: #F5BDB2;
+            --dough-shadow: rgba(74, 58, 44, 0.13);
+            /* 全站語意化 Z-Index 階層 */
+            --z-pet: 950;
+            --z-fab: 960;
+            --z-feature: 1000;
+            --z-tarot-modal: 2000;
+            --z-fx: 2600;
+            --z-settings: 3000;
+            --z-tour: 3300;
+            --z-tour-ui: 3320;
+            --z-hub: 3700;
+            --z-export: 3800;
+            --z-splash: 9999;
+            --z-lock: 10030;
+            --z-confirm: 10040;
         }
 
-        /* 🌙 深色模式 (溫暖的深夜可可色) */
+        /* 深色模式 (溫暖的深夜可可色) */
         body.dark-mode {
             --primary: #9BC58B;       /* 亮一點的綠，對比才夠 */
+            --primary-btn: #9BC58B;
             --primary-dark: #BCE0AF;
             --primary-light: #3D3A37; /* 深卡其背景 */
             --bg: #2C2927;            /* 深咖啡黑 */
             --card-bg: #383533;       /* 稍微亮一點的灰褐 */
             --text-main: #EDE8E4;     /* 暖白 */
-            --text-sub: #ACA59F;      /* 暖灰 */
-            --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.4);
+            --text-sub: #B8B0AA;      /* 暖灰 */
+            --accent-warm: #F2A799;   /* 深色模式高可讀暖陶粉 */
+            --shadow-soft: 0 8px 22px rgba(18, 14, 11, 0.44);
+            --shadow-card: 0 6px 18px rgba(18, 14, 11, 0.36);
             --glass: rgba(44, 41, 39, 0.90);
-            --border-color: rgba(255,255,255,0.1);
-            --pet-glow: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2)); /* 夜晚發光 */
+            --border-color: rgba(255,255,255,0.12);
+            --pet-glow: drop-shadow(0 0 12px rgba(244, 224, 186, 0.24)); /* 夜晚溫室月光暈 */
+            /* 暗色模式低明度柔霧底色：維持圖示內線 >= 7:1 對比 */
+            --ico-tint-sage: rgba(155, 197, 139, 0.22);
+            --ico-tint-warm: rgba(232, 193, 133, 0.22);
+            --ico-tint-blush: rgba(242, 167, 153, 0.22);
+            --ico-tint-sky: rgba(154, 198, 220, 0.22);
+            --ico-tint-paper: rgba(255, 250, 242, 0.12);
+            --ico-tint-lavender: rgba(211, 174, 216, 0.22);
+            --ico-tint-surface: rgba(44, 41, 39, 0.85);
+            --ico-halo-opacity: 0.18;
+            /* 暗色模式「月光糯米白」麵糰體積色階，消除生硬純白貼紙感 */
+            --dough-hi: #F4EDE2;
+            --dough-mid: #E5DBCD;
+            --dough-shade: #CFC3B3;
+            --dough-stroke: #4E4743;
+            --dough-blush: #E8A69B;
+            --dough-shadow: rgba(18, 14, 11, 0.34);
         }
 
         body {
-            font-family: "Zen Maru Gothic", sans-serif;
+            /* Offline-first warm rounded CJK font stack (auto-upgrades to Zen Maru Gothic when online or self-hosted WOFF2) */
+            font-family: "Zen Maru Gothic", "PingFang TC", "Hiragino Maru Gothic ProN", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, -apple-system, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
             margin: 0;
-            padding: 24px 20px;
+            padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
+            min-height: 100dvh;
             line-height: 1.6;
             -webkit-tap-highlight-color: transparent;
             /* 關鍵：預設隱藏捲軸，等 Splash 結束才打開 */
@@ -53,10 +110,10 @@
             transition: background-color 0.5s, color 0.5s;
         }
 
-        /* --- 🎬 啟動畫面 (動態敘事版) --- */
+        /* --- 啟動畫面 (動態敘事版) --- */
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: var(--bg); z-index: 9999;
+            background-color: var(--bg); z-index: var(--z-splash);
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             transition: opacity 0.8s ease-out;
@@ -67,48 +124,101 @@
         .splash-content { text-align: center; position: relative; }
 
         .splash-logo-container {
-            width: 140px; height: 140px; margin: 0 auto 30px auto;
+            width: 140px; height: 140px; margin: 0 auto 24px auto;
             position: relative;
-            /* 1. 麵團慢慢進來 (從上方降落) */
-            animation: doughEnter 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-            opacity: 0; /* 初始隱藏 */
+            /* 1. 麵團柔和降落，加快進場節奏避免緊急時久候 */
+            animation: doughEnter 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
         }
 
         /* 禪意麵團 */
         .zen-dough {
             width: 100%; height: 100%;
-            /* 2. 進場後接續呼吸動畫 */
-            animation: deepBreathe 6s ease-in-out infinite 2s; /* 延遲2秒等進場完 */
+            animation: deepBreathe 6s ease-in-out infinite 1.1s;
             filter: var(--pet-glow);
         }
 
         .splash-title {
-            font-size: 1.8rem; font-weight: 900; color: var(--primary);
+            font-size: 1.8rem; font-weight: 900; color: var(--primary-btn);
             letter-spacing: 2px; margin-bottom: 5px;
-            /* 3. 標題慢慢出現 */
             opacity: 0;
-            animation: fadeInUp 1.5s ease-out 1.5s forwards;
+            animation: fadeInUp 0.8s ease-out 0.25s forwards;
         }
         .splash-subtitle {
             font-size: 0.9rem; color: var(--text-sub); font-weight: 500;
-            margin-bottom: 50px; opacity: 0;
-            animation: fadeInUp 1.5s ease-out 1.8s forwards;
+            margin-bottom: 34px; opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+        }
+
+        .splash-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
         }
 
         .start-btn {
             font-size: 1rem; color: white; font-weight: 700;
-            padding: 14px 40px; 
-            background: var(--primary);
+            padding: 14px 42px; 
+            background: var(--primary-btn);
             border: none;
             border-radius: 50px; cursor: pointer;
-            box-shadow: 0 5px 15px rgba(122, 159, 110, 0.3);
-            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(78, 110, 68, 0.28);
+            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
             letter-spacing: 1px;
             opacity: 0;
-            /* 4. 按鈕淡入 + 搖動一下 */
-            animation: fadeInUp 1s ease-out 2.5s forwards, shakeBtn 0.5s ease-in-out 3s;
+            /* 即時可點擊，0.15s 快速淡入不耽誤使用者 */
+            animation: fadeInUp 0.65s ease-out 0.15s forwards;
         }
+        body.dark-mode .start-btn { color: #20251E; }
+        .start-btn:hover { filter: brightness(1.04); }
         .start-btn:active { transform: scale(0.95); }
+
+        .splash-sos-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(214, 125, 104, 0.45);
+            background: rgba(214, 125, 104, 0.1);
+            color: var(--accent-warm);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, border-color 0.2s;
+            opacity: 0;
+            animation: fadeInUp 0.65s ease-out 0.35s forwards;
+        }
+        .splash-sos-btn:hover {
+            background: rgba(214, 125, 104, 0.18);
+            border-color: var(--accent-warm);
+        }
+        .splash-sos-btn:active { transform: scale(0.96); }
+
+        .splash-skip-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 6px 12px;
+            box-sizing: border-box;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            cursor: pointer;
+            user-select: none;
+            opacity: 0;
+            animation: fadeInUp 0.65s ease-out 0.5s forwards;
+        }
+        .splash-skip-label input {
+            accent-color: var(--primary);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
 
         /* 動畫定義 */
         @keyframes doughEnter {
@@ -127,6 +237,31 @@
             0%, 100% { transform: rotate(0deg); }
             25% { transform: rotate(-5deg); }
             75% { transform: rotate(5deg); }
+        }
+
+        /* 全站 SVG 防壓縮保護：確保切換英文長字詞時所有圖示維持清晰不消失 */
+        svg {
+            flex-shrink: 0;
+        }
+
+        /* 鍵盤導覽焦點視覺提示 */
+        :focus-visible {
+            outline: 2.5px solid var(--primary-btn, var(--primary)) !important;
+            outline-offset: 2px;
+        }
+
+        /* 尊重系統「減少動態效果」偏好 */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .splash-logo-container, .splash-title, .splash-subtitle, .start-btn, .splash-sos-btn, .splash-skip-label {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
 
 

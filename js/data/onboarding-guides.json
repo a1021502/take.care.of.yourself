@@ -1,0 +1,1332 @@
+{
+  "home": {
+    "accent": "#7A9F6E",
+    "label": [
+      "首頁空間導覽",
+      "Home Sanctuary"
+    ],
+    "steps": [
+      {
+        "target": "#home-sanctuary-card",
+        "action": "observe",
+        "title": [
+          "你的心靈溫室脈動與諮商回顧",
+          "Sanctuary Pulse & Therapy Prep"
+        ],
+        "body": [
+          "每次做呼吸、練習 DBT 或完成微小行動都會累積「暖光露水」陪伴麵糰長大；點這裡可看情緒氣象日曆、最有效安撫配方，還能一鍵整理諮商前 1 分鐘回顧報告。",
+          "Every breath, DBT skill, or tiny step gathers Warm Dewdrops for your Dough companion! Open Mood Insights or 1-Minute Therapy Prep right here."
+        ]
+      },
+      {
+        "target": "#search-input",
+        "action": "observe",
+        "title": [
+          "關鍵字一秒找療癒工具",
+          "Instant Keyword Search"
+        ],
+        "body": [
+          "輸入「呼吸、塔羅、毛孩、焦慮」或英文關鍵字，工具箱會即時篩選，幫你省去翻找的力氣。",
+          "Type any word like breath, tarot, pets, or anxious to instantly filter the right tool without searching."
+        ]
+      },
+      {
+        "target": "#mood-grid-container",
+        "hitSelector": ".mood-card",
+        "action": "tap",
+        "title": [
+          "先點一個此刻的心情天氣",
+          "Tap Your Current Mood Weather"
+        ],
+        "body": [
+          "點擊最貼近你現在感受的天氣卡片，看看工具箱會有什麼變化！",
+          "Tap whichever weather card feels closest to your mood right now and watch what happens!"
+        ],
+        "after": [
+          "看見卡片發光和微光粒子了嗎？下方已經自動替你篩選出最適合此刻心情的療癒角落囉！",
+          "See the gentle sparkle? The toolbox below just filtered to the rooms that fit this exact mood!"
+        ]
+      },
+      {
+        "target": "#reset-filters-btn",
+        "action": "tap",
+        "title": [
+          "一鍵展開全部 14 個角落",
+          "Show All 14 Self-Care Rooms"
+        ],
+        "body": [
+          "再點一下「顯示全部功能」，把完整的療癒清單展開來看看。",
+          "Tap \"Show All Tools\" to bring back the full collection of 14 self-care spaces."
+        ],
+        "after": [
+          "所有角落都回來囉！你可以自由組合多種心情天氣篩選，也能隨時還原全部。",
+          "Every room is back! You can mix multiple mood filters anytime and reset with one tap."
+        ]
+      },
+      {
+        "target": "#fav-fab-btn",
+        "action": "observe",
+        "title": [
+          "打造自己的口袋收藏清單",
+          "Filter Your Favorite Rooms"
+        ],
+        "body": [
+          "每張功能卡右上角都有愛心，點亮後隨時按這顆「收藏」鈕就能只看最常陪你的口袋清單。",
+          "Tap the heart on any tool card to save it—then tap this Favorites pill anytime to view your go-to list."
+        ]
+      },
+      {
+        "target": "#quick-sos-btn",
+        "action": "observe",
+        "title": [
+          "右下角常駐「安心 SOS」",
+          "Always-Ready Quick SOS"
+        ],
+        "body": [
+          "覺得快喘不過氣或需要即時安撫時，右下角永遠放著這顆「安心 SOS」，一秒直達 24h 熱線與著陸急救艙。",
+          "Whenever overwhelm hits, this pinned Quick SOS button brings you straight to 24h helplines and the Panic Calm Pod."
+        ]
+      },
+      {
+        "target": "#toolbox .feature-card, #toolbox",
+        "action": "observe",
+        "title": [
+          "歡迎來到平安空間！",
+          "Welcome to Safe Space!"
+        ],
+        "body": [
+          "點任一張卡片就能進入專屬療癒角落，而且每個角落都有互動新手教學！左下角齒輪可切換深色模式、中英文、離線備份與重看教學。",
+          "Tap any card to enter its room—every tool has its own hands-on tour! The bottom-left gear holds dark mode, language, backup & guide replay."
+        ]
+      }
+    ]
+  },
+  "dbt_cards": {
+    "accent": "#7A9F6E",
+    "label": [
+      "DBT 自我照顧卡",
+      "DBT Skill Cards"
+    ],
+    "steps": [
+      {
+        "target": "#dbt-suds-slider",
+        "action": "input",
+        "title": [
+          "第一步：滑動 SUDS 情緒溫度計",
+          "Step 1: Slide Your SUDS Distress Meter"
+        ],
+        "body": [
+          "左右拖動滑桿標記你現在的緊繃度（0–10），看看下方 DBT 模組建議會如何即時切換！",
+          "Drag this 0–10 distress slider and watch how DBT recommendations adapt immediately!"
+        ],
+        "after": [
+          "看到了嗎？系統已依照正統 DBT 原則，替你點亮下方最貼合此刻強度的「適合此刻」模組徽章！",
+          "Notice how the matching DBT module card below just lit up with a \"Suggested\" badge based on your distress level!"
+        ]
+      },
+      {
+        "target": ".dbt-dough-btn.recommended, .dbt-dough-btn",
+        "action": "tap",
+        "title": [
+          "第二步：挑選 DBT 技能模組",
+          "Step 2: Choose a DBT Skill Module"
+        ],
+        "body": [
+          "點一下這張亮起的麵糰模組卡，開啟 3D 鋁箔技能卡包輪播台。",
+          "Tap this highlighted Dough module card to open the 3D foil skill pack carousel."
+        ],
+        "after": [
+          "歡迎來到 3D 卡包轉盤！你可以左右滑動旋轉 8 包鋁箔卡包，挑選最有眼緣的一包。",
+          "Welcome to the 3D foil carousel! Swipe left or right to spin the packs whenever you like."
+        ]
+      },
+      {
+        "target": "#dbt-c-stage",
+        "action": "tap",
+        "completeWhenExists": "#dbt-rip-3d",
+        "title": [
+          "第三步：輕點任一鋁箔卡包",
+          "Step 3: Tap a Foil Pack to Pick It"
+        ],
+        "body": [
+          "可以左右滑動轉看看，決定好後輕點正前方的卡包準備拆封！",
+          "Spin if you like, then tap the front foil pack to bring it up for unwrapping!"
+        ],
+        "after": [
+          "卡包拿在手上了！接著只要撕開鋁箔封口，就能抽出 3 張實戰技能卡。",
+          "Pack selected! Next, let us tear open the foil seal and draw 3 practical DBT skill cards."
+        ]
+      },
+      {
+        "target": "#dbt-quick-open, #dbt-rip-3d",
+        "action": "tap",
+        "title": [
+          "第四步：拆開鋁箔卡包！",
+          "Step 4: Open Your Skill Pack!"
+        ],
+        "body": [
+          "點一下「輕點直接拆開」（平常也可以手指向右滑開頂部虛線鋁箔喔！）。",
+          "Tap \"Quick Open Pack\" (you can also swipe right across the top foil strip anytime!)."
+        ],
+        "after": [
+          "閃耀金沙與祝福畫面出現囉！等會兒翻開卡背就能看見今天的 3 張 DBT 實戰技能卡。",
+          "Golden stardust burst! Next you will flip your drawn DBT cards and try their interactive practice widgets."
+        ]
+      },
+      {
+        "target": "#dbt-tab-binder",
+        "action": "observe",
+        "title": [
+          "互動練習器＋39 張完整技能手冊",
+          "Interactive Widgets & 39-Card Binder"
+        ],
+        "body": [
+          "點開任意一張 DBT 卡片都能使用專屬互動練習器（STOP / TIPP / DEAR MAN / 五感安撫），上方「39 張技能手冊」也能收藏、記錄練習次數與下載隨身應對卡 PNG！",
+          "Tap any revealed card to open interactive STOP / TIPP / DEAR MAN / Self-Soothe tools—and browse all 39 cards or export pocket PNGs in the Binder above!"
+        ]
+      }
+    ]
+  },
+  "quotes": {
+    "accent": "#D4A373",
+    "label": [
+      "療癒金句八音盒",
+      "Music Box Quotes"
+    ],
+    "steps": [
+      {
+        "target": ".qt-cartridges",
+        "hitSelector": ".qt-cart-btn",
+        "action": "tap",
+        "title": [
+          "第一步：切換療癒紙帶盒",
+          "Step 1: Switch Mood Tape Cartridges"
+        ],
+        "body": [
+          "點點看不同主題紙帶盒（晨露微光／慢火焙茶／山谷回聲），切換心境色調與專屬音階！",
+          "Tap another cartridge (Slow Tea or Valley Echo) to switch mood, palette, and music scale!"
+        ],
+        "after": [
+          "整個溫室八音盒的色調與音階都跟著換了！",
+          "The greenhouse music box palette and musical scale just shifted!"
+        ]
+      },
+      {
+        "target": ".qt-timbre-pills",
+        "hitSelector": ".qt-tiny-pill",
+        "action": "tap",
+        "title": [
+          "第二步：挑選八音盒琴鍵音色",
+          "Step 2: Choose Music-Box Timbre"
+        ],
+        "body": [
+          "點一下黃銅銅片、溫潤木琴或空靈風鈴，換一種最讓耳朵放鬆的音色。",
+          "Tap Brass Comb, Warm Marimba, or Wind Chimes to pick the timbre that calms your ears most."
+        ],
+        "after": [
+          "音色切換完成！接下來就讓八音盒為你演奏並印出一張金句紙箋吧。",
+          "Timbre set! Now let us wind the music box to play your tune and print a perforated quote slip."
+        ]
+      },
+      {
+        "target": "#qt-auto-btn",
+        "action": "tap",
+        "title": [
+          "第三步：啟動八音盒印出紙箋",
+          "Step 3: Wind the Music Box to Print"
+        ],
+        "body": [
+          "按一下「自動輕搖」（平常也能順時針畫圓轉動右側黃銅曲柄觸發「黃金和聲共鳴」喔！）。",
+          "Tap \"Auto Crank\" (or turn the brass crank clockwise steadily to trigger Golden Harmony!)."
+        ],
+        "after": [
+          "聽見清脆琴聲了嗎？黃銅齒輪正咬合轉動、小麵糰跟著節拍晃動，金句紙箋也緩緩吐出來了！",
+          "Hear the melody? Brass gears are turning, Dough sways to the beat, and your quote slip is printing out live!"
+        ]
+      },
+      {
+        "target": "#qt-tape-slip",
+        "action": "observe",
+        "title": [
+          "發光悄悄話、打孔編曲與裁紙刀",
+          "Glowing Whispers, Melody Punch & Cutter"
+        ],
+        "body": [
+          "紙箋印完後：點「發光關鍵詞」能讀悄悄話；點「改編打孔譜」可親手打孔譜曲；還能滑動下方黃銅裁紙刀或按「壓花封存」做成手繪藏書票 PNG！",
+          "Once printed: tap glowing keywords for whispers, tap Edit Score to punch your own melody holes, slide the brass cutter, or Press & Keep as a floral bookplate PNG!"
+        ]
+      },
+      {
+        "target": "#qt-open-herb",
+        "action": "observe",
+        "title": [
+          "你的壓花金句標本冊與連播模式",
+          "Pressed-Flower Herbarium & Playlist"
+        ],
+        "body": [
+          "所有壓花封存的金句與自編旋律都會收進右上角「標本冊」，還能一鍵連續播放整本收藏旋律！",
+          "All pressed quotes and custom tunes live in your top-right Herbarium—including a continuous playlist mode!"
+        ]
+      }
+    ]
+  },
+  "tarot": {
+    "accent": "#8B7968",
+    "label": [
+      "心靈塔羅指引",
+      "Tarot Guidance"
+    ],
+    "steps": [
+      {
+        "target": "#theme-grid",
+        "hitSelector": ".selection-card",
+        "action": "tap",
+        "title": [
+          "第一步：挑選內在探索主題",
+          "Step 1: Pick a Reading Theme"
+        ],
+        "body": [
+          "點選一張最貼近今天想傾聽的方向（今日運勢還會自動開啟專屬「塔羅日記」喔！）。",
+          "Tap a theme card that resonates with today (Daily Energy also unlocks your personal Tarot Journal!)."
+        ],
+        "after": [
+          "主題設定好了！接下來系統帶我們進入牌陣挑選畫面。",
+          "Theme chosen! Now let us choose how many cards you want to draw."
+        ]
+      },
+      {
+        "target": "#spread-grid",
+        "hitSelector": ".selection-card",
+        "action": "tap",
+        "title": [
+          "第二步：選擇適合的牌陣",
+          "Step 2: Choose Your Card Spread"
+        ],
+        "body": [
+          "點一下單張直覺指引或三張時間軸牌陣，展開 78 張完整正逆位塔羅牌。",
+          "Tap Single Card Intuition or Three-Card Spread to lay out the full 78-card deck."
+        ],
+        "after": [
+          "牌桌鋪好了！深吸一口氣，準備洗牌展開扇形牌陣。",
+          "The table is set! Take one calm breath before shuffling the deck."
+        ]
+      },
+      {
+        "target": "#btn-action",
+        "action": "tap",
+        "title": [
+          "第三步：靜心洗牌展開扇形",
+          "Step 3: Shuffle Into a Fan"
+        ],
+        "body": [
+          "點擊「開始洗牌」，看著 78 張塔羅牌在桌上洗牌並展開！",
+          "Tap \"Shuffle Deck\" to watch all 78 cards swirl and fan across the table!"
+        ],
+        "after": [
+          "洗牌展開完成！等一下滑動下方拉桿或直接點擊最有直覺的牌卡抽牌。",
+          "Deck fanned! Use the slider or tap the card that catches your eye to draw."
+        ]
+      },
+      {
+        "target": "#card-table",
+        "action": "observe",
+        "title": [
+          "點擊翻牌看正逆位詳解＆寫日記",
+          "Flip for Full Meanings & Journal"
+        ],
+        "body": [
+          "抽完牌後點任何一張牌面，就能展開詳細牌面意象、正逆位解析、元素占星與脈輪資訊，並把當下覺察存進塔羅日記。",
+          "After drawing, tap any revealed card for rich imagery, upright/reversed guidance, astrology & chakra notes, and save your reflection to the Tarot Journal."
+        ]
+      },
+      {
+        "target": "#btn-floating-library",
+        "action": "observe",
+        "title": [
+          "隨時翻閱「心靈圖書館」",
+          "Browse the Tarot Library Anytime"
+        ],
+        "body": [
+          "上方這顆「心靈圖書館」收錄全部 78 張牌卡圖鑑、7 大手繪塔羅入門知識，以及你所有歷史塔羅日記！",
+          "This top \"Tarot Library\" button holds all 78 cards, 7 illustrated Tarot guides, and every journal entry you save!"
+        ]
+      }
+    ]
+  },
+  "answer_book": {
+    "accent": "#C9A24B",
+    "label": [
+      "解答之書",
+      "Book of Answers"
+    ],
+    "steps": [
+      {
+        "target": "#ab-book",
+        "action": "tap",
+        "title": [
+          "默念問題，輕觸翻開解答",
+          "Hold a Question & Tap the Book"
+        ],
+        "body": [
+          "在心裡默默想一個此刻猶豫的小問題（移動手指還能看見 3D 燙金光澤！），接著輕點書本翻頁！",
+          "Hold a question gently in mind (tilt to see the embossed gold sheen!), then tap the book to open!"
+        ],
+        "after": [
+          "伴隨紙頁翻動的聲音，專屬你的中英雙語對照回應已經緩緩浮現囉！",
+          "With a soft page rustle, your bilingual answer has gently appeared on the page!"
+        ]
+      },
+      {
+        "target": "#ab-content-box",
+        "action": "observe",
+        "title": [
+          "感受看到答案的第一瞬間",
+          "Notice Your First Reaction"
+        ],
+        "body": [
+          "解答之書像一面心靈鏡子——如果你看到這句話時心裡鬆了口氣，或有點不服氣，那正是你內心真正的渴望。",
+          "The Book acts like a mirror—whether you feel relieved or quietly disagree reveals what your heart already leans toward."
+        ]
+      },
+      {
+        "target": "#ab-book",
+        "action": "tap",
+        "title": [
+          "再輕點一次闔上書本",
+          "Tap Again to Close the Cover"
+        ],
+        "body": [
+          "再次輕點書頁把它溫柔闔上，隨時準備迎接下一個靈感提問！",
+          "Tap the open page once more to close the cover and ready it for your next question!"
+        ],
+        "after": [
+          "書本安靜闔上了！願每一次翻頁都帶給你一點點溫柔的靈感。",
+          "Closed softly! Come back whenever you want a quiet nudge of inspiration."
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "accent": "#6E8F9F",
+    "label": [
+      "文句引導深潛",
+      "Guided Reflections"
+    ],
+    "steps": [
+      {
+        "target": "#qn-v-home .qn-route-card",
+        "action": "tap",
+        "title": [
+          "第一步：挑選 5 條視覺化深潛航線",
+          "Step 1: Pick From 5 Illustrated Journeys"
+        ],
+        "body": [
+          "包含「心湖水位」、「把煩惱請出門（可自己畫小怪獸！）」、「生命亮點考古」、「雙聲道天秤」與「寄給未來的信」。點一張卡片出發！",
+          "Includes Mind-Lake Buoy, Invite Worry Out (with Freehand Monster Draw!), Strength Pebbles, Brass Scale & Future Letters. Tap a route to dive in!"
+        ],
+        "after": [
+          "進入專屬視覺化心湖了！水面粒子與色溫會隨航線即時變化，輕觸背景還會泛起溫柔漣漪。",
+          "Welcome to the themed Mind-Lake! Notice the live atmosphere—tap the backdrop for gentle ripples too."
+        ]
+      },
+      {
+        "target": "#qn-v-dive .qn-widget-card, #qn-v-dive .qn-prompt-card",
+        "action": "observe",
+        "title": [
+          "第二步：體驗每條航線專屬互動工具",
+          "Step 2: Route-Specific Interactive Tools"
+        ],
+        "body": [
+          "每條航線都有專屬視覺互動小工具：心湖水位浮標、拼裝或手繪煩惱小怪獸、力量鵝卵石袋、黃銅天秤與未來信排程器！",
+          "Each journey features its own interactive visual tool: floating buoy, sculpt/draw Worry Monster, strength pebble pouch, brass balance scale, or time-locked letter scheduler!"
+        ]
+      },
+      {
+        "target": "#qn-v-dive .qn-chips",
+        "hitSelector": ".qn-chip",
+        "action": "tap",
+        "title": [
+          "第三步：腦袋空白？點句片起頭",
+          "Step 3: Tap a Gentle Starter Chip"
+        ],
+        "body": [
+          "不知道怎麼下筆完全沒關係，試著點一下其中一個溫柔開頭句片看看！",
+          "No pressure to write from scratch—tap one of these starter chips to see it fill in!"
+        ],
+        "after": [
+          "開頭句已經自動填入下方輸入框囉！你可以接著寫完，或者留白跳過也完全被接納。",
+          "The prompt gently filled into the box below! Finish the thought or skip freely anytime."
+        ]
+      },
+      {
+        "target": "#qn-next-btn",
+        "action": "tap",
+        "title": [
+          "第四步：往下潛入下一層對話",
+          "Step 4: Dive Deeper to the Next Layer"
+        ],
+        "body": [
+          "點擊右下角按鈕往下一層前進，看看上方深度進度節點的變化！",
+          "Tap the bottom-right button to glide down to the next layer and watch your depth dots light up!"
+        ],
+        "after": [
+          "潛水深度推進囉！走完這條航線後可以封印成夜空星辰，並匯出附帶手繪怪獸的深潛卷軸 PNG！",
+          "You dived a layer deeper! Completing the journey seals a star in your Vault and lets you export a Reflection Scroll PNG!"
+        ]
+      },
+      {
+        "target": "#qn-step-prev",
+        "action": "observe",
+        "title": [
+          "返回航線與「內在星圖」時光信箱",
+          "Switch Routes & Inner Star Vault"
+        ],
+        "body": [
+          "點左上角隨時可退回上一層或回到總覽，首頁右上角的「內在星圖」收藏所有深潛星座紀錄與寄給未來的時光信！",
+          "Use top-left anytime to step back or return to all 5 routes—and visit the Star Vault for your constellation archive and Future Letters!"
+        ]
+      }
+    ]
+  },
+  "jokes": {
+    "accent": "#D67D68",
+    "label": [
+      "笑話急轉彎",
+      "Comedy Buddies"
+    ],
+    "steps": [
+      {
+        "target": "#jk-cat-strip",
+        "hitSelector": ".jk-cat-chip",
+        "action": "tap",
+        "title": [
+          "第一步：篩選 24 位個性幽默笑友",
+          "Step 1: Filter 24 Unique Comedy Buddies"
+        ],
+        "body": [
+          "同一種笑話分類裡住著多位不同性格與畫風的笑友（光冷笑話就有 8 位！）。點一個分類試試看。",
+          "Multiple distinct buddies live inside each humor genre (8 Cold-Pun masters alone!). Tap any genre chip to filter."
+        ],
+        "after": [
+          "已切換為該分類的笑友牌堆！右上角也能在「滑卡配對」與「名單總覽」間自由切換，或查看收藏的私房笑點。",
+          "Deck filtered! You can also toggle between Swipe Cards and List View or open your saved jokes top-right."
+        ]
+      },
+      {
+        "target": "#jk-hero-tap, #jk-active-card",
+        "action": "tap",
+        "title": [
+          "第二步：輕點卡片翻看 3 頁交友檔案",
+          "Step 2: Tap Card to Flip 3 Profile Slides"
+        ],
+        "body": [
+          "就像交友軟體一樣，輕點卡片上半部可以切換「專屬頭像 → 快問快答 → 招牌笑話搶先看」！",
+          "Just like a dating card, tap the upper portrait to cycle Portrait → Profile Prompt → Signature Joke Preview!"
+        ],
+        "after": [
+          "翻頁成功，頂部故事進度條也亮起來囉！平常你也可以直接左滑跳過、右滑配對，或用下方按鈕回溯與隨機命運配對！",
+          "Slide flipped! You can also swipe cards left/right, rewind, or tap the sparkle button for a surprise match!"
+        ]
+      },
+      {
+        "target": "#jk-act-match",
+        "action": "tap",
+        "title": [
+          "第三步：按下愛心配對進茶室！",
+          "Step 3: Tap Heart to Match & Chat!"
+        ],
+        "body": [
+          "按下綠色愛心「配對開聊」，邀請這位笑友進茶室拋出第一個笑話急轉彎！",
+          "Tap the green heart to match and invite this buddy into the comedy tea-house!"
+        ],
+        "after": [
+          "配對成功進入茶室了！笑友正在打字出題，等會兒點氣泡接梗或滑開迷霧揭曉爆笑答案！",
+          "Matched! Your buddy is typing a riddle—reply with quick bubbles or swipe away the mist for the punchline!"
+        ]
+      },
+      {
+        "target": "#jk-messages",
+        "action": "observe",
+        "title": [
+          "互動特效、微笑幣＆送茶點解鎖秘密梗",
+          "Room FX, Smile Coins & Secret Jokes"
+        ],
+        "body": [
+          "講冷笑話會讓茶室下雪降溫、漫才雙人組會飛出吐槽彈幕！接梗賺進「微笑幣」後，點下方茶點盤送出牠最愛的點心，就能解鎖隱藏秘密笑話與貼圖！",
+          "Cold puns drop room temperature with snowflakes; comedy duos launch roast banners! Spend Smile Coins on their favorite tea snack to unlock secret jokes & stickers!"
+        ]
+      }
+    ]
+  },
+  "animals": {
+    "accent": "#D4A373",
+    "label": [
+      "毛孩療癒與麵糰養成館",
+      "Pet Sanctuary & Raise Dough"
+    ],
+    "steps": [
+      {
+        "target": "#an-sp-trigger",
+        "action": "tap",
+        "title": [
+          "第一步：打開 12 種無限毛孩物種庫",
+          "Step 1: Open 12 Adorable Animal Species"
+        ],
+        "body": [
+          "點一下這顆物種選單，打開貓狗、水豚、寵物鼠、小鳥、刺蝟、兔兔等 12 種毛孩！",
+          "Tap this species menu to explore 12 animal categories including cats, dogs, capybaras, hamsters, birds & hedgehogs!"
+        ],
+        "after": [
+          "12 種毛孩清單展開了！挑選一位最想見的小可愛吧。",
+          "All 12 species opened! Pick whichever furry or feathery friend you want to meet."
+        ]
+      },
+      {
+        "target": "#an-pop-species",
+        "hitSelector": ".an-sp-btn",
+        "action": "tap",
+        "title": [
+          "第二步：召喚專屬小毛孩登場",
+          "Step 2: Summon a Species to Meet"
+        ],
+        "body": [
+          "任點其中一種毛孩，立刻呼叫世界各地的實拍毛孩進拍立得相框陪你！",
+          "Tap any species inside the menu to summon a real companion into the Polaroid frame!"
+        ],
+        "after": [
+          "新毛孩登場囉！點右上角「愛心」能永久收進拍立得相簿，還能上傳自己家毛孩的照片進館撫摸！",
+          "A new friend appeared! Tap the heart to pin to your album—or upload your own pet photo too!"
+        ]
+      },
+      {
+        "target": "#an-gif-toggle",
+        "action": "tap",
+        "title": [
+          "第三步：切換「LIVE GIF」會動的毛孩",
+          "Step 3: Toggle Live Animated GIF Mode"
+        ],
+        "body": [
+          "點一下「LIVE GIF」，看看會動的療癒動圖模式！（再點一次即可切回實拍＋動圖混合）",
+          "Tap \"LIVE GIF\" for lively animated pet GIFs—tap again anytime for mixed photos & GIFs!"
+        ],
+        "after": [
+          "LIVE GIF 模式切換成功！會動的毛孩是不是更有陪伴感呢？",
+          "Live GIF mode toggled! Moving companions bring even more warmth to your screen."
+        ]
+      },
+      {
+        "target": "#an-photo-frame",
+        "action": "drag",
+        "title": [
+          "第四步：伸手在照片上撫摸找甜蜜點！",
+          "Step 4: Stroke Photo for the Sweet Spot!"
+        ],
+        "body": [
+          "用手指在毛孩照片上輕輕來回滑動撫摸，尋找牠最舒服的「呼嚕甜蜜點」！",
+          "Slide your finger gently across the photo to find their purring sweet spot!"
+        ],
+        "after": [
+          "冒出粉紅愛心與呼嚕音效了！下方工具列還有「放零食（水豚還能疊橘子！）」、「雷射逗玩」與「多軌陪睡白噪音混音」！",
+          "Hearts & purrs! Below you also have Snacks (stack yuzu on capybaras!), Laser Toy, and a 3-track Sleep Sound Mixer!"
+        ]
+      },
+      {
+        "target": "[data-branch=\"raise\"]",
+        "action": "tap",
+        "title": [
+          "第五步：進入專屬「麵糰養成館」",
+          "Step 5: Enter the Raise Dough Sanctuary"
+        ],
+        "body": [
+          "點一下右側「麵糰養成館」，認識會陪著你跨日慢慢長大的軟呼呼麵糰寶貝！",
+          "Tap \"Raise Dough\" to meet your very own nestling Dough companion that grows with you over days!"
+        ],
+        "after": [
+          "歡迎來到溫室小屋！這裡採用真實慢養歷程，每日陪伴會讓牠歷經 5 個成長階段，慢慢進化成 8 種可愛毛孩！",
+          "Welcome to the Sanctuary! Real slow-care growth across 5 life stages gradually evolves your Dough into 8 adorable forms!"
+        ]
+      },
+      {
+        "target": "#an-dp-habitat",
+        "action": "tap",
+        "title": [
+          "第六步：摸摸小麵糰與探索 3 間小屋",
+          "Step 6: Pet Dough & Explore 3 Cozy Rooms"
+        ],
+        "body": [
+          "點一下小屋中央的小麵糰摸摸牠！小屋上方還能切換陽光溫室、和室茶寮與星空閣樓，天色會隨真實日夜變化！",
+          "Tap your little Dough in the room to give it a head-pat! Switch between Greenhouse, Tatami & Attic rooms above—sky lighting follows real time of day!"
+        ],
+        "after": [
+          "牠開心地跳起來撒嬌了！上方圖示可幫牠行內改名、翻閱「成長手札」與「8 種進化圖鑑」！",
+          "It bounced happily! Use the top buttons to rename it inline, read its Care Diary, or check the 8-Form Evolution Codex!"
+        ]
+      },
+      {
+        "target": "#an-dp-feed",
+        "action": "tap",
+        "title": [
+          "第七步：8 款進化點心與每日照料儀式",
+          "Step 7: 8 Evolution Snacks & Daily Rituals"
+        ],
+        "body": [
+          "點開「手作點心」盤！餵不同口味點心會塑造牠未來的進化方向，旁邊還有「追星玩耍」、「檜木泡澡」、「蓋被午睡」與「下載寶貝寫真 PNG」！",
+          "Tap \"Feed\" to open 8 trait-shaping snacks! Beside it are Star-Catch Play, Hinoki Bath, Blanket Nap, and Keepsake Portrait PNG!"
+        ],
+        "after": [
+          "手作點心盤展開了！每天來摸摸牠、完成 4 項溫柔儀式，享受細水長流的陪伴吧！",
+          "Artisanal snack tray opened! Drop in each day for gentle rituals and enjoy watching it grow at a cozy pace!"
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "accent": "#7A9F6E",
+    "label": [
+      "微小成就生態瓶",
+      "Tiny Blooms Terrarium"
+    ],
+    "steps": [
+      {
+        "target": ".tk-energy-pills",
+        "hitSelector": ".tk-bat-btn",
+        "action": "tap",
+        "title": [
+          "第一步：老實點選今日剩餘電量",
+          "Step 1: Pick Your Real Energy Level"
+        ],
+        "body": [
+          "哪怕今天只剩 5% 躺平電量也完全沒關係！點一格最符合此刻狀態的電池。",
+          "Even 5% survival battery is totally okay! Tap the battery level that honestly matches today."
+        ],
+        "after": [
+          "下方微小行動種子已經立刻換成適合這格電量的無負擔小事，絕不催促也絕不勉強！",
+          "The seed list below adapted to gentle, zero-pressure micro-steps tailored to this exact energy level!"
+        ]
+      },
+      {
+        "target": ".tk-climate-pills",
+        "hitSelector": ".tk-clim-btn",
+        "action": "tap",
+        "title": [
+          "第二步：切換生態瓶微氣候光影",
+          "Step 2: Switch Terrarium Weather Mood"
+        ],
+        "body": [
+          "點點看晨光、細雨、夕照或星夜，為你的玻璃生態瓶換一種最舒服的天氣氛圍！",
+          "Tap Morning, Rain, Sunset, or Starlight to set a cozy micro-climate inside your glass bottle!"
+        ],
+        "after": [
+          "瓶子裡的光影和飄浮粒子立刻跟著變換囉！",
+          "Look at the glass bottle—lighting and weather particles transformed right away!"
+        ]
+      },
+      {
+        "target": "#tk-seed-list .tk-hold-ring",
+        "action": "hold",
+        "title": [
+          "第三步：長按圓環讓植物綻放！",
+          "Step 3: Press & Hold Ring to Bloom!"
+        ],
+        "body": [
+          "挑一件做得到的小事，按住右邊的「長按綻放」圓環約 1 秒直到綠圈填滿！",
+          "Pick one tiny step and press & hold the right bloom ring for about 1 second until it fills!"
+        ],
+        "after": [
+          "哇！露珠飛進玻璃瓶、開出一朵專屬手繪植物了！這裡收錄 120 種草本、多肉與星夜奇花，而且絕無連勝中斷焦慮！",
+          "A dewdrop flew in and bloomed a hand-drawn botanical! 120 species to discover with zero stressful streaks!"
+        ]
+      },
+      {
+        "target": "#tk-water-btn",
+        "action": "tap",
+        "title": [
+          "第四步：提壺澆水讓花朵成長升級",
+          "Step 4: Water Blooms to Grow Stages"
+        ],
+        "body": [
+          "點一下瓶子左下角的「澆水滋養」，看看水壺飛起來灑落雨滴的療癒動畫！",
+          "Tap \"Water\" at the bottle corner and watch the watering can shower your little garden!"
+        ],
+        "after": [
+          "小精靈開心跳起來，瓶裡的花草也會喝飽水慢慢長大盛開喔！",
+          "The Dough Spirit hopped with joy, and your plants grow from sprouts into full blooms!"
+        ]
+      },
+      {
+        "target": "#tk-open-zoom",
+        "action": "tap",
+        "title": [
+          "第五步：全螢幕微距放大欣賞生態瓶",
+          "Step 5: Fullscreen Magnified Terrarium"
+        ],
+        "body": [
+          "點一下瓶子右下角的「全螢幕觀察」，用放大鏡近距離欣賞每一株手繪植物！",
+          "Tap \"Fullscreen\" at the bottom-right of the jar to inspect every botanical up close!"
+        ],
+        "after": [
+          "微距觀察室開啟了！拖動倍率滑桿就能放大欣賞，點任何一朵花還看得到當時完成的小事與花語！",
+          "Fullscreen inspector opened! Zoom in and tap any flower to read its botanical lore and the tiny step that grew it!"
+        ]
+      },
+      {
+        "target": "#tk-close-zoom, #tk-open-codex",
+        "action": "observe",
+        "title": [
+          "120 種圖鑑、40 款擺飾與 30 秒任務拆解器",
+          "120 Codex, 40 Ornaments & 30s Splitter"
+        ],
+        "body": [
+          "關閉放大鏡後，上方還有「120 種植物圖鑑」、「40 款瓶中擺飾工坊」、「微光證明卡 PNG」，以及能把可怕大任務切碎成 30 秒第一步的「自訂／拆解器」！",
+          "Back on the main view, explore the 120-Plant Codex, 40 Ornaments, Proof Card PNG, and the 30-Second Task Splitter under Add!"
+        ]
+      }
+    ]
+  },
+  "breathing": {
+    "accent": "#6E8F9F",
+    "label": [
+      "呼吸練習空間",
+      "Breathing Space"
+    ],
+    "steps": [
+      {
+        "target": ".br-proto-bar",
+        "hitSelector": ".br-proto-btn",
+        "action": "tap",
+        "title": [
+          "第一步：挑選 5 種呼吸節律法",
+          "Step 1: Pick From 5 Breathing Rhythms"
+        ],
+        "body": [
+          "點擊上方任一種呼吸法（4-7-8 安眠、4-4-4-4 箱式、生理嘆息、5.5 共振或自訂秒數）試試看！",
+          "Tap any breathing protocol above (4-7-8 Calm, Box, Physio Sigh, Coherent, or Custom)!"
+        ],
+        "after": [
+          "看到了嗎？中央的「冥想麵糰精靈」與動態幾何光場立刻變身成專屬該呼吸法的引導圖騰！",
+          "See how the Meditating Dough Spirit and geometric halo shifted to match your chosen breathing rhythm!"
+        ]
+      },
+      {
+        "target": ".br-mode-switch",
+        "hitSelector": ".br-mode-opt",
+        "action": "observe",
+        "title": [
+          "自動引導 ＆ 指尖同步雙模式",
+          "Guided Auto & Touch Sync Modes"
+        ],
+        "body": [
+          "除了「自動引導」，你也可以切到「指尖同步」：按住畫面吸氣、放開吐氣，系統會即時計算吸吐黃金比例！",
+          "Besides Guided mode, Touch Sync lets you hold to inhale and release to exhale while measuring your optimal calm ratio!"
+        ]
+      },
+      {
+        "target": "#br-voice-toggle",
+        "action": "tap",
+        "title": [
+          "第二步：開關雙語語音＋精準倒數",
+          "Step 2: Toggle Bilingual Spoken Countdown"
+        ],
+        "body": [
+          "點一下「語音」按鈕！開啟後會用溫柔語音引導吸吐，並與畫面秒數 1:1 精準同步報數！",
+          "Tap \"Voice\" for calm spoken cues and countdown numbers locked 1:1 with the on-screen timer!"
+        ],
+        "after": [
+          "語音引導已切換！設定切換成英文時，語音和倒數秒數也會自動切換成英文喔。",
+          "Voice guide toggled! Switching app language automatically switches both voice cues and spoken countdown numbers."
+        ]
+      },
+      {
+        "target": "#br-start-btn",
+        "action": "tap",
+        "title": [
+          "第三步：跟著冥想麵糰開始呼吸",
+          "Step 3: Breathe With Meditating Dough"
+        ],
+        "body": [
+          "按下「開始呼吸練習」（左邊還可選填 1–5 緊繃前測，練完後幫你比對放鬆幅度！），跟著光珠吸一口氣！",
+          "Tap \"Start Breathing\" (you can also log a 1–5 pre-tension check beside it!) and follow the glowing breath pearl!"
+        ],
+        "after": [
+          "呼吸節奏啟動了！看著麵糰起伏與下方即時呼吸波形，把注意力溫柔帶回當下。",
+          "Session flowing! Watch Dough rise and soften along with the live breath wave below."
+        ]
+      },
+      {
+        "target": ".br-mixer-dock",
+        "action": "observe",
+        "title": [
+          "5 軌自然白噪音混音台＆輕敲頌缽",
+          "5-Track Nature Mixer & Singing Bowl"
+        ],
+        "body": [
+          "下方可以自由調配海浪、細雨、頌缽、暖爐與蟲鳴的音量，或一鍵套用日落／雨夜／山林預設，隨時點「輕敲頌缽」沉澱心神！",
+          "Mix ocean tide, rain, singing bowl, fire, and night crickets—apply presets or tap Chime Bowl anytime!"
+        ]
+      }
+    ]
+  },
+  "clicker": {
+    "accent": "#7A9F6E",
+    "label": [
+      "指尖舒壓館",
+      "Fidget Studio"
+    ],
+    "steps": [
+      {
+        "target": "#cl-bubble-sheet",
+        "action": "tap",
+        "title": [
+          "第一步：戳破植物系療癒氣泡紙！",
+          "Step 1: Pop Botanical Bubbles!"
+        ],
+        "body": [
+          "直接點擊或手指滑過這些溫潤泡泡，感受清脆的啵啵聲與微震回饋！",
+          "Tap or glide across the soft botanical bubbles to feel the crisp tactile pops!"
+        ],
+        "after": [
+          "啵啵啵！裡面還藏著「金色星星泡」跟一戳爆整排的「十字連鎖泡」，上方還能切換泡泡大小與挑戰 30 秒連擊賽！",
+          "Pop! Watch for Golden Star and Cross-Chain bubbles—or resize the grid and try the 30s Rush above!"
+        ]
+      },
+      {
+        "target": ".cl-tabs [data-tab=\"keypad\"]",
+        "action": "tap",
+        "title": [
+          "第二步：切換「機械鍵盤」敲擊紓壓",
+          "Step 2: Try the Mechanical Keypad"
+        ],
+        "body": [
+          "下方整排藏著 6 款不同手感玩具！先點一下「機械鍵盤」聽聽青軸／茶軸／療癒琴鍵手感。",
+          "There are 6 tactile fidget toys along the dock! Tap \"Keypad\" to try clicky mechanical switches & melodic keys."
+        ],
+        "after": [
+          "機械鍵盤登場了！可以切換不同軸體聲音，電腦版還支援直接敲實體鍵盤，旁邊也有「機關板」可以撥開關轉旋鈕喔！",
+          "Mechanical Keypad ready! Swap switch acoustics (even works with physical keys!)—and check out the Fidget Board beside it!"
+        ]
+      },
+      {
+        "target": ".cl-tabs [data-tab=\"dough\"]",
+        "action": "tap",
+        "title": [
+          "第三步：切換超軟彈「Q 麵糰」",
+          "Step 3: Switch to Squishy Q-Dough"
+        ],
+        "body": [
+          "再點一下「Q 麵糰」，切換到 6 種精緻口味的物理彈性麵糰舞台！",
+          "Tap \"Dough\" to visit the 6-flavor soft-body squishy Q-Dough studio!"
+        ],
+        "after": [
+          "Q 麵糰出來囉！上方可以自由切換原味、抹茶、草莓、焦糖布丁、黑芝麻與芋泥 6 種手工外觀。",
+          "Q-Dough is here! Switch among 6 handcrafted flavors above like Matcha, Strawberry, and Caramel Pudding."
+        ]
+      },
+      {
+        "target": "#cl-dough-canvas",
+        "action": "drag",
+        "title": [
+          "第四步：伸手拉扯、揉捏 Q 麵糰！",
+          "Step 4: Squish, Stretch & Poke Q-Dough!"
+        ],
+        "body": [
+          "用手指按住 Q 麵糰左右拉扯、戳戳牠的臉頰，感受真實果凍彈性物理！",
+          "Press and drag right on Q-Dough to stretch its soft cheeks and feel the jelly physics!"
+        ],
+        "after": [
+          "太療癒了！牠會臉紅發聲、Q 彈回彈，還會彈出可愛迷你小糰子陪著晃動喔！",
+          "So squishy! It blushes, boings back with soft physics, and pops out tiny companion doughlings!"
+        ]
+      },
+      {
+        "target": ".cl-tabs [data-tab=\"sand\"]",
+        "action": "tap",
+        "title": [
+          "第五步：日式枯山水細沙禪意耙畫",
+          "Step 5: Rake the Zen Sand Garden"
+        ],
+        "body": [
+          "點一下「枯山水」，進入溫潤的京都庭院細沙與石組舞台！",
+          "Tap \"Zen Sand\" to enter the serene Kyoto sand garden & stone arranger!"
+        ],
+        "after": [
+          "可以用竹耙在沙面上慢慢畫出流暢漣漪、擺放苔石與小櫻花瓣，享受靜心砂礫白噪音！",
+          "Draw calm rake ripples across the fine sand, place mossy stones, and listen to gentle sand acoustics!"
+        ]
+      },
+      {
+        "target": ".cl-tabs [data-tab=\"marbles\"]",
+        "action": "tap",
+        "title": [
+          "第六步：琉璃陶瓷磁力珠碰撞聲",
+          "Step 6: Ceramic Magnetic Marbles"
+        ],
+        "body": [
+          "最後點一下「磁力珠」，體驗陶瓷珠清脆敲擊與磁力吸引的物理手感！",
+          "Finally tap \"Marbles\" to roll glossy ceramic marbles with gentle clinking physics!"
+        ],
+        "after": [
+          "琉璃磁力珠準備好了！右上角「純粹放空」還能隱藏計數器，讓你零壓力隨心把玩 6 種玩具！",
+          "Ceramic marbles ready! Tap Zen Mode top-right anytime to hide counters and fidget freely!"
+        ]
+      }
+    ]
+  },
+  "whiteboard": {
+    "accent": "#D4A373",
+    "label": [
+      "情緒塗鴉畫室",
+      "Emotion Canvas"
+    ],
+    "steps": [
+      {
+        "target": "#wb-canvas",
+        "action": "drag",
+        "title": [
+          "第一步：隨手在畫紙上畫一筆",
+          "Step 1: Draw a Free Stroke"
+        ],
+        "body": [
+          "不用會畫畫，也不用畫得好看——用手指在空白畫紙上隨意劃出一道情緒線條吧！",
+          "No art skills needed—drag your finger across the calm canvas to let one honest line out!"
+        ],
+        "after": [
+          "畫出第一道溫柔筆觸了！下方快捷色點能一秒換色，畫錯隨時按左上角「復原／重做」。",
+          "Your first stroke is on paper! Quick swatches below switch colors in one tap, and Undo/Redo sit top-left."
+        ]
+      },
+      {
+        "target": "#wb-toggle-canvas",
+        "action": "tap",
+        "title": [
+          "第二步：打開「畫紙與對稱曼陀羅」",
+          "Step 2: Canvas, 8-Fold Mandala & Guides"
+        ],
+        "body": [
+          "點一下右上角「畫紙與對稱」，看看我們收納好的進階創作模式！",
+          "Tap \"Canvas & Symmetry\" top-right to reveal tucked-away creative modes!"
+        ],
+        "after": [
+          "這裡可以切換 4 種畫紙質感（象牙紙／牛皮紙／黑板夜色）、開啟 8 瓣靜心曼陀羅，甚至疊上靜心描繪底稿！",
+          "Switch paper textures, enable 8-fold calming Mandalas, or turn on gentle tracing guides right here!"
+        ]
+      },
+      {
+        "target": "#wb-toggle-brush",
+        "action": "tap",
+        "title": [
+          "第三步：展開 10 款筆刷、印章與色盤",
+          "Step 3: Expand 10 Brushes, Stamps & Palettes"
+        ],
+        "body": [
+          "點左下角筆刷按鈕，展開水彩、炭筆、絲帶、藤蔓、星塵與可愛麵糰印章！",
+          "Tap the bottom-left brush pill for Watercolor, Charcoal, Ribbon, Vine, Stardust & Dough Stamps!"
+        ],
+        "after": [
+          "10 款筆刷與 4 組莫蘭迪色盤都展開了！可以微調筆觸粗細和透明度，畫出獨一無二的情緒色彩。",
+          "All 10 brushes and 4 Morandi palettes opened! Adjust stroke size and opacity to paint how you feel."
+        ]
+      },
+      {
+        "target": "#wb-toggle-release",
+        "action": "tap",
+        "title": [
+          "第四步：打開 4 種療癒情緒釋放儀式",
+          "Step 4: Open 4 Cathartic Release Rituals"
+        ],
+        "body": [
+          "畫完後點右下角「釋放 / 珍藏」，決定要把這份情緒溫柔送走，或是收藏留念！",
+          "Tap \"Release / Save\" bottom-right to either release the feeling ceremonially or keep your art!"
+        ],
+        "after": [
+          "包含「細雨洗淨、餘燼焚燒、碎紙宣洩、折紙飛機」4 種視覺動畫儀式，也能一鍵「珍藏並下載畫作 PNG」！",
+          "Enjoy Rain Wash, Ember Burn, Shredder, or Paper Plane animations—or Save & Export your artwork PNG!"
+        ]
+      },
+      {
+        "target": "#wb-open-gal",
+        "action": "observe",
+        "title": [
+          "珍藏畫作收進私人小畫廊",
+          "Your Private Emotion Art Gallery"
+        ],
+        "body": [
+          "珍藏過的作品都會留在右上角「情緒小畫廊」裡，隨時回看自己走過的心境色譜。",
+          "Saved artworks live inside the top-right Art Gallery so you can revisit your emotional colors anytime."
+        ]
+      }
+    ]
+  },
+  "conveyor": {
+    "accent": "#6E8F9F",
+    "label": [
+      "念頭輸送帶",
+      "Thought Stream"
+    ],
+    "steps": [
+      {
+        "target": "#cv-presets-toggle",
+        "action": "tap",
+        "title": [
+          "第一步：展開常見念頭靈感",
+          "Step 1: Open Quick Thought Ideas"
+        ],
+        "body": [
+          "念頭卡在腦袋裡轉不停嗎？點一下左下角「靈感」快速挑選（或直接在右側輸入框打字）。",
+          "Stuck with a looping thought? Tap \"Ideas\" on the bottom-left for quick prompts (or type your own right beside it)."
+        ],
+        "after": [
+          "靈感氣泡展開了！選一個放上軌道，讓它離開你的腦袋吧。",
+          "Prompt chips opened! Tap one to place it onto the moving track outside your mind."
+        ]
+      },
+      {
+        "target": "#cv-presets-wrap, #cv-add-btn",
+        "hitSelector": ".cv-preset-chip, #cv-add-btn",
+        "action": "tap",
+        "title": [
+          "第二步：把念頭放上移動軌道",
+          "Step 2: Send a Thought Onto the Track"
+        ],
+        "body": [
+          "點選任一個念頭靈感（或按「放上軌道」），看看它如何緩緩滑進眼前的風景裡！",
+          "Tap any thought chip (or tap Send) and watch it glide onto the scenic track!"
+        ],
+        "after": [
+          "念頭卡片出發囉！戴著圓眼鏡的麵糰觀察者會陪你平靜看著它路過、不需要急著與它爭辯。",
+          "The thought card is gliding by! Bespectacled Observer Dough sits calmly beside you watching it pass."
+        ]
+      },
+      {
+        "target": ".cv-thought-node, #cv-flow-layer",
+        "action": "tap",
+        "title": [
+          "第三步：輕點卡片進行 ACT 脫鉤",
+          "Step 3: Tap a Moving Card to Defuse"
+        ],
+        "body": [
+          "輕點畫面上正在移動的念頭卡片，試試心理學 ACT 認知脫鉤工具！",
+          "Tap the moving thought card on stage to try ACT cognitive defusion tools!"
+        ],
+        "after": [
+          "太棒了！你可以幫它加上「我注意到我有一個念頭說…」、變成跳動音符唱出來、放飛成氣球或貼上海關標籤！",
+          "Awesome! Reframe it with \"I notice I am having the thought…\", sing it into bouncy notes, float it away, or stamp a customs tag!"
+        ]
+      },
+      {
+        "target": "#cv-settings-toggle",
+        "action": "tap",
+        "title": [
+          "第四步：切換 4 大場景與 3 分鐘自動觀察",
+          "Step 4: 4 Scenic Worlds & 3-Min Auto Watch"
+        ],
+        "body": [
+          "點一下左上角「場景與模式」，展開月光溪流、星夜列車、雲海觀星與流速／環境微聲設定！",
+          "Tap \"Scene & Mode\" top-left for Moonlit Stream, Starry Train, Twilight Clouds, speed & ambience!"
+        ],
+        "after": [
+          "場景抽屜打開了！裡面的「3 分鐘自動正念觀察」會定時緩緩飄過念頭，幫你專心練習旁觀者的平靜。",
+          "Drawer opened! Try the \"3-Min Auto Watch\" inside to practice calm, unhurried mindful observation."
+        ]
+      },
+      {
+        "target": "#cv-zoom-btn",
+        "action": "tap",
+        "title": [
+          "第五步：一鍵「太空拉遠視角」",
+          "Step 5: Cosmic Zoom-Out Perspective"
+        ],
+        "body": [
+          "點一下右上角「太空拉遠視角」，感受把眼前煩惱拉遠到星空裡的瞬間遼闊感！",
+          "Tap \"Cosmic View\" top-right to zoom out and feel how much larger you are than any passing thought!"
+        ],
+        "after": [
+          "視角拉遠到浩瀚星海了！再點一次即可還原，當焦慮擠滿眼前時，隨時回來看看這片星空。",
+          "Zoomed out to the quiet cosmos! Tap again anytime to return—remember you are the sky, not the passing clouds."
+        ]
+      }
+    ]
+  },
+  "worry_jar": {
+    "accent": "#D4A373",
+    "label": [
+      "煩惱寄放罐",
+      "Worry Jar"
+    ],
+    "steps": [
+      {
+        "target": ".wj-shelf-row",
+        "hitSelector": ".wj-jar-tab",
+        "action": "tap",
+        "title": [
+          "第一步：3 座主題復古玻璃藥罐",
+          "Step 1: 3 Themed Apothecary Jars"
+        ],
+        "body": [
+          "可以依情境把煩惱分類寄放：「今晚先睡覺」、「人際與工作」、「未來未知」。點一個玻璃罐切換看看！",
+          "Sort worries into three bespoke apothecary jars: Sleep Tonight, Work & Social, or Future Vault. Tap a jar tab!"
+        ],
+        "after": [
+          "玻璃罐造型、琉璃光色與瓶身標籤都跟著換了！",
+          "The hand-blown jar silhouette, glass tint, and twine tag just changed!"
+        ]
+      },
+      {
+        "target": ".wj-opt-row",
+        "action": "observe",
+        "title": [
+          "第二步：為煩惱挑選重量與摺紙形狀",
+          "Step 2: Pick Weight & Origami Shape"
+        ],
+        "body": [
+          "投入前可以幫煩惱標記此刻的重量（羽量／中等／沉重）與折紙造型（星星、紙鶴、螢火蟲或琉璃珠），不同重量落罐的物理彈跳都不同喔！",
+          "Choose how heavy the worry feels and its origami form (Star, Crane, Firefly, or Marble)—each drops with realistic weight physics!"
+        ]
+      },
+      {
+        "target": "#wj-input",
+        "action": "type",
+        "sampleText": [
+          "擔心明天事情做不完",
+          "Worried tomorrow will be too busy"
+        ],
+        "title": [
+          "第三步：寫下一個想暫時放下的煩惱",
+          "Step 3: Write Down One Worry"
+        ],
+        "body": [
+          "在輸入框打幾個字（或直接點下方「幫我填入範例」），把煩惱從腦袋倒出來！",
+          "Type a worry here—or simply tap \"Fill Example\" below—to get it out of your head!"
+        ],
+        "after": [
+          "寫下來就已經先卸下一半壓力了！接下來透過親手摺紙的儀式把它收進罐裡。",
+          "Putting it into words already lightens the load! Next let us fold it gently into the glass jar."
+        ]
+      },
+      {
+        "target": "#wj-drop-btn",
+        "action": "tap",
+        "title": [
+          "第四步：啟動親手摺紙投入儀式",
+          "Step 4: Start the Origami Fold Ritual"
+        ],
+        "body": [
+          "按下「摺紙投入」，啟動溫柔的 3 摺紙張封存儀式！",
+          "Tap \"Fold & Drop\" to begin the tactile 3-fold origami ritual!"
+        ],
+        "after": [
+          "摺紙台出現囉！點紙張親手摺三下（或按快速投入），它就會噗通掉進物理玻璃罐裡安心躺著！",
+          "Origami tray opened! Tap the paper 3 times to fold (or Quick Drop) and watch it plop gently inside the jar!"
+        ]
+      },
+      {
+        "target": "#wj-jar-stage",
+        "action": "observe",
+        "title": [
+          "搖晃玻璃罐看星塵＆日後回頭拆封",
+          "Shake Jar Physics & Revisit Later"
+        ],
+        "body": [
+          "拖曳搖晃玻璃罐會掀起星雲漩渦與摺紙碰撞；日後點擊罐內任一顆，若發現它沒發生就能按「化為星塵」，收集進「勇氣勳章牆」！",
+          "Drag to swirl the jar stardust; later, tap any folded token to dissolve worries that never came true onto your Courage Wall!"
+        ]
+      },
+      {
+        "target": "#wj-seal-toggle",
+        "action": "observe",
+        "title": [
+          "旋蓋封蠟交給睡帽麵糰守護者",
+          "Wax-Seal With Nightcap Guardian"
+        ],
+        "body": [
+          "點右上角「旋蓋封蠟託管」設定保管期限（2 小時／明早／三天後），時間到之前如果偷開，戴睡帽的小麵糰會溫柔提醒你先去休息喔！",
+          "Tap \"Wax-Seal Jar\" to set a safekeeping timer—if you peek early, Nightcap Dough gently reminds you that you have permission to rest!"
+        ]
+      }
+    ]
+  },
+  "sos": {
+    "accent": "#D67D68",
+    "label": [
+      "安全網 SOS",
+      "Safety Net SOS"
+    ],
+    "steps": [
+      {
+        "target": ".sos-lifeline-bar",
+        "action": "observe",
+        "title": [
+          "24h 求助專線與「一鍵恐慌急救艙」",
+          "24h Helplines & Panic Calm Pod"
+        ],
+        "body": [
+          "頂部永遠固定 24 小時免費專線（可切換台灣／美國／香港／日本等地區）與紅色「一鍵恐慌急救艙」，危急時不必翻找立刻就能啟動！",
+          "24h regional crisis helplines and the red \"Panic Calm Pod\" stay pinned right at the top for zero-search emergency access!"
+        ]
+      },
+      {
+        "target": "#sos-p-ground .sos-bead",
+        "action": "tap",
+        "title": [
+          "第二步：點亮 5-4-3-2-1 著陸燈塔光珠",
+          "Step 2: Light 5-4-3-2-1 Grounding Beads"
+        ],
+        "body": [
+          "試著點亮這顆光珠（環顧周圍找一樣看得見的物件），看看上方港灣燈塔的即時變化！",
+          "Tap this grounding bead (spot one real object near you) and watch the harbor lighthouse respond!"
+        ],
+        "after": [
+          "看到了嗎？港灣燈塔的光束變亮、海浪也平靜了些！右側也能順手寫下看到的物品幫助大腦落地。",
+          "Look up at the harbor lighthouse—its warm beam brightened and the waves softened! You can jot brief notes beside each row too."
+        ]
+      },
+      {
+        "target": "#sos-bf-toggle",
+        "action": "tap",
+        "title": [
+          "第三步：啟動 EMDR 蝴蝶擁抱雙側節拍",
+          "Step 3: Start Bilateral Butterfly Hug"
+        ],
+        "body": [
+          "按一下「啟動蝴蝶擁抱節拍」，雙手交叉輕放雙肩，跟著左右亮起的暖燈交替輕拍！",
+          "Tap \"Start Butterfly Hug Pulse\", cross hands gently over shoulders, and tap left-right with the glowing lamps!"
+        ],
+        "after": [
+          "雙側節拍啟動了！可微調極慢／穩定／輕柔速度與音色，戴耳機還會有左右立體聲溫柔交替提示！",
+          "Bilateral rhythm started! Adjust speed & timbre above, and headphones add soothing left-right stereo cues!"
+        ]
+      },
+      {
+        "target": ".sos-tabs [data-tab=\"help\"]",
+        "action": "tap",
+        "title": [
+          "第四步：一鍵求救話術與信任守護名單",
+          "Step 4: Support Scripts & Trusted Circle"
+        ],
+        "body": [
+          "點一下中間分頁「求救與名單」，看看當說不出話時能怎麼一鍵求助！",
+          "Tap the middle \"Reach Out\" tab to see one-tap support scripts when words feel too heavy!"
+        ],
+        "after": [
+          "這裡內建「免組織語言」求救與暫離句（一鍵複製），還能先存下 1–4 位信任親友，緊急時一鍵撥號或發簡訊！",
+          "Copy ready-made support & boundary messages in one tap, and store up to 4 trusted contacts for instant call or SMS!"
+        ]
+      },
+      {
+        "target": ".sos-tabs [data-tab=\"plan\"]",
+        "action": "tap",
+        "title": [
+          "第五步：寄給未來的信＆6 步安全急救卡",
+          "Step 5: Future Letters & 6-Step Safety Plan"
+        ],
+        "body": [
+          "點一下右側「安全計畫與未來信」，探索定時提醒時光信、三封火漆信與安全計畫！",
+          "Tap \"Plan & Letters\" to explore time-locked Future Letters, 3 comfort letters, and your 6-step Safety Plan!"
+        ],
+        "after": [
+          "這裡可以排程「寄給未來的時光信」（附手機行事曆 .ics 鬧鐘與 Email 草稿），也能把 Stanley-Brown 6 步安全計畫匯出成隨身圖片卡 PNG！",
+          "Schedule Time-Locked Future Letters (with native .ics alarms & email drafts) and export your 6-step Safety Plan as a pocket PNG!"
+        ]
+      }
+    ]
+  }
+}

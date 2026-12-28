@@ -1,0 +1,29 @@
+{
+  "appId": "app.safespace.sanctuary",
+  "appName": "Safe Space 平安空間",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#FCFAF7"
+  },
+  "android": {
+    "backgroundColor": "#FCFAF7",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "backgroundColor": "#FCFAF7"
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#FCFAF7"
+    },
+    "LocalNotifications": {
+      "iconColor": "#4E6E44"
+    }
+  }
+}

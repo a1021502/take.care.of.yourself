@@ -1,0 +1,38 @@
+name: Safe Space CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    name: Structure, Syntax, JSON Schema, Native Bundle & Mobile QA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate local file:// JSON fallback bundle
+        run: node tools/build_local_fallback.mjs
+
+      - name: Run Safe Space static & CI validator
+        run: node tools/validate.mjs
+
+      - name: Run E2EE sync worker integration tests
+        run: node server/test_worker.mjs
+
+      - name: Build & verify clean Capacitor www/ runtime bundle
+        run: node tools/build_native_www.mjs
+
+      - name: Build & verify single-file standalone offline bundle
+        run: node tools/build_standalone.mjs
+
+      - name: Run headless mobile viewport visual QA
+        run: node tools/visual_qa.mjs

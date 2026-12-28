@@ -1,0 +1,1137 @@
+{
+  "cartridges": [
+    {
+      "id": "dew",
+      "name": "晨露微光",
+      "color": "#7A9F6E",
+      "bg": "rgba(122,159,110,0.14)",
+      "shift": 0,
+      "nameEn": "Morning Dew"
+    },
+    {
+      "id": "tea",
+      "name": "慢火焙茶",
+      "color": "#C6924E",
+      "bg": "rgba(198,146,78,0.14)",
+      "shift": 1,
+      "nameEn": "Slow-Roasted Tea"
+    },
+    {
+      "id": "valley",
+      "name": "山谷回聲",
+      "color": "#6E8F9F",
+      "bg": "rgba(110,143,159,0.14)",
+      "shift": 2,
+      "nameEn": "Valley Echo"
+    },
+    {
+      "id": "breeze",
+      "name": "微風破雲",
+      "color": "#D67D68",
+      "bg": "rgba(214,125,104,0.14)",
+      "shift": 0,
+      "nameEn": "Breeze Through Clouds"
+    }
+  ],
+  "timbres": [
+    {
+      "id": "celesta",
+      "name": "黃銅鋼片",
+      "nameEn": "Brass Celesta"
+    },
+    {
+      "id": "marimba",
+      "name": "溫潤木琴",
+      "nameEn": "Warm Marimba"
+    },
+    {
+      "id": "chime",
+      "name": "空靈風鈴",
+      "nameEn": "Ethereal Chime"
+    }
+  ],
+  "papers": [
+    {
+      "id": "ivory",
+      "name": "溫潤棉紙",
+      "hex": "#FDFBF6",
+      "border": "#7A9F6E",
+      "nameEn": "Warm Cotton"
+    },
+    {
+      "id": "matcha",
+      "name": "抹茶手抄",
+      "hex": "#EFF6EC",
+      "border": "#58754F",
+      "nameEn": "Matcha Paper"
+    },
+    {
+      "id": "cyan",
+      "name": "星點藍曬",
+      "hex": "#EAF1F7",
+      "border": "#547A8C",
+      "nameEn": "Starry Cyanotype"
+    },
+    {
+      "id": "gold",
+      "name": "深夜燙金",
+      "hex": "#FBF2D8",
+      "border": "#C9A24B",
+      "nameEn": "Midnight Gold"
+    }
+  ],
+  "quotes": {
+    "dew": [
+      {
+        "text": "你不需要在今天就把整座山爬完，能停在半山腰看一會兒雲，已經很棒了。",
+        "keyword": "半山腰",
+        "note": "自我慈悲提醒我們：承認限制不是退步，而是讓能量回流的中繼站。",
+        "melody": [
+          0,
+          2,
+          4,
+          5,
+          4,
+          2,
+          3,
+          4
+        ],
+        "textEn": "You do not have to climb the whole mountain today; pausing halfway up to watch the clouds is already wonderful.",
+        "keywordEn": "halfway up",
+        "noteEn": "Self-compassion reminds us that honoring limits is not falling behind—it is a resting station where energy returns."
+      },
+      {
+        "text": "今天就算只是準時把身體帶回床上，也算完成了一件了不起的事。",
+        "keyword": "帶回床上",
+        "note": "當情緒低落時，維持基本生理照顧本身就是極高難度的勇氣。",
+        "melody": [
+          2,
+          4,
+          5,
+          7,
+          5,
+          4,
+          2,
+          0
+        ],
+        "textEn": "Even if all you did today was bring your body back to bed on time, that is still a remarkable accomplishment.",
+        "keywordEn": "back to bed",
+        "noteEn": "When mood is low, maintaining basic physical care takes genuine quiet courage."
+      },
+      {
+        "text": "你不是落後了，你只是在用適合自己心跳的速度走著。",
+        "keyword": "自己心跳的速度",
+        "note": "每棵植物的開花季節都不同，把尺收起來，專心聽自己的節奏就好。",
+        "melody": [
+          0,
+          3,
+          4,
+          6,
+          5,
+          4,
+          2,
+          3
+        ],
+        "textEn": "You are not falling behind; you are simply walking at the pace of your own heartbeat.",
+        "keywordEn": "your own heartbeat",
+        "noteEn": "Every plant blooms in its own season. Put away the measuring tape and listen to your own rhythm."
+      },
+      {
+        "text": "允許自己偶爾當一塊軟綿綿的麵團，不用隨時保持完美的形狀。",
+        "keyword": "軟綿綿的麵團",
+        "note": "放鬆完美主義的緊繃鎧甲，脆弱的地方才透得進陽光。",
+        "melody": [
+          4,
+          5,
+          7,
+          5,
+          4,
+          2,
+          0,
+          2
+        ],
+        "textEn": "Allow yourself to be a soft, squishy lump of dough sometimes—you do not need a perfect shape every hour.",
+        "keywordEn": "soft, squishy",
+        "noteEn": "Loosening perfectionism's heavy armor lets warm sunlight reach the tender places."
+      },
+      {
+        "text": "世界很吵沒關係，你可以先只聽見自己穩穩呼吸的聲音。",
+        "keyword": "穩穩呼吸",
+        "note": "把注意力從外界拉回胸口起伏，是隨時都能啟動的安全感開關。",
+        "melody": [
+          0,
+          2,
+          3,
+          5,
+          4,
+          2,
+          1,
+          0
+        ],
+        "textEn": "It is okay if the world is noisy; you can start by listening only to the steady sound of your breath.",
+        "keywordEn": "steady sound",
+        "noteEn": "Drawing attention back to the rise and fall of your chest is an anchor of safety available anytime."
+      },
+      {
+        "text": "所有還沒想通的結，都可以在明天醒來後再慢慢解開。",
+        "keyword": "明天醒來",
+        "note": "大腦在疲倦時會把問題放大三倍，先睡一覺其實是最科學的解題策略。",
+        "melody": [
+          3,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          2
+        ],
+        "textEn": "Every knot you cannot untangle tonight can wait gently until you wake up tomorrow.",
+        "keywordEn": "wake up tomorrow",
+        "noteEn": "A tired brain magnifies problems threefold; getting sleep is often the wisest problem-solving move."
+      },
+      {
+        "text": "溫柔地對待那個已經很努力的自己，你值得像對待好朋友一樣被善待。",
+        "keyword": "對待好朋友",
+        "note": "如果最好的朋友遇到一樣的事，你會怎麼安慰他？把那句話送給自己吧。",
+        "melody": [
+          0,
+          2,
+          4,
+          7,
+          5,
+          4,
+          2,
+          4
+        ],
+        "textEn": "Treat the you who has been trying so hard with gentleness—you deserve the kindness you offer a dear friend.",
+        "keywordEn": "a dear friend",
+        "noteEn": "If your closest friend faced this exact day, what would you tell them? Offer those same words to yourself."
+      },
+      {
+        "text": "就算今天烏雲很厚，太陽也只是暫時躲在雲後面，並沒有離開。",
+        "keyword": "沒有離開",
+        "note": "情緒像天氣一樣會流動更替，低潮不是永久的居所。",
+        "melody": [
+          2,
+          3,
+          5,
+          6,
+          5,
+          3,
+          2,
+          0
+        ],
+        "textEn": "Even when storm clouds hang thick today, the sun is only resting behind them—it has never left.",
+        "keywordEn": "never left",
+        "noteEn": "Emotions move and shift like weather; a low tide is never a permanent home."
+      },
+      {
+        "text": "你的存在本身就已經足夠，不需要靠今天的產出才能換取休息的資格。",
+        "keyword": "休息的資格",
+        "note": "休息不是完成任務後的獎賞，而是身為人類與生俱來的基本需求。",
+        "melody": [
+          4,
+          2,
+          0,
+          2,
+          4,
+          5,
+          4,
+          2
+        ],
+        "textEn": "Your existence alone is already enough; you do not need today's productivity to earn the right to rest.",
+        "keywordEn": "right to rest",
+        "noteEn": "Rest is not a prize handed out after finishing tasks—it is a basic human need."
+      },
+      {
+        "text": "一點點微小的進步看起來不起眼，卻正在悄悄改寫你的明天。",
+        "keyword": "微小",
+        "note": "1% 的善意累積起來，會在不知不覺中長成整片森林。",
+        "melody": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7,
+          5,
+          4
+        ],
+        "textEn": "Tiny steps may look invisible right now, yet they are quietly rewriting your tomorrow.",
+        "keywordEn": "Tiny steps",
+        "noteEn": "One percent of kindness repeated steadily grows into an entire forest before you notice."
+      },
+      {
+        "text": "眼淚不是脆弱的證據，而是身體在幫你排出超載的壓力荷爾蒙。",
+        "keyword": "排出超載",
+        "note": "情緒性眼淚含有壓力相關物質，哭完會鬆一口氣是有生理依據的。",
+        "melody": [
+          5,
+          4,
+          2,
+          0,
+          2,
+          3,
+          2,
+          0
+        ],
+        "textEn": "Tears are not proof of weakness; they are your body releasing overloaded stress hormones.",
+        "keywordEn": "stress hormones",
+        "noteEn": "Emotional tears carry stress compounds; feeling lighter after crying has real physiological roots."
+      },
+      {
+        "text": "把手掌輕輕放在心口，感受那裡還有溫度，你正好好活在這裡。",
+        "keyword": "還有溫度",
+        "note": "溫熱觸覺會刺激催產素分泌，讓焦慮神經收到「現在很安全」的訊號。",
+        "melody": [
+          0,
+          2,
+          5,
+          4,
+          2,
+          3,
+          2,
+          0
+        ],
+        "textEn": "Rest your palm gently over your heart and feel its warmth—you are right here, alive and breathing.",
+        "keywordEn": "its warmth",
+        "noteEn": "Warm touch stimulates soothing nervous-system signals that whisper: you are safe right now."
+      },
+      {
+        "text": "沒有人能時時刻刻都發光，月有陰晴圓缺，你也一樣。",
+        "keyword": "陰晴圓缺",
+        "note": "暗淡的那幾天，也是完整週期裡最溫柔的一部分。",
+        "melody": [
+          0,
+          4,
+          3,
+          2,
+          4,
+          5,
+          4,
+          0
+        ],
+        "textEn": "No one can shine at full brightness all the time; the moon waxes and wanes, and so do you.",
+        "keywordEn": "waxes and wanes",
+        "noteEn": "The quiet, dimmer days are still a tender and necessary part of a complete cycle."
+      },
+      {
+        "text": "今天的你已經做了當下能做到的最好選擇，別用事後諸葛苛責當時的自己。",
+        "keyword": "當下能做到",
+        "note": "當時的你手上只有當時的資訊與能量，請給過去的自己一個擁抱。",
+        "melody": [
+          3,
+          5,
+          6,
+          5,
+          3,
+          2,
+          0,
+          2
+        ],
+        "textEn": "You made the best choice you could with the energy you had; do not scold your past self with hindsight.",
+        "keywordEn": "the energy you had",
+        "noteEn": "Back then you only held that moment's information and stamina. Give your earlier self a hug."
+      },
+      {
+        "text": "放過那些還沒發生的假設，現在這一刻的空氣其實很平靜。",
+        "keyword": "現在這一刻",
+        "note": "焦慮總愛住在未來，而平安永遠只住在當下的呼吸裡。",
+        "melody": [
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          2,
+          0
+        ],
+        "textEn": "Let go of the 'what ifs' that have not happened; the air right here in this moment is actually calm.",
+        "keywordEn": "this moment",
+        "noteEn": "Anxiety loves living in an imagined future, while peace always lives inside this single breath."
+      },
+      {
+        "text": "每一次你願意打開這個空間照顧自己，都是一份了不起的勇氣。",
+        "keyword": "照顧自己",
+        "note": "願意承認「我現在需要一點溫柔」，是內在強大的起點。",
+        "melody": [
+          2,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          2
+        ],
+        "textEn": "Every time you open this space to care for yourself, you are practicing quiet courage.",
+        "keywordEn": "care for yourself",
+        "noteEn": "Admitting 'I need a little gentleness right now' is the beginning of real inner strength."
+      },
+      {
+        "text": "迷路的時候順便看看路邊的小花吧，繞遠路也能遇見風景。",
+        "keyword": "繞遠路",
+        "note": "人生不是直線競速，許多珍貴養分藏在原本沒計畫的轉角裡。",
+        "melody": [
+          0,
+          3,
+          5,
+          4,
+          2,
+          4,
+          2,
+          0
+        ],
+        "textEn": "When you feel lost, glance at the wildflowers along the curb—detours carry their own scenery.",
+        "keywordEn": "detours",
+        "noteEn": "Life is not a straight-line race; priceless nourishment hides around unplanned corners."
+      },
+      {
+        "text": "願今晚的風很輕，把你肩上的重量一片一片吹散。",
+        "keyword": "肩上的重量",
+        "note": "現在就試著把聳起的肩膀往下放兩公分，下巴也跟著放鬆。",
+        "melody": [
+          5,
+          4,
+          3,
+          2,
+          0,
+          2,
+          3,
+          2
+        ],
+        "textEn": "May tonight's breeze blow lightly and lift the weight on your shoulders piece by piece.",
+        "keywordEn": "weight on your shoulders",
+        "noteEn": "Try dropping your shoulders two centimeters right now, and let your jaw soften too."
+      }
+    ],
+    "tea": [
+      {
+        "text": "水要慢慢燒才會甘甜，心事也是，急著催促自己好起來反而會燙口。",
+        "keyword": "慢慢燒",
+        "note": "情緒消化需要時間，把火轉小，允許復原以慢火進行。",
+        "melody": [
+          1,
+          3,
+          4,
+          6,
+          4,
+          3,
+          1,
+          0
+        ],
+        "textEn": "Water tastes sweetest when warmed slowly; rushing yourself to heal only burns the tongue.",
+        "keywordEn": "warmed slowly",
+        "noteEn": "Emotional digestion takes time. Lower the heat and allow recovery to simmer gently."
+      },
+      {
+        "text": "如果今天真的提不起勁，那就理直氣壯地當一顆靜音的茶包吧。",
+        "keyword": "靜音的茶包",
+        "note": "暫時開啟飛航模式，把注意力從回應世界收回到滋養自己。",
+        "melody": [
+          0,
+          2,
+          4,
+          3,
+          2,
+          1,
+          2,
+          0
+        ],
+        "textEn": "If you have zero spark today, claim your right to be a muted tea bag steeping in peace.",
+        "keywordEn": "muted tea bag",
+        "noteEn": "Turn on inner airplane mode for a while and shift energy from replying to replenishing."
+      },
+      {
+        "text": "累了就關掉所有應該，去喝一杯溫熱的水，其他的等電量回來再說。",
+        "keyword": "關掉所有應該",
+        "note": "「我應該…」往往是壓力製造機，今天把它換成「我想先休息」。",
+        "melody": [
+          3,
+          2,
+          1,
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        "textEn": "When you are exhausted, switch off every 'should', sip warm water, and let the rest wait until your battery returns.",
+        "keywordEn": "every 'should'",
+        "noteEn": "'I should...' is a stress factory; trade it today for 'I choose to rest first.'"
+      },
+      {
+        "text": "停下來不是浪費時間，就像樂譜裡的休止符，少了它整首曲子就喘不過氣。",
+        "keyword": "休止符",
+        "note": "空白與停頓本身就是生命旋律的重要結構，而非缺憾。",
+        "melody": [
+          1,
+          4,
+          5,
+          4,
+          3,
+          1,
+          2,
+          1
+        ],
+        "textEn": "Pausing is not wasting time—like a rest mark on sheet music, without it the whole melody runs out of breath.",
+        "keywordEn": "rest mark",
+        "noteEn": "Silence and pause are part of life's musical structure, never a mistake."
+      },
+      {
+        "text": "今天什麼都沒做也完全沒關係，樹木在冬天也是靜靜把養分收進樹根裡。",
+        "keyword": "收進樹根",
+        "note": "外表看起來靜止的時期，內在其實正在進行深層修復。",
+        "melody": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          4,
+          3,
+          1
+        ],
+        "textEn": "Doing nothing at all today is completely okay; trees quietly gather nourishment deep in their roots all winter.",
+        "keywordEn": "deep in their roots",
+        "noteEn": "Seasons that look still on the outside are often doing the deepest repair underground."
+      },
+      {
+        "text": "把待辦清單砍掉一半，剩下的那一半，明天看心情再決定要不要做。",
+        "keyword": "砍掉一半",
+        "note": "適度減法能大幅降低執行癱瘓，讓大腦重新拿回輕鬆感。",
+        "melody": [
+          4,
+          3,
+          1,
+          3,
+          4,
+          6,
+          4,
+          3
+        ],
+        "textEn": "Cut your to-do list in half—and decide tomorrow whether you even feel like touching the other half.",
+        "keywordEn": "Cut your to-do list",
+        "noteEn": "Intentional subtraction eases executive freeze and restores a sense of ease."
+      },
+      {
+        "text": "不用急著變得正向，覺得煩、覺得累的時候，承認它就已經很誠實了。",
+        "keyword": "承認它",
+        "note": "強迫正向反而帶來次級羞愧，接納真實感受才能讓情緒自然降溫。",
+        "melody": [
+          1,
+          2,
+          4,
+          5,
+          4,
+          2,
+          1,
+          0
+        ],
+        "textEn": "You do not have to force positivity; simply admitting you feel tired or annoyed is honest enough.",
+        "keywordEn": "honest enough",
+        "noteEn": "Forced positivity breeds secondary guilt; accepting real feelings lets them cool naturally."
+      },
+      {
+        "text": "給自己十五分鐘的無罪惡放空，看天花板發呆也是很高級的保養。",
+        "keyword": "無罪惡放空",
+        "note": "大腦的預設模式網路需要在發呆時整理記憶與修復疲勞。",
+        "melody": [
+          3,
+          4,
+          6,
+          7,
+          6,
+          4,
+          3,
+          1
+        ],
+        "textEn": "Grant yourself fifteen guilt-free minutes of daydreaming—staring at the ceiling is luxury maintenance.",
+        "keywordEn": "guilt-free minutes",
+        "noteEn": "Your brain's default mode network consolidates memory and restores fatigue during quiet wandering."
+      },
+      {
+        "text": "慢一點沒有錯，真正屬於你的風景不會因為你繫個鞋帶就跑掉。",
+        "keyword": "繫個鞋帶",
+        "note": "慌張常來自稀缺焦慮，放慢腳步反而看得清哪條路適合自己。",
+        "melody": [
+          1,
+          3,
+          5,
+          6,
+          5,
+          3,
+          1,
+          2
+        ],
+        "textEn": "Going slow is not a mistake; the scenery meant for you will not run away while you tie your shoelace.",
+        "keywordEn": "tie your shoelace",
+        "noteEn": "Panic often stems from scarcity fear; slowing down reveals which path truly fits you."
+      },
+      {
+        "text": "茶湯要靜置才會清澈，翻攪不停的時候，先放下茶匙看著它沉澱。",
+        "keyword": "放下茶匙",
+        "note": "當腦中反芻打轉時，停止分析五分鐘，清澈感會自己浮現。",
+        "melody": [
+          6,
+          4,
+          3,
+          1,
+          3,
+          4,
+          3,
+          1
+        ],
+        "textEn": "Tea grows clear only when left undisturbed; when thoughts swirl, set the spoon down and watch them settle.",
+        "keywordEn": "set the spoon down",
+        "noteEn": "During rumination loops, pausing analysis for five minutes lets clarity rise on its own."
+      },
+      {
+        "text": "覺得世界轉太快的時候，去摸一摸溫熱的馬克杯，把重心拉回手心。",
+        "keyword": "溫熱的馬克杯",
+        "note": "透過雙手感受溫度與觸感，是最快的感官著陸法之一。",
+        "melody": [
+          0,
+          2,
+          3,
+          5,
+          3,
+          2,
+          0,
+          1
+        ],
+        "textEn": "When the world spins too fast, wrap both hands around a warm mug and bring gravity back to your palms.",
+        "keywordEn": "warm mug",
+        "noteEn": "Feeling warmth and texture through your hands is one of the fastest sensory grounding anchors."
+      },
+      {
+        "text": "休息不需要申請核准，你覺得累的那一秒，就已經是足夠的理由。",
+        "keyword": "足夠的理由",
+        "note": "身體發出疲憊訊號不是在跟你作對，而是在保護你不過載。",
+        "melody": [
+          4,
+          6,
+          7,
+          6,
+          4,
+          3,
+          1,
+          3
+        ],
+        "textEn": "Rest never requires a permission slip; the exact second you feel tired is already reason enough.",
+        "keywordEn": "reason enough",
+        "noteEn": "Fatigue signals are not your body fighting you—they are protecting you from overload."
+      },
+      {
+        "text": "別拿別人的高光時刻，來對比自己正穿著睡衣的疲憊日常。",
+        "keyword": "穿著睡衣",
+        "note": "社群畫面只是剪輯過的切片，真實的每個人都有狼狽與想躲起來的日子。",
+        "melody": [
+          0,
+          3,
+          2,
+          1,
+          3,
+          4,
+          2,
+          1
+        ],
+        "textEn": "Never compare someone else's highlight reel with your own tired afternoon in pajamas.",
+        "keywordEn": "in pajamas",
+        "noteEn": "Social feeds are curated slices; every real person has messy days when they want to hide."
+      },
+      {
+        "text": "生活偶爾煮焦了一小塊，切掉就好，整鍋湯還是暖的。",
+        "keyword": "切掉就好",
+        "note": "單一失誤不會否定整天的價值，避免陷入全有或全無的災難思考。",
+        "melody": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          6,
+          4,
+          3
+        ],
+        "textEn": "If a small corner of the day got scorched, trim it off—the rest of the pot is still warm.",
+        "keywordEn": "trim it off",
+        "noteEn": "One setback never invalidates a whole day; gently step away from all-or-nothing thinking."
+      },
+      {
+        "text": "今晚不用成為更好的自己，平安且鬆軟地度過今晚就滿分了。",
+        "keyword": "鬆軟地度過",
+        "note": "給自己免考金牌：今晚的唯一目標就是好好被接住。",
+        "melody": [
+          4,
+          3,
+          2,
+          1,
+          0,
+          1,
+          2,
+          1
+        ],
+        "textEn": "You do not need to become a better version of yourself tonight—getting through gently earns full marks.",
+        "keywordEn": "full marks",
+        "noteEn": "Hand yourself a pass tonight: your only goal is to be safely held."
+      }
+    ],
+    "valley": [
+      {
+        "text": "就算現在覺得沒人懂你，這片山谷也正在安靜地接住你的每一聲嘆息。",
+        "keyword": "安靜地接住",
+        "note": "被理解從自我理解開始：你此刻覺得委屈或孤單，都是完全合理的感受。",
+        "melody": [
+          2,
+          4,
+          6,
+          7,
+          6,
+          4,
+          2,
+          3
+        ],
+        "textEn": "Even if it feels like nobody understands right now, this quiet valley is catching every one of your sighs.",
+        "keywordEn": "quiet valley",
+        "noteEn": "Being understood begins with self-understanding: feeling hurt or lonely right now makes complete sense."
+      },
+      {
+        "text": "你不需要表現得很開朗才值得被愛，安靜、沉默、眼眶紅紅的你也是珍貴的。",
+        "keyword": "也是珍貴的",
+        "note": "真正的歸屬感不需要戴上笑容面具，真實的你就已經很有價值。",
+        "melody": [
+          0,
+          3,
+          5,
+          7,
+          5,
+          3,
+          2,
+          0
+        ],
+        "textEn": "You do not have to act cheerful to be worthy of love; quiet, silent, red-eyed you is precious too.",
+        "keywordEn": "precious too",
+        "noteEn": "True belonging never requires wearing a painted smile—your honest self already has worth."
+      },
+      {
+        "text": "遠方的星星光線走了好幾年才到你眼前，有些溫柔的回應也只是正在路上。",
+        "keyword": "正在路上",
+        "note": "當下還沒看見結果，不代表你的善意與努力沒有產生漣漪。",
+        "melody": [
+          2,
+          5,
+          7,
+          6,
+          5,
+          4,
+          2,
+          0
+        ],
+        "textEn": "Distant starlight travels for years before reaching your eyes; some gentle answers are simply still on their way.",
+        "keywordEn": "on their way",
+        "noteEn": "Not seeing results today does not mean your kindness and effort created no ripples."
+      },
+      {
+        "text": "你比自己以為的還要溫柔堅韌，否則不會一路走過那麼多風雨來到這裡。",
+        "keyword": "溫柔堅韌",
+        "note": "回頭看看自己曾走過的低谷，你身上其實早就帶著度過難關的韌性。",
+        "melody": [
+          3,
+          5,
+          7,
+          6,
+          5,
+          3,
+          2,
+          3
+        ],
+        "textEn": "You are softer and far more resilient than you realize, or you never could have walked through so many storms to reach here.",
+        "keywordEn": "more resilient",
+        "noteEn": "Look back at the valleys you have already crossed—you already carry survival wisdom inside."
+      },
+      {
+        "text": "孤獨有時候像一座安靜的圖書館，讓你可以不被打擾地翻閱自己的心。",
+        "keyword": "安靜的圖書館",
+        "note": "區分孤單的痛與獨處的自由，讓獨處成為充電的避風港。",
+        "melody": [
+          0,
+          2,
+          5,
+          6,
+          5,
+          2,
+          0,
+          2
+        ],
+        "textEn": "Solitude can sometimes be a quiet library where you can turn the pages of your own heart uninterrupted.",
+        "keywordEn": "quiet library",
+        "noteEn": "Distinguishing painful isolation from peaceful solitude turns alone-time into a sanctuary."
+      },
+      {
+        "text": "別人的評價只是他們看待世界的濾鏡，並不定義你真實的模樣。",
+        "keyword": "濾鏡",
+        "note": "練習把別人的情緒還給別人，你不需要背負所有人的眼光。",
+        "melody": [
+          4,
+          6,
+          7,
+          5,
+          4,
+          2,
+          0,
+          2
+        ],
+        "textEn": "Other people's judgments are merely the lenses they look through; they never define who you truly are.",
+        "keywordEn": "the lenses",
+        "noteEn": "Practice handing other people's moods back to them—you do not need to carry every gaze."
+      },
+      {
+        "text": "你走過的每一道裂縫，並沒有讓你變得殘缺，而是讓光有了進來的地方。",
+        "keyword": "讓光有了進來",
+        "note": "創傷後的修復就像金繼藝術，修補過的紋路讓生命更有深度。",
+        "melody": [
+          0,
+          4,
+          5,
+          7,
+          5,
+          4,
+          2,
+          0
+        ],
+        "textEn": "Every crack you have walked through did not leave you broken—it opened a doorway for light to enter.",
+        "keywordEn": "light to enter",
+        "noteEn": "Like golden kintsugi pottery, repaired seams add depth and beauty to a life."
+      },
+      {
+        "text": "不用向任何人證明你的痛夠不夠痛，只要讓你難受了，就值得被好好照顧。",
+        "keyword": "值得被好好照顧",
+        "note": "痛苦不需要比較大小，你的感受永遠有資格被認真對待。",
+        "melody": [
+          0,
+          2,
+          4,
+          6,
+          4,
+          2,
+          1,
+          0
+        ],
+        "textEn": "You never need to prove your pain is heavy enough; if it hurts you, it deserves gentle care.",
+        "keywordEn": "deserves gentle care",
+        "noteEn": "Suffering is not a contest; your feelings always qualify to be met with kindness."
+      },
+      {
+        "text": "當黑夜特別漫長時，記得還有很多靈魂在同一個夜晚醒著，你並不孤單。",
+        "keyword": "並不孤單",
+        "note": "在人類共通的脆弱經驗裡，我們其實遠比想像中緊密相連。",
+        "melody": [
+          3,
+          4,
+          6,
+          7,
+          6,
+          4,
+          3,
+          2
+        ],
+        "textEn": "When the night stretches long, remember many other quiet souls are awake under the same sky—you are not alone.",
+        "keywordEn": "not alone",
+        "noteEn": "In our shared human vulnerability, we are far more connected than loneliness claims."
+      },
+      {
+        "text": "你心裡那個曾經受過傷的小孩，現在已經有長大的你在一旁保護他了。",
+        "keyword": "一旁保護",
+        "note": "你可以成為過去那個無助的小孩，一直期盼出現的溫柔大人。",
+        "melody": [
+          2,
+          4,
+          7,
+          5,
+          4,
+          2,
+          0,
+          2
+        ],
+        "textEn": "The hurt child inside your heart now has the grown-up you standing right beside them as protector.",
+        "keywordEn": "standing right beside",
+        "noteEn": "You can become the gentle, dependable adult your younger self always wished would arrive."
+      },
+      {
+        "text": "不需要把所有傷口都變成勵志故事，有些事單純只是辛苦，辛苦了。",
+        "keyword": "辛苦了",
+        "note": "不是每段痛都必須強求學到教訓，單純被溫柔說一聲辛苦了就夠了。",
+        "melody": [
+          0,
+          3,
+          4,
+          5,
+          4,
+          3,
+          2,
+          0
+        ],
+        "textEn": "Not every wound has to become an inspirational lesson; some seasons were simply hard—you worked so hard.",
+        "keywordEn": "worked so hard",
+        "noteEn": "You do not have to extract a silver lining from every ache; simply hearing 'that was hard' is enough."
+      },
+      {
+        "text": "你永遠可以重新開始，不管今天是幾月幾號、現在是幾點幾分。",
+        "keyword": "重新開始",
+        "note": "任何一個深呼吸之後，都可以是全新的一分鐘。",
+        "melody": [
+          2,
+          5,
+          6,
+          7,
+          6,
+          5,
+          3,
+          2
+        ],
+        "textEn": "You are always allowed to begin again, no matter the date on the calendar or the minute on the clock.",
+        "keywordEn": "begin again",
+        "noteEn": "Right after any deep exhale can be the start of a brand-new minute."
+      },
+      {
+        "text": "謝謝你撐到現在，這個世界因為你的溫柔而柔軟了一點點。",
+        "keyword": "柔軟了一點點",
+        "note": "把這句感謝收進口袋裡，你今天做得比自己以為的更好。",
+        "melody": [
+          4,
+          7,
+          6,
+          5,
+          4,
+          2,
+          4,
+          5
+        ],
+        "textEn": "Thank you for holding on until today; this world is a little softer because of your gentleness.",
+        "keywordEn": "a little softer",
+        "noteEn": "Tuck this gratitude into your pocket—you did better today than you think."
+      }
+    ],
+    "breeze": [
+      {
+        "text": "不需要一次跨出很大一步，光把腳尖朝向光亮的方向轉個角度就夠了。",
+        "keyword": "朝向光亮",
+        "note": "行動激發告訴我們：微小的方向改變往往先於動力出現。",
+        "melody": [
+          3,
+          5,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "textEn": "You do not need a giant leap; simply angling your toes toward the light is already enough.",
+        "keywordEn": "toward the light",
+        "noteEn": "Behavioral activation shows that a tiny shift in direction often arrives before motivation."
+      },
+      {
+        "text": "害怕和勇氣從來不是反義詞，帶著一點害怕往前走，那就是勇氣。",
+        "keyword": "帶著一點害怕",
+        "note": "不用等到完全不焦慮才行動，可以把焦慮放進副駕駛座一起出發。",
+        "melody": [
+          2,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          2
+        ],
+        "textEn": "Fear and courage were never opposites; stepping forward while still a little scared is what courage looks like.",
+        "keywordEn": "still a little scared",
+        "noteEn": "You do not need zero anxiety before moving—let anxiety buckle up in the passenger seat."
+      },
+      {
+        "text": "今天只要做一件 1 分鐘就能完成的小事，你就已經贏過停在原地的焦慮。",
+        "keyword": "1 分鐘",
+        "note": "當大腦覺得門檻低到不可能失敗時，啟動阻力就會大幅下降。",
+        "melody": [
+          0,
+          3,
+          5,
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "textEn": "Completing a single one-minute task today already defeats the anxiety of staying frozen.",
+        "keywordEn": "one-minute task",
+        "noteEn": "When a starting bar is too small to fail, brain resistance drops dramatically."
+      },
+      {
+        "text": "事情不一定要先完美才能開始，先開始了，路才會慢慢清晰起來。",
+        "keyword": "先開始",
+        "note": "粗糙地完成永遠比完美地拖延更能帶來真實的掌控感。",
+        "melody": [
+          0,
+          2,
+          4,
+          7,
+          5,
+          7,
+          6,
+          5
+        ],
+        "textEn": "Things do not need to be perfect before you begin; once you start, the road clarifies itself.",
+        "keywordEn": "once you start",
+        "noteEn": "Imperfect completion always brings more real agency than flawless procrastination."
+      },
+      {
+        "text": "就算現在只看得到前方三步的路，走完這三步，下三步自然會亮起來。",
+        "keyword": "前方三步",
+        "note": "霧中行車時車燈只照得到前方幾公尺，但一路這樣開也能抵達目的地。",
+        "melody": [
+          2,
+          3,
+          5,
+          7,
+          5,
+          4,
+          2,
+          3
+        ],
+        "textEn": "Even if you can only see three steps ahead, walk those three and the next three will light up.",
+        "keywordEn": "three steps ahead",
+        "noteEn": "Headlights in fog only illuminate a few meters, yet you can still drive all the way home."
+      },
+      {
+        "text": "那些看起來像高牆的困難，走近後常常會發現旁邊其實有一道小門。",
+        "keyword": "一道小門",
+        "note": "焦慮時視野會窄化，退後一步或換個問法，新選項就會浮現。",
+        "melody": [
+          0,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          2
+        ],
+        "textEn": "Obstacles that tower like walls from afar often reveal a small side door when you step closer.",
+        "keywordEn": "small side door",
+        "noteEn": "Anxiety narrows tunnel vision; stepping back or reframing the question unveils new options."
+      },
+      {
+        "text": "種子在破土以前都在黑暗的土裡扎根，你此刻的累積正在悄悄發力。",
+        "keyword": "扎根",
+        "note": "看不見成果的醞釀期，往往是成長最紮實的階段。",
+        "melody": [
+          0,
+          2,
+          5,
+          7,
+          6,
+          5,
+          2,
+          0
+        ],
+        "textEn": "Seeds grow roots in dark soil long before breaking ground; your quiet efforts are gathering strength right now.",
+        "keywordEn": "grow roots",
+        "noteEn": "Invisible gestation periods are often where the sturdiest growth happens."
+      },
+      {
+        "text": "可以把煩惱拆成小小塊，今天只處理最輕的那一塊就好。",
+        "keyword": "拆成小小塊",
+        "note": "大腦害怕龐大的抽象問題，卻非常擅長處理具體的小步驟。",
+        "melody": [
+          4,
+          6,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "textEn": "Break a giant worry into bite-sized pieces, and handle only the lightest piece today.",
+        "keywordEn": "bite-sized pieces",
+        "noteEn": "Brains dread huge abstract threats, yet excel at concrete tiny steps."
+      },
+      {
+        "text": "給自己一個小小的實驗心態：不求一次成功，就當作試試看會發生什麼。",
+        "keyword": "實驗心態",
+        "note": "把成敗考試改框成好奇實驗，壓力瞬間減半。",
+        "melody": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          6,
+          4,
+          3
+        ],
+        "textEn": "Try a playful experiment mindset: do not demand instant success—just stay curious about what happens.",
+        "keywordEn": "experiment mindset",
+        "noteEn": "Reframing a pass-fail test into a curious experiment cuts pressure in half."
+      },
+      {
+        "text": "相信自己有能力接住未來的變化，因為你過去每一次也都做到了。",
+        "keyword": "過去每一次",
+        "note": "你到目前為止度過艱難日子的成功率，其實是百分之百。",
+        "melody": [
+          2,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          2
+        ],
+        "textEn": "Trust your capacity to meet tomorrow's changes—you have made it through every hard day so far.",
+        "keywordEn": "every hard day",
+        "noteEn": "Your track record for surviving tough days up to this moment is 100 percent."
+      },
+      {
+        "text": "把今天當成一個溫柔的逗號，而不是沉重的句點。",
+        "keyword": "溫柔的逗號",
+        "note": "故事還在進行中，你永遠保有改寫下一頁的筆。",
+        "melody": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          5,
+          4,
+          2
+        ],
+        "textEn": "Treat today as a gentle comma rather than a heavy period.",
+        "keywordEn": "gentle comma",
+        "noteEn": "Your story is still unfolding, and you still hold the pen for the next page."
+      },
+      {
+        "text": "吸一口新鮮空氣，告訴自己：慢慢來，好事正在路上與我會合。",
+        "keyword": "好事正在路上",
+        "note": "這份微小的期待感，就是照亮今天的火種。",
+        "melody": [
+          3,
+          5,
+          7,
+          6,
+          5,
+          7,
+          6,
+          7
+        ],
+        "textEn": "Breathe in fresh air and whisper to yourself: take it slow—good things are already on their way to meet me.",
+        "keywordEn": "meet me",
+        "noteEn": "That tiny spark of gentle anticipation is the lantern lighting today."
+      }
+    ]
+  }
+}

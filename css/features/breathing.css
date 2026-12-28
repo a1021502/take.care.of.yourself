@@ -1,0 +1,592 @@
+/*
+ * Safe Space - Feature: Breathing Sanctuary (10x Bio-Rhythm Particle Tide & Audio Lab)
+ * Scoped strictly under .br-app. Zero emoji.
+ */
+
+.br-app {
+    --br-ink: #5C5552;
+    --br-sub: #66605C;
+    --br-surface: #FFFFFF;
+    --br-surface-soft: #F7F3EC;
+    --br-border: rgba(92, 85, 82, 0.13);
+    --br-accent: #4E6E44;
+    --br-accent-soft: rgba(78, 110, 68, 0.14);
+    --br-mist: #4A6A7A;
+    --br-gold: #8F6A22;
+    --br-coral: #A94735;
+
+    width: 100%;
+    max-width: 580px;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    color: var(--br-ink);
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body.dark-mode .br-app {
+    --br-ink: #EDE8E4;
+    --br-sub: #B8B0AA;
+    --br-surface: #383533;
+    --br-surface-soft: #2E2B29;
+    --br-border: rgba(255, 255, 255, 0.12);
+    --br-accent: #9BC58B;
+    --br-accent-soft: rgba(155, 197, 139, 0.18);
+    --br-mist: #9AC6DC;
+    --br-gold: #E8C185;
+    --br-coral: #F2A799;
+}
+.br-app .br-slider, .br-app .br-c-item input[type="range"] { min-height: 24px; }
+
+/* Protocol Strip */
+.br-proto-bar {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 2px 5px;
+}
+.br-proto-bar::-webkit-scrollbar { display: none; }
+
+.br-proto-btn {
+    flex: 1 0 auto;
+    padding: 6px 9px;
+    border-radius: 13px;
+    border: 1.5px solid var(--br-border);
+    background: var(--br-surface);
+    color: var(--br-sub);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    white-space: nowrap;
+}
+.br-proto-btn.active {
+    background: var(--br-accent-soft);
+    border-color: var(--br-accent);
+    color: var(--br-accent);
+}
+
+/* Mode & Rounds Sub Bar */
+.br-sub-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 2px 5px;
+    flex-wrap: wrap;
+}
+.br-mode-switch {
+    display: inline-flex;
+    background: var(--br-surface);
+    border: 1px solid var(--br-border);
+    border-radius: 99px;
+    padding: 2px;
+}
+.br-mode-opt {
+    min-height: 28px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    border: none;
+    background: transparent;
+    color: var(--br-sub);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.br-mode-opt.active {
+    background: #4E6E44;
+    color: #FFFFFF;
+}
+body.dark-mode .br-mode-opt.active,
+body.dark-mode .br-main-btn:not(.secondary) {
+    background: var(--br-accent);
+    color: #20251E;
+}
+
+.br-sub-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+.br-rounds-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--br-sub);
+}
+.br-round-chip {
+    min-height: 28px;
+    min-width: 30px;
+    padding: 4px 8px;
+    border-radius: 99px;
+    border: 1px solid var(--br-border);
+    background: var(--br-surface);
+    color: var(--br-sub);
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.br-round-chip.active {
+    border-color: var(--br-accent);
+    color: var(--br-accent);
+    background: var(--br-accent-soft);
+}
+
+.br-stats-chip {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #8D5B2B;
+    background: var(--br-surface);
+    border: 1px solid var(--br-border);
+    border-radius: 99px;
+    padding: 3px 8px;
+}
+body.dark-mode .br-stats-chip { color: #F0CB9B; }
+.br-voice-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1.4px solid var(--br-border);
+    background: var(--br-surface);
+    color: var(--br-sub);
+    font-family: inherit;
+    font-size: 0.69rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.br-voice-btn.active {
+    background: var(--br-accent-soft);
+    border-color: var(--br-accent);
+    color: var(--br-accent);
+}
+
+/* Voice Pace & Studio Human Voice Pack Drawer */
+.br-voice-drawer {
+    flex: 0 0 auto;
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--br-surface);
+    border: 1.5px solid var(--br-border);
+    border-radius: 14px;
+    padding: 9px 11px;
+    margin-bottom: 5px;
+    max-height: 210px;
+    overflow-y: auto;
+}
+.br-voice-drawer.open { display: flex; }
+.br-vd-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.br-vd-lbl { font-size: 0.7rem; font-weight: 800; color: var(--br-ink); }
+.br-vd-pills { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.br-vd-note { font-size: 0.65rem; color: var(--br-sub); }
+.br-vd-clips { display: flex; flex-direction: column; gap: 5px; }
+.br-vd-clip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    background: var(--br-surface-soft);
+    font-size: 0.69rem;
+}
+.br-vd-clip-name { font-weight: 700; color: var(--br-ink); }
+.br-vd-clip-acts { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+
+/* Custom Rhythm Editor Drawer (when custom protocol active) */
+.br-custom-bar {
+    flex: 0 0 auto;
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: var(--br-surface);
+    border: 1.5px solid var(--br-accent);
+    border-radius: 14px;
+    padding: 7px 10px;
+    margin-bottom: 5px;
+}
+.br-custom-bar.open { display: grid; }
+.br-c-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--br-ink);
+}
+.br-c-item input {
+    width: 100%;
+    accent-color: var(--br-accent);
+}
+
+/* Central Breathing Visual Stage */
+.br-stage {
+    flex: 1 0 auto;
+    min-height: 245px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    touch-action: none;
+    border-radius: 22px;
+    background: radial-gradient(circle at 50% 45%, var(--br-accent-soft), transparent 72%);
+    overflow: hidden;
+}
+
+.br-vortex-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.br-svg-wrap {
+    width: min(64vw, 232px);
+    height: min(64vw, 232px);
+    max-height: 31vh;
+    max-width: 31vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.br-vis-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.br-phase-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+    z-index: 3;
+}
+.br-phase-title {
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: var(--br-ink);
+    letter-spacing: 1.2px;
+    text-shadow: 0 2px 10px var(--bg);
+}
+.br-phase-timer {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--br-accent);
+    margin-top: 2px;
+}
+
+.br-ratio-badge {
+    position: relative;
+    z-index: 3;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--br-surface);
+    border: 1px solid var(--br-border);
+    color: var(--br-sub);
+    margin-top: 2px;
+    min-height: 1.5em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.br-ratio-badge.golden {
+    border-color: var(--br-gold);
+    color: #855320;
+    background: rgba(212, 163, 115, 0.16);
+}
+body.dark-mode .br-ratio-badge.golden {
+    color: #F0CB9B;
+}
+
+.br-caption {
+    position: relative;
+    z-index: 3;
+    margin-top: 4px;
+    font-size: 0.76rem;
+    color: var(--br-sub);
+    text-align: center;
+    padding: 0 12px;
+    line-height: 1.35;
+}
+
+.br-action-row {
+    position: relative;
+    z-index: 4;
+    margin-top: 7px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.br-main-btn {
+    padding: 8px 22px;
+    border-radius: 99px;
+    border: none;
+    background: #4E6E44;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(122, 159, 110, 0.28);
+    transition: transform 0.15s;
+}
+.br-main-btn:active { transform: scale(0.95); }
+.br-main-btn.secondary {
+    background: var(--br-surface);
+    color: var(--br-ink);
+    border: 1.5px solid var(--br-border);
+    box-shadow: none;
+}
+
+.br-pre-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--br-surface);
+    border: 1px solid var(--br-border);
+    border-radius: 99px;
+    padding: 3px 7px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--br-sub);
+}
+.br-pre-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--br-border);
+    background: transparent;
+    color: var(--br-ink);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0;
+}
+.br-pre-dot.selected {
+    background: var(--br-coral);
+    border-color: var(--br-coral);
+    color: #FFFFFF;
+}
+
+/* Live Breath Wave Strip */
+.br-wave-wrap {
+    flex: 0 0 34px;
+    width: 100%;
+    margin-top: 5px;
+    background: var(--br-surface);
+    border: 1px solid var(--br-border);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+.br-wave-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+.br-wave-label {
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: var(--br-sub);
+    pointer-events: none;
+}
+
+/* 5-Track Soundscape Mixer + Scene Presets */
+.br-mixer-dock {
+    flex: 0 0 auto;
+    background: var(--br-surface);
+    border: 1.5px solid var(--br-border);
+    border-radius: 16px;
+    padding: 7px 10px 8px;
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.br-preset-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.br-preset-pills {
+    display: inline-flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+.br-preset-btn {
+    min-height: 28px;
+    padding: 5px 9px;
+    border-radius: 99px;
+    border: 1px solid var(--br-border);
+    background: var(--br-surface-soft);
+    color: var(--br-ink);
+    font-family: inherit;
+    font-size: 0.66rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+.br-preset-btn.active {
+    background: var(--br-accent-soft);
+    border-color: var(--br-accent);
+    color: var(--br-accent);
+}
+.br-bowl-tap {
+    min-height: 28px;
+    padding: 5px 9px;
+    border-radius: 99px;
+    border: 1px solid var(--br-gold);
+    background: rgba(212, 163, 115, 0.14);
+    color: #7A5122;
+    font-family: inherit;
+    font-size: 0.66rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+body.dark-mode .br-bowl-tap { color: #F0CB9B; }
+
+.br-mixer {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+@media (max-width: 380px) {
+    .br-mixer { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; }
+}
+@media (max-height: 620px), (max-width: 340px) {
+    .br-proto-bar { padding-bottom: 3px; }
+    .br-proto-btn { padding: 4px 8px; font-size: 0.68rem; }
+    .br-stage { min-height: 185px; padding: 6px 8px; }
+    .br-vis-svg { width: 162px; height: 162px; }
+    .br-start-btn { padding: 8px 18px; font-size: 0.84rem; }
+}
+.br-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+.br-track-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--br-ink);
+    white-space: nowrap;
+}
+.br-slider {
+    width: 100%;
+    accent-color: var(--br-accent);
+    cursor: pointer;
+    height: 14px;
+}
+
+/* Tension Comparison Summary Overlay (fixed viewport so scrolling .br-app never clips it) */
+.br-tension-card {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: var(--z-hub, 3700);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+    overflow-y: auto;
+}
+.br-tension-card.open { display: flex; }
+.br-tension-dots {
+    display: flex;
+    gap: 10px;
+}
+.br-t-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--br-border);
+    background: var(--br-surface);
+    color: var(--br-ink);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.br-t-dot:hover, .br-t-dot.selected {
+    border-color: #4E6E44;
+    background: #4E6E44;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+body.dark-mode .br-t-dot:hover, body.dark-mode .br-t-dot.selected {
+    border-color: var(--br-accent);
+    background: var(--br-accent);
+    color: #20251E;
+}
+
+/* v4.0 A11y Focus Glow & Touch Ergonomics */
+.br-app button:focus-visible, .br-app input:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; box-shadow: 0 0 0 4px rgba(122,159,110,0.22); }
+.br-proto-btn, .br-voice-btn { min-height: 36px; }
+@media (max-width: 340px), (max-height: 620px) {
+    .br-stage { min-height: 190px; padding: 4px 0; }
+    .br-svg-wrap { width: min(44vw, 134px); height: min(44vw, 134px); }
+    .br-phase-title { font-size: 0.94rem; }
+    .br-caption { font-size: 0.69rem; margin-top: 2px; }
+    .br-action-row { margin-top: 4px; gap: 6px; }
+    .br-main-btn { padding: 7px 18px; font-size: 0.8rem; }
+    .br-proto-btn, .br-voice-btn { min-height: 32px; padding: 4px 9px; }
+}

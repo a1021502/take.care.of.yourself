@@ -1,0 +1,265 @@
+{
+  "songs": {
+    "pentatonic": [
+      261.63,
+      293.66,
+      329.63,
+      392,
+      440,
+      523.25,
+      587.33,
+      659.25
+    ],
+    "twinkle": [
+      261.63,
+      261.63,
+      392,
+      392,
+      440,
+      440,
+      392,
+      349.23,
+      349.23,
+      329.63,
+      329.63,
+      293.66,
+      293.66,
+      261.63
+    ],
+    "canon": [
+      659.25,
+      587.33,
+      523.25,
+      493.88,
+      440,
+      392,
+      440,
+      493.88,
+      523.25,
+      392,
+      440,
+      329.63,
+      349.23,
+      261.63,
+      349.23,
+      392
+    ]
+  },
+  "kbThemes": {
+    "matcha": [
+      {
+        "bg": "#EBF2EA",
+        "fg": "#58754F",
+        "side": "#B8CEB1"
+      },
+      {
+        "bg": "#FDFBF7",
+        "fg": "#5C5552",
+        "side": "#D6CEC2"
+      },
+      {
+        "bg": "#F5E6C8",
+        "fg": "#8F6A2E",
+        "side": "#D4BC8C"
+      }
+    ],
+    "sunset": [
+      {
+        "bg": "#FCEAE6",
+        "fg": "#A65442",
+        "side": "#DFB0A6"
+      },
+      {
+        "bg": "#FDF4E3",
+        "fg": "#8C6239",
+        "side": "#DEC5A1"
+      },
+      {
+        "bg": "#F7DFC4",
+        "fg": "#9A5B2C",
+        "side": "#D4B08A"
+      }
+    ],
+    "night": [
+      {
+        "bg": "#3E4A59",
+        "fg": "#E6EEF5",
+        "side": "#232B36"
+      },
+      {
+        "bg": "#4E5B6B",
+        "fg": "#F7F3EC",
+        "side": "#2B3440"
+      },
+      {
+        "bg": "#6E8F9F",
+        "fg": "#FFFFFF",
+        "side": "#46616E"
+      }
+    ],
+    "berry": [
+      {
+        "bg": "#FDECF0",
+        "fg": "#9E5369",
+        "side": "#DFB6C1"
+      },
+      {
+        "bg": "#FFFDF9",
+        "fg": "#5C5552",
+        "side": "#D8CFC7"
+      },
+      {
+        "bg": "#F3EBF5",
+        "fg": "#754F78",
+        "side": "#CCB9CF"
+      }
+    ]
+  },
+  "kbKeys": [
+    {
+      "k": "Q",
+      "sub": "慢",
+      "subEn": "Slow"
+    },
+    {
+      "k": "W",
+      "sub": "呼",
+      "subEn": "Exh"
+    },
+    {
+      "k": "E",
+      "sub": "吸",
+      "subEn": "Inh"
+    },
+    {
+      "k": "A",
+      "sub": "放",
+      "subEn": "Let"
+    },
+    {
+      "k": "S",
+      "sub": "鬆",
+      "subEn": "Ease"
+    },
+    {
+      "k": "D",
+      "sub": "空",
+      "subEn": "Open"
+    },
+    {
+      "k": "Z",
+      "sub": "穩",
+      "subEn": "Root"
+    },
+    {
+      "k": "X",
+      "sub": "靜",
+      "subEn": "Hush"
+    },
+    {
+      "k": "C",
+      "sub": "安",
+      "subEn": "Safe"
+    }
+  ],
+  "mochiFlavors": {
+    "plain": {
+      "label": "原味白糰",
+      "top": "#FFFFFF",
+      "mid": "#FFFDF8",
+      "base": "#F2E9DD",
+      "cheek": "rgba(255, 186, 202, 0.85)",
+      "accent": "#F4B8C5",
+      "labelEn": "Classic"
+    },
+    "matcha": {
+      "label": "宇治抹茶",
+      "top": "#E5F2DD",
+      "mid": "#CBE2BE",
+      "base": "#A5C794",
+      "cheek": "rgba(236, 160, 146, 0.78)",
+      "accent": "#5F8751",
+      "labelEn": "Matcha"
+    },
+    "berry": {
+      "label": "鮮莓奶霜",
+      "top": "#FFF2F5",
+      "mid": "#FCDCE4",
+      "base": "#F0BAC8",
+      "cheek": "rgba(232, 122, 145, 0.76)",
+      "accent": "#D95D74",
+      "labelEn": "Strawberry"
+    },
+    "pudding": {
+      "label": "焦糖布丁",
+      "top": "#FFF6D8",
+      "mid": "#FCE6A6",
+      "base": "#EBC878",
+      "cheek": "rgba(229, 146, 108, 0.78)",
+      "accent": "#A85D2B",
+      "labelEn": "Caramel"
+    },
+    "sesame": {
+      "label": "黑芝麻糰",
+      "top": "#ECEAE6",
+      "mid": "#D5D1CB",
+      "base": "#B5AFA7",
+      "cheek": "rgba(232, 162, 168, 0.76)",
+      "accent": "#4F4A46",
+      "labelEn": "Sesame"
+    },
+    "honey": {
+      "label": "蜂蜜奶油",
+      "top": "#FFFBF0",
+      "mid": "#FAEDC8",
+      "base": "#EBD399",
+      "cheek": "rgba(238, 160, 126, 0.78)",
+      "accent": "#E3A43B",
+      "labelEn": "Honey Butter"
+    }
+  },
+  "marbleGems": [
+    {
+      "col": "#84AE76",
+      "deep": "#46633D",
+      "swirl": "#EBF5E6",
+      "glow": "rgba(132, 174, 118, 0.35)"
+    },
+    {
+      "col": "#FAF4E8",
+      "deep": "#A89D8F",
+      "swirl": "#D4A373",
+      "glow": "rgba(244, 224, 178, 0.35)"
+    },
+    {
+      "col": "#DF9582",
+      "deep": "#8C493A",
+      "swirl": "#FCE5DD",
+      "glow": "rgba(223, 149, 130, 0.35)"
+    },
+    {
+      "col": "#7CA0BD",
+      "deep": "#3E5B73",
+      "swirl": "#E2F0FA",
+      "glow": "rgba(124, 160, 189, 0.35)"
+    },
+    {
+      "col": "#B99BC9",
+      "deep": "#644A73",
+      "swirl": "#F4EBF9",
+      "glow": "rgba(185, 155, 201, 0.35)"
+    },
+    {
+      "col": "#E8BE74",
+      "deep": "#916826",
+      "swirl": "#FFF5DA",
+      "glow": "rgba(232, 190, 116, 0.38)"
+    },
+    {
+      "col": "#9CC49A",
+      "deep": "#4E704D",
+      "swirl": "#FFF8E0",
+      "glow": "rgba(156, 196, 154, 0.35)"
+    }
+  ]
+}

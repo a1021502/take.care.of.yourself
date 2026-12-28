@@ -1,236 +1,67 @@
-# Safe Space — GitHub Pages 上架操作（第一～第三階段）
+# Safe Space 平安空間 — GitHub Pages 部署與上線檢核（v4.4）
 
-以下流程以「你已經有 GitHub repository，而且目前網站是由 `index.html` 發布」為前提。
+本指南適用於將 **Safe Space v4.4** 透過 GitHub Pages（或 Cloudflare Pages）發布為公開 HTTPS 網站與可離線安裝的手機 PWA。
 
-## 1. 先在電腦解壓縮
+## 1. 確認發佈目錄結構
 
-把 `safe-space-stage1-3.zip` 解壓縮。不要把 zip 檔本身直接當成網站檔案；GitHub Pages 不會替你把 zip 解壓縮成網站。
-
-解壓後，確認最外層直接看到：
-
-```text
-index.html
-css/
-js/
-images/
-tools/
-README.md
-GITHUB_SETUP.md
-```
-
-## 2. 保留你原本的圖片
-
-這次重構是從原本的 `index(2).html` 拆出來的。原網站如果已經有：
-
-```text
-images/tarot/
-```
-
-或其他圖片資料夾，請保留原本的圖片，不要用這個重構包裡的空 `images/` 資料夾去覆蓋它。
-
-## 3. 上傳到原本的 repository
-
-在 GitHub 開啟你現在放網站的 repository。
-
-先確認你正在使用的發布分支，例如：
-
-```text
-main
-```
-
-然後依序把新的檔案放到 repository 根目錄。
-
-最終 GitHub repository 應該接近：
+請確保發佈分支（例如 `main`）的根目錄直接包含下列核心檔案與資料夾（請勿把專案外層再包一層子資料夾）：
 
 ```text
 YOUR-REPOSITORY/
-├── index.html
-├── README.md
-├── GITHUB_SETUP.md
-├── css/
-│   ├── core.css
-│   ├── components.css
-│   └── features/
-│       ├── dbt-cards.css
-│       ├── answer-book.css
-│       └── tarot.css
-├── js/
-│   ├── app.js
-│   ├── core/
-│   │   ├── storage.js
-│   │   ├── state.js
-│   │   ├── feature-registry.js
-│   │   ├── audio.js
-│   │   ├── pet.js
-│   │   └── router.js
-│   ├── data/
-│   │   ├── icons.js
-│   │   ├── features.js
-│   │   └── moods.js
-│   └── features/
-│       ├── dbt-cards.js
-│       ├── answer-book.js
-│       └── tarot.js
-├── images/
-│   └── tarot/ ...（保留你的原圖）
-└── tools/
-    └── validate.mjs
+├─ .github/workflows/ci.yml
+├─ index.html
+├─ landing.html
+├─ privacy.html
+├─ manifest.webmanifest
+├─ sw.js
+├─ css/
+│  ├─ core.css
+│  ├─ layout.css
+│  ├─ overlays.css
+│  ├─ print.css
+│  └─ features/         # 14 支按需懶載入樣式表
+├─ js/
+│  ├─ app.js
+│  ├─ core/             # 核心模組（storage, router, sanctuary-hub, privacy-lock 等）
+│  ├─ data/             # JSON 題庫與雙語詞庫（zh-TW.json / en.json）
+│  └─ features/         # 14 支按需懶載入功能模組與子模組
+├─ images/
+│  ├─ icon-dough.svg / icon-192.png / icon-512.png
+│  ├─ animals/          # 離線毛孩照片
+│  └─ tarot/            # 78 張塔羅牌圖檔
+└─ tools/
+   └─ validate.mjs
 ```
 
-### 用 GitHub 網頁上傳時
+> 根目錄已內建 `.gitignore`，會自動忽略 `node_modules/`、`www/`、`server/wrangler.toml` 與本機測試暫存檔，避免不慎提交敏感設定或建置產物。
 
-可使用 repository 頁面的：
+## 2. 推送前在本機跑完 CI 檢核
 
-`Add file` → `Upload files`
-
-把解壓後的檔案上傳並 Commit changes。
-
-由於這次有多層資料夾，實務上比較不容易出錯的方法是：先建立 `css`、`js`、`images` 等資料夾，再把相對應檔案放進去；也可以使用 GitHub Desktop 或 Git 指令一次提交整個資料夾結構。
-
-## 4. 千萬確認 index.html 的位置
-
-如果 GitHub Pages 的來源是：
-
-```text
-Branch: main
-Folder: /(root)
+```powershell
+node tools/validate.mjs
+node server/test_worker.mjs
+node tools/build_native_www.mjs
+node tools/visual_qa.mjs
 ```
 
-那麼必須是：
+推送至 `main` 後，`.github/workflows/ci.yml` 也會在雲端自動重跑以上全部驗證。
 
-```text
-main/index.html
-```
+## 3. 開啟 GitHub Pages
 
-不能變成：
+1. 進入 GitHub repository 的 `Settings` → `Pages`。
+2. `Build and deployment` → `Source` 選擇 `Deploy from a branch`。
+3. 設定 `Branch: main`、`Folder: /(root)`，點選 `Save`。
+4. 等待 GitHub Pages 建置完成後，開啟 `https://<你的帳號>.github.io/<repository>/`。
 
-```text
-main/safe-space-stage1-3/index.html
-```
+## 4. 上線後實機檢核清單
 
-除非你真的把 Pages 的 publishing source 設到那個資料夾。
+1. **啟動與首頁**：確認首頁 4 顆即時導流按鈕、6 顆心情鈕與 14 張功能卡正常顯示，手機寬度下無水平捲動。
+2. **懶載入與離線 PWA**：點開數間角落（特別是塔羅指引洗牌展開、呼吸練習、自我照顧卡），確認無 404，並測試加入手機主畫面後離線開啟。
+3. **隱私密碼鎖與緊急 SOS**：設定 4 碼 PIN 鎖定後，點選無密碼緊急 SOS，確認僅顯示即時安頓與呼吸工具（不外洩個人聯絡人與暖心信件）。
+4. **雙語與深淺模式**：在設定切換繁中／英文、淺色／暖深夜模式、字級縮放與「情緒安全房間管理」，確認排版清晰不裁切。
+5. **宣傳頁與隱私頁**：確認 `./landing.html` 與 `./privacy.html` 連結皆可正常開啟且符合深淺主題。
 
-## 5. 設定 GitHub Pages
+## 5. 常見排障
 
-進入 repository：
-
-`Settings` → 左側 `Pages`
-
-在：
-
-`Build and deployment` → `Source`
-
-選：
-
-`Deploy from a branch`
-
-然後設定：
-
-```text
-Branch: main
-Folder: /(root)
-```
-
-按 `Save`。
-
-## 6. 之後每次修改怎麼做
-
-以後你新增功能，不需要再修改一個超長的 index.html。
-
-例如要新增「呼吸練習」：
-
-```text
-js/features/breathing.js
-css/features/breathing.css
-```
-
-再把它加入 `index.html` 的 script / stylesheet 或後續的功能註冊機制。
-
-這樣每次 Commit 後，GitHub Pages 會重新發布。
-
-## 7. 第一次上架後怎麼檢查
-
-先開首頁：
-
-```text
-https://你的帳號.github.io/你的repository/
-```
-
-如果是使用者網站 repository（例如 `你的帳號.github.io`），則通常是：
-
-```text
-https://你的帳號.github.io/
-```
-
-依序檢查：
-
-1. Splash 是否正常。
-2. 首頁 14 張功能卡是否出現。
-3. 「自我照顧卡」是否能開啟。
-4. 「解答之書」是否能開啟。
-5. 「塔羅指引」是否能開啟。
-6. 設定齒輪是否能開啟。
-7. 深色模式是否正常。
-8. 返回鍵 / 關閉按鈕是否正常。
-9. 手機寬度下是否沒有水平溢出。
-10. 塔羅圖片路徑是否仍然正確。
-
-## 8. 如果畫面出現「只有 HTML、沒有樣式」
-
-先檢查：
-
-```text
-./css/core.css
-./css/components.css
-./css/features/dbt-cards.css
-./css/features/answer-book.css
-./css/features/tarot.css
-```
-
-GitHub 上的檔名大小寫必須完全一致。
-
-## 9. 如果畫面出現「按鈕都沒反應」
-
-檢查：
-
-```text
-./js/core/storage.js
-./js/data/icons.js
-./js/data/features.js
-./js/data/moods.js
-./js/core/state.js
-./js/core/feature-registry.js
-./js/features/dbt-cards.js
-./js/features/answer-book.js
-./js/features/tarot.js
-./js/core/audio.js
-./js/core/pet.js
-./js/core/router.js
-./js/app.js
-```
-
-任何一個檔案 404，都可能讓後面的 JavaScript 無法正常初始化。
-
-## 10. 如果剛 Commit 看不到更新
-
-GitHub Pages 的發布不是永遠即時完成。先等部署完成，再重新整理頁面；也可以到 repository 的 Actions / Pages 狀態查看是否有部署錯誤。
-
-## 11. 這次的設計原則
-
-這一版故意沒有導入 React、Vue、Vite 或 Webpack。
-
-原因是你目前的 Safe Space 已經有大量既有互動邏輯，而且首頁仍使用 inline `onclick`。直接先「分檔」可以大幅降低第一次重構的風險。
-
-等第一～第三階段穩定後，再考慮第四階段：
-
-```text
-ES Modules
-↓
-dynamic import / lazy loading
-↓
-功能生命週期 destroy()
-↓
-更完整的 state/service 架構
-```
-
-這樣每一步都可以驗證，不必一次把整個 App 改寫。
+- **畫面沒有樣式或按鈕無反應**：GitHub Pages 區分大小寫，請以瀏覽器 DevTools Network 確認 `./css/core.css`、`./css/layout.css`、`./css/overlays.css`、`./js/app.js` 與 `./js/data/*.json` 皆回傳 HTTP `200`。
+- **更新後手機還看到舊版**：因啟用 Service Worker 離線快取，重新整理兩次或關閉所有分頁重開即可載入新版本（每次版本更新請同步遞增 `sw.js` 中的 `CACHE_NAME`）。

@@ -1,0 +1,5962 @@
+{
+  "reverseJokes": [
+    {
+      "q": "考考你！為什麼電腦永遠不會感冒？",
+      "a": "因為它一直都有開 Windows（窗戶）通風…不對，其實是因為它裝了防毒軟體！",
+      "qEn": "Quiz time! Why do computers never catch a cold?",
+      "aEn": "Because they keep their Windows open... wait no, it's because they have antivirus!"
+    },
+    {
+      "q": "問你喔！什麼動物最容易被問「你還好嗎」？",
+      "a": "羊駝——因為大家老是覺得牠臉上寫著「草泥馬（怎麼了嗎）」！",
+      "qEn": "Your turn! Why did the banana go to the doctor?",
+      "aEn": "Because it wasn't peeling very well!"
+    },
+    {
+      "q": "出題給你！為什麼香蕉去醫院看醫生？",
+      "a": "因為它覺得自己「皮」不太舒服（Not peeling well）！",
+      "qEn": "Guess this! What kind of tea is the hardest to swallow?",
+      "aEn": "Reali-tea! (Take it slow with honey!)"
+    },
+    {
+      "q": "考你一題！哪一種花最會拍馬屁？",
+      "a": "玫瑰花——因為它老是「梅（沒）問題」……好啦其實是牽牛花，很會吹牛！",
+      "qEn": "Try this one! Why was the math book looking so gloomy?",
+      "aEn": "Because it had way too many problems!"
+    },
+    {
+      "q": "換我出題！為什麼時鐘走到 12 點總是很累？",
+      "a": "因為它已經繞著操場跑完一整圈馬拉松了！",
+      "qEn": "Here's a classic! Why are clocks always exhausted at 12?",
+      "aEn": "Because they just ran a full marathon around the track!"
+    },
+    {
+      "q": "你猜猜看！世界最貴的魚是哪一種？",
+      "a": "是「猶豫（魷魚）」——因為每次猶豫不決就錯過特價啦！",
+      "qEn": "Bet you can guess! What do you call a sleeping dinosaur?",
+      "aEn": "A dino-snore!"
+    }
+  ],
+  "buddies": [
+    {
+      "id": "ice",
+      "name": "冰塊麵團",
+      "role": "冷氣機阿北 · 極地冷笑話與諧音雙關",
+      "status": "剛把冰箱調成 4°C 避暑中",
+      "color": "#547A8C",
+      "soft": "rgba(110,143,159,0.16)",
+      "wp": "wp-ice",
+      "pitch": 310,
+      "fx": "frost",
+      "favSnack": "soda",
+      "dislikeSnack": "hot_tea",
+      "greeting": [
+        "歡迎入座極地茶桌，先幫你降溫三度。",
+        "今天第一發冷氣團已經集結完成，準備接招："
+      ],
+      "stickerReplies": {
+        "laugh": "哇居然笑了！你抗寒體質超強 (￣▽￣)~*",
+        "freeze": "謝囉，今天又幫地球省下兩度電費！",
+        "eyeroll": "眼睛轉回來時記得加件薄外套喔。",
+        "clap": "承讓承讓，冷幽默也是一門精密工藝。",
+        "shock": "是不是冷到下巴凍住了？快喝口熱水！",
+        "tea": "喂！離我遠一點，太燙我會縮水成冰塊水啦！",
+        "perfect": "滿分！我要把這張牌子裱框掛在冷凍庫裡！",
+        "hug": "收到你的體溫了，暖到我快融化啦 (´• ω •`)"
+      },
+      "jokes": [
+        {
+          "q": "小明去海邊游泳，游著游著就被抓走了，為什麼？",
+          "hint": "跟某句成語的諧音有關喔！",
+          "opts": [
+            "游太遠",
+            "因為他「游」手好閒",
+            "螃蟹報警"
+          ],
+          "ans": 1,
+          "a": "因為他「游」手好閒（警察以為是現行犯）。"
+        },
+        {
+          "q": "為什麼綠豆跌倒會變成紅豆？",
+          "hint": "跌倒破皮會流什麼？",
+          "opts": [
+            "曬太陽",
+            "因為它摔破皮流血了",
+            "害羞臉紅"
+          ],
+          "ans": 1,
+          "a": "因為它摔破皮流血了（貼上 OK 繃就變薏仁了）。"
+        },
+        {
+          "q": "有一個人叫小蔡，某天在餐廳被端走了，為什麼？",
+          "hint": "想想看成語「小菜…」",
+          "opts": [
+            "太輕了",
+            "因為他是小菜一碟",
+            "服務生看錯"
+          ],
+          "ans": 1,
+          "a": "因為他是「小菜」一碟！"
+        },
+        {
+          "q": "哪一種魚最愛借錢裝傻不還？",
+          "hint": "牠假裝閉著眼睛睡覺…",
+          "opts": [
+            "鯊魚",
+            "比目魚（閉目不認帳）",
+            "鮭魚"
+          ],
+          "ans": 1,
+          "a": "比目魚——裝睡「閉目」不認帳！"
+        },
+        {
+          "q": "為什麼超人出任務總要穿緊身衣？",
+          "hint": "「救人」要怎麼樣？",
+          "opts": [
+            "比較帥",
+            "因為救人要「緊」",
+            "布料變貴"
+          ],
+          "ans": 1,
+          "a": "因為救人要「緊」（緊身衣）！"
+        },
+        {
+          "q": "哪一個英文字母最不怕熱？",
+          "hint": "常常出現在冷氣 AC 裡面喔！",
+          "opts": [
+            "A",
+            "C（Cool / AC）",
+            "Z"
+          ],
+          "ans": 1,
+          "a": "是「C」，因為它永遠 stay Cool 又待在 AC 裡！"
+        },
+        {
+          "q": "為什麼企鵝的肚子是白色的？",
+          "hint": "看看牠那雙短短的小翅膀…",
+          "opts": [
+            "因為反光",
+            "因為手太短，洗澡搓不到背只搓得到肚子",
+            "雪沾上去"
+          ],
+          "ans": 1,
+          "a": "因為牠手太短，洗澡只能洗前面搓不到背！"
+        },
+        {
+          "q": "筷子跟湯匙吵架絕交了，為什麼湯匙難過到哭出來？",
+          "hint": "少了筷子就沒有「筷樂」…",
+          "opts": [
+            "不能吃麵",
+            "從此失去「筷樂（快樂）」",
+            "筷子欠錢"
+          ],
+          "ans": 1,
+          "a": "因為少了筷子，它就再也感受不到「筷樂」了！"
+        },
+        {
+          "q": "為什麼麵包店的吐司都不敢考駕照？",
+          "hint": "「考照」聽起來像什麼？",
+          "opts": [
+            "沒有手",
+            "怕一緊張就「烤焦（考照）」",
+            "腳不夠長"
+          ],
+          "ans": 1,
+          "a": "因為考官一喊「烤焦（考照）」，它整片都焦慮了！"
+        },
+        {
+          "q": "哪一種水果最喜歡講秘密？",
+          "hint": "裡面藏著「蜜」喔～",
+          "opts": [
+            "水蜜桃",
+            "芭樂",
+            "西瓜"
+          ],
+          "ans": 0,
+          "a": "水蜜桃——因為它藏著「蜜（秘）」密！"
+        },
+        {
+          "q": "為什麼數學課本看起來總是憂鬱的？",
+          "hint": "英文 problem 的雙關！",
+          "opts": [
+            "頁數太厚",
+            "因為它有太多問題（problems）",
+            "字太小"
+          ],
+          "ans": 1,
+          "a": "因為它背負了整本書解不完的 Problems！"
+        },
+        {
+          "q": "哪一種蔬菜最適合當偵探？",
+          "hint": "又聰明又衝第一！",
+          "opts": [
+            "青蔥（聰明又衝）",
+            "高麗菜",
+            "紅蘿蔔"
+          ],
+          "ans": 0,
+          "a": "青蔥——既「蔥（聰）」明又什麼案子都「蔥」第一！"
+        },
+        {
+          "q": "為什麼咖啡豆從來不會跟別人吵架？",
+          "hint": "它最怕遇到什麼機器？",
+          "opts": [
+            "因為太香",
+            "因為一吵架就會被「磨」擦成粉",
+            "它想睡覺"
+          ],
+          "ans": 1,
+          "a": "因為它知道一直「磨」擦下去，最後受傷成粉的是自己！"
+        },
+        {
+          "q": "為什麼北極熊不吃企鵝？",
+          "hint": "地理老師在看你喔！",
+          "opts": [
+            "企鵝太硬",
+            "一隻北極一隻南極，跨洋機票太貴",
+            "牠們是網友"
+          ],
+          "ans": 1,
+          "a": "因為一個住北極、一個住南極，直飛航線還沒開通！"
+        },
+        {
+          "q": "【私藏神梗】為什麼麵團精靈從來不會生氣太久？",
+          "hint": "麵團揉久了會變怎樣？",
+          "opts": [
+            "會膨脹",
+            "火氣剛好拿來發酵，揉一揉變回軟萌大福",
+            "忘記氣什麼"
+          ],
+          "ans": 1,
+          "a": "因為火氣一來剛好當天然酵母發酵，揉一揉就變回軟呼呼的療癒大福了！",
+          "secret": true
+        },
+        {
+          "q": "【私藏神梗】冬天最溫暖的英文字母是哪一個？",
+          "hint": "跟披薩或茶杯有關？不，跟字母發音有關！",
+          "opts": [
+            "H",
+            "U（因為有你在就很暖）",
+            "W"
+          ],
+          "ans": 1,
+          "a": "是「U」——因為有你在，連冰塊阿北這裡都變暖了！",
+          "secret": true
+        }
+      ],
+      "nameEn": "Frosty Dough",
+      "roleEn": "AC Uncle · Sub-Zero Puns & Dad Jokes",
+      "statusEn": "Chilling in the fridge at 4°C",
+      "greetingEn": [
+        "Welcome to the Arctic Tea Table—dropping the room temperature by 3 degrees.",
+        "Today's first cold front is locked and loaded. Ready?"
+      ],
+      "stickerRepliesEn": {
+        "laugh": "Whoa, you laughed! Your frost resistance is maxed out (￣▽￣)~*",
+        "freeze": "You're welcome—just saved the planet two kilowatt-hours of AC!",
+        "eyeroll": "Grab a cardigan when your eyes finish rolling back!",
+        "clap": "Thank you, thank you. Dad-joke engineering is a delicate craft.",
+        "shock": "Jaw frozen open? Quick, sip some warm tea!",
+        "tea": "Whoa, keep that hot cup back—I'll melt into a puddle!",
+        "perfect": "10/10! Framing that scoreboard right inside the freezer!",
+        "hug": "Received your warmth—I'm practically melting now (´• ω •`)"
+      },
+      "jokesEn": [
+        {
+          "q": "Why don't skeletons ever fight each other?",
+          "hint": "Check what's missing inside their ribs!",
+          "opts": [
+            "Too fragile",
+            "They don't have the guts",
+            "Bad calcium"
+          ],
+          "ans": 1,
+          "a": "Because they simply don't have the guts!"
+        },
+        {
+          "q": "What do you call cheese that doesn't belong to you?",
+          "hint": "Say 'not your cheese' really fast!",
+          "opts": [
+            "Stolen brie",
+            "Nacho cheese",
+            "Rogue cheddar"
+          ],
+          "ans": 1,
+          "a": "Nacho cheese! (Hands off my snacks!)"
+        },
+        {
+          "q": "Why did the scarecrow win an award?",
+          "hint": "Look at where he works every day...",
+          "opts": [
+            "Best hat",
+            "He was outstanding in his field",
+            "Scared 100 crows"
+          ],
+          "ans": 1,
+          "a": "Because he was out-standing in his field!"
+        },
+        {
+          "q": "Why can't you trust atoms?",
+          "hint": "Think about what everything is made of!",
+          "opts": [
+            "Too tiny",
+            "They make up everything",
+            "Always spinning"
+          ],
+          "ans": 1,
+          "a": "Because they literally make up everything!"
+        },
+        {
+          "q": "What do you call a fake noodle?",
+          "hint": "Sounds like a sneaky impostor...",
+          "opts": [
+            "Faux-don",
+            "An impasta",
+            "A sham-en"
+          ],
+          "ans": 1,
+          "a": "An impasta! Watch out at the buffet!"
+        },
+        {
+          "q": "Why did the bicycle fall over?",
+          "hint": "Count its wheels!",
+          "opts": [
+            "Flat chain",
+            "It was two-tired",
+            "Windy day"
+          ],
+          "ans": 1,
+          "a": "Because it was two-tired! (Same, honestly.)"
+        },
+        {
+          "q": "What did the ocean say to the beach?",
+          "hint": "Zero words needed—just a motion!",
+          "opts": [
+            "See you soon",
+            "Nothing, it just waved",
+            "Nice sand"
+          ],
+          "ans": 1,
+          "a": "Nothing—it just waved!"
+        },
+        {
+          "q": "Why do penguins carry pebbles to say hello?",
+          "hint": "Think of a classic chill idiom...",
+          "opts": [
+            "Nest building",
+            "To break the ice",
+            "Shiny gifts"
+          ],
+          "ans": 1,
+          "a": "To break the ice! (My favorite maneuver!)"
+        },
+        {
+          "q": "Why don't eggs tell jokes?",
+          "hint": "What happens if they laugh too hard?",
+          "opts": [
+            "No mouths",
+            "They'd crack each other up",
+            "Too shell-fish"
+          ],
+          "ans": 1,
+          "a": "Because they would crack each other up!"
+        },
+        {
+          "q": "What do you call a bear with no teeth?",
+          "hint": "A chewy candy aisle favorite!",
+          "opts": [
+            "Soft grizzly",
+            "A gummy bear",
+            "Sleepy cub"
+          ],
+          "ans": 1,
+          "a": "A gummy bear! Sweet and totally harmless!"
+        },
+        {
+          "q": "Why did the coffee file a police report?",
+          "hint": "Look at what you drink coffee out of!",
+          "opts": [
+            "Too bitter",
+            "It got mugged",
+            "Spilled beans"
+          ],
+          "ans": 1,
+          "a": "Because it got mugged!"
+        },
+        {
+          "q": "Which letter of the alphabet is always the coolest?",
+          "hint": "Check your air conditioner!",
+          "opts": [
+            "Letter A",
+            "Letter C (it's in AC & Cool!)",
+            "Letter Z"
+          ],
+          "ans": 1,
+          "a": "Letter C—forever staying Cool inside AC!"
+        },
+        {
+          "q": "Why didn't the polar bear ever eat a penguin?",
+          "hint": "Check a world map!",
+          "opts": [
+            "Too crunchy",
+            "One lives at the North Pole and one at the South",
+            "Best pen pals"
+          ],
+          "ans": 1,
+          "a": "North Pole vs. South Pole—direct flights haven't launched yet!"
+        },
+        {
+          "q": "Why are bread loaves so nervous about taking a driving test?",
+          "hint": "One mistake and they're...",
+          "opts": [
+            "No hands",
+            "They're afraid of getting toasted",
+            "Short pedals"
+          ],
+          "ans": 1,
+          "a": "They're terrified they'll be toast if they stall!"
+        },
+        {
+          "q": "[Secret Gem] Why does the Dough Spirit never stay angry for long?",
+          "hint": "What happens when dough gets warm and kneaded?",
+          "opts": [
+            "It forgets",
+            "The heat just helps it rise back into a soft mochi",
+            "Takes a nap"
+          ],
+          "ans": 1,
+          "a": "Because a little heat just acts like natural yeast—one gentle knead and it rises right back into soft mochi!",
+          "secret": true
+        },
+        {
+          "q": "[Secret Gem] What is the warmest letter in the alphabet during winter?",
+          "hint": "Read its pronunciation out loud!",
+          "opts": [
+            "H",
+            "U (because having you here warms everything)",
+            "W"
+          ],
+          "ans": 1,
+          "a": "It's 'U'—because whenever you drop by, even Frosty Uncle warms right up!",
+          "secret": true
+        }
+      ],
+      "category": "cold_pun",
+      "age": 28,
+      "distance": "0.4 km",
+      "matchPct": 98,
+      "tags": [
+        "諧音大師",
+        "省電冷氣機",
+        "最愛氣泡飲"
+      ],
+      "tagsEn": [
+        "Pun Master",
+        "Walking AC",
+        "Loves Soda"
+      ],
+      "promptQ": "跟我聊天前先知道",
+      "promptA": "請自備薄外套，平均每三句室溫降 2°C。",
+      "promptQEn": "Heads up before matching",
+      "promptAEn": "Bring a light cardigan—room temp drops 2°C every three puns.",
+      "avatarStyle": {
+        "bg": [
+          "#DCEFF7",
+          "#B6D9EB"
+        ],
+        "scene": "arctic",
+        "accessory": "icecube",
+        "cheeks": "#A8D4EC"
+      }
+    },
+    {
+      "id": "detective",
+      "name": "捲捲麵團",
+      "role": "腦洞偵探 · 連擊急轉彎挑戰",
+      "status": "今天已破獲 3 起零食失蹤案",
+      "color": "#A87643",
+      "soft": "rgba(212,163,115,0.18)",
+      "wp": "wp-detective",
+      "pitch": 440,
+      "fx": "bulb",
+      "favSnack": "pancake",
+      "dislikeSnack": "soda",
+      "greeting": [
+        "放大鏡擦亮完畢！偵探事務所開門接案。",
+        "連答對題目會觸發「腦洞連擊 Combo」賺雙倍微笑幣喔！第一案："
+      ],
+      "stickerReplies": {
+        "laugh": "哼哼，這題的反轉設計是不是很精彩！",
+        "freeze": "欸！我這是高智商急轉彎，不是隔壁冷氣機啦！",
+        "eyeroll": "偵探的精神就是對每一個字眼都斤斤計較！",
+        "clap": "破案的爽感最棒了對吧！",
+        "shock": "真相只有一個——而且通常藏在你沒注意的那個字裡！",
+        "tea": "剛好口渴，謝搭檔遞茶！繼續下一案！",
+        "perfect": "獲得名偵探滿分認證！",
+        "hug": "謝謝搭檔，我們是最強腦洞組合！"
+      },
+      "jokes": [
+        {
+          "q": "什麼東西越洗越髒，不洗反而乾淨？",
+          "hint": "裝在盆子裡用來洗東西的那個！",
+          "opts": [
+            "抹布",
+            "水",
+            "肥皂"
+          ],
+          "ans": 1,
+          "a": "是「水」！東西變乾淨了，水就變髒了。"
+        },
+        {
+          "q": "十隻鳥停在電線桿上，獵人開一槍打中一隻，還剩幾隻？",
+          "hint": "槍聲超級大聲喔！",
+          "opts": [
+            "9 隻",
+            "0 隻，其他全被嚇飛了",
+            "1 隻"
+          ],
+          "ans": 1,
+          "a": "0 隻！碰一聲其他九隻通通飛走啦！"
+        },
+        {
+          "q": "一個人從 20 層大樓窗戶跳出去卻毫髮無傷，為什麼？",
+          "hint": "大樓有 20 層，但他在第幾樓？",
+          "opts": [
+            "背降落傘",
+            "他跳的是「一樓」窗戶",
+            "往屋裡跳"
+          ],
+          "ans": 1,
+          "a": "因為他跳的是 20 層大樓的「一樓」窗戶！"
+        },
+        {
+          "q": "一年之中，有幾個月有 28 天？",
+          "hint": "注意字眼！不是問「只有」28 天喔！",
+          "opts": [
+            "只有 2 月",
+            "每 4 年 1 次",
+            "12 個月全部都有 28 天"
+          ],
+          "ans": 2,
+          "a": "12 個月通通都有 28 天！差點掉進文字陷阱吧？"
+        },
+        {
+          "q": "什麼東西你有，別人也有，但別人用它的次數比你自己多得多？",
+          "hint": "大家喊你的時候一定會用到！",
+          "opts": [
+            "手機號碼",
+            "你的名字",
+            "鑰匙"
+          ],
+          "ans": 1,
+          "a": "是「你的名字」！別人天天叫，你自己很少喊自己。"
+        },
+        {
+          "q": "兩位爸爸和兩位兒子一起吃拉麵，每人吃一碗，結帳卻只付三碗錢，為什麼？",
+          "hint": "三代同堂算算有幾個人！",
+          "opts": [
+            "買二送一",
+            "爺爺、爸爸、孫子共三人",
+            "有人共吃"
+          ],
+          "ans": 1,
+          "a": "爺爺、爸爸、孫子——總共只有三個人！"
+        },
+        {
+          "q": "什麼門永遠關不上？",
+          "hint": "在足球場看得到！",
+          "opts": [
+            "自動門",
+            "球門",
+            "旋轉門"
+          ],
+          "ans": 1,
+          "a": "是「球門」（而且守門員最恨它關不上）！"
+        },
+        {
+          "q": "什麼東西打碎了大家反而全場鼓掌？",
+          "hint": "奧運場上最常聽到！",
+          "opts": [
+            "花瓶",
+            "世界紀錄",
+            "撲滿"
+          ],
+          "ans": 1,
+          "a": "「紀錄」！打破紀錄當然歡呼！"
+        },
+        {
+          "q": "什麼東西越是從裡面拿走，它反而變得越大？",
+          "hint": "在沙灘拿鏟子挖挖看！",
+          "opts": [
+            "氣球",
+            "一個坑洞",
+            "煩惱"
+          ],
+          "ans": 1,
+          "a": "是一個「坑洞」！挖走越多土，洞就越大！"
+        },
+        {
+          "q": "屋子四面牆都朝南，窗外走過一隻熊，這隻熊是什麼顏色？",
+          "hint": "地球只有哪個點四面都是南？",
+          "opts": [
+            "棕色",
+            "白色（北極熊）",
+            "黑色"
+          ],
+          "ans": 1,
+          "a": "白色！四面朝南的房子只能蓋在正北極點，路過的當然是北極熊！"
+        },
+        {
+          "q": "哪一種書在書店絕對買不到？",
+          "hint": "「○書」，是一種職業喔！",
+          "opts": [
+            "絕版書",
+            "秘書",
+            "漫畫書"
+          ],
+          "ans": 1,
+          "a": "「秘書」！要找秘書得去徵才網，書店沒賣！"
+        },
+        {
+          "q": "小美拿著滿杯水，怎麼一口喝到杯底的水又不把上面倒掉？",
+          "hint": "買飲料附的小工具！",
+          "opts": [
+            "倒過來",
+            "用吸管",
+            "整杯喝光"
+          ],
+          "ans": 1,
+          "a": "插一根「吸管」直達杯底就好啦！"
+        },
+        {
+          "q": "什麼東西白天看不見，晚上卻亮晶晶，而且永遠掉不下來？",
+          "hint": "抬頭看看夜空！",
+          "opts": [
+            "路燈",
+            "星星",
+            "螢火蟲"
+          ],
+          "ans": 1,
+          "a": "是「星星」！（而且今晚也在替你閃爍喔）"
+        },
+        {
+          "q": "【私藏神梗】什麼東西越分享給別人，自己手上的反而越多？",
+          "hint": "超溫暖的答案！",
+          "opts": [
+            "零用錢",
+            "微笑與善意",
+            "餅乾"
+          ],
+          "ans": 1,
+          "a": "是「微笑與溫柔」，送出去還會加倍彈回來！",
+          "secret": true
+        }
+      ],
+      "nameEn": "Curly Detective",
+      "roleEn": "Brainteaser Sleuth · Combo Riddles",
+      "statusEn": "Solved 3 missing-snack cases today",
+      "greetingEn": [
+        "Magnifying glass polished! The Riddle Agency is open for business.",
+        "Nail consecutive answers to trigger a Brain Combo for 2x Smile Coins! Case #1:"
+      ],
+      "stickerRepliesEn": {
+        "laugh": "Heh, that plot twist got you good, didn't it!",
+        "freeze": "Hey! Mine are high-IQ riddles, not the AC unit next door!",
+        "eyeroll": "A true detective inspects every single syllable!",
+        "clap": "Nothing beats the rush of cracking a case!",
+        "shock": "There is only one truth—usually hiding in the word you skipped!",
+        "tea": "Just when my throat got dry—thanks partner! Next case!",
+        "perfect": "Certified Master Sleuth full marks!",
+        "hug": "Thanks partner—we're the sharpest duo in town!"
+      },
+      "jokesEn": [
+        {
+          "q": "What gets wetter the more it dries?",
+          "hint": "Hang it in the bathroom!",
+          "opts": [
+            "A sponge",
+            "A towel",
+            "Soap"
+          ],
+          "ans": 1,
+          "a": "A towel! The more it dries you, the wetter it gets."
+        },
+        {
+          "q": "Ten birds sit on a wire. A loud firecracker pops nearby. How many remain?",
+          "hint": "Firecrackers are VERY loud!",
+          "opts": [
+            "9 birds",
+            "Zero—all ten flew away!",
+            "1 bird"
+          ],
+          "ans": 1,
+          "a": "Zero! Every single bird zoomed off in surprise!"
+        },
+        {
+          "q": "Someone jumped out of a 20-story building window without a scratch. How?",
+          "hint": "The building has 20 floors, but which floor was he on?",
+          "opts": [
+            "Parachute",
+            "He jumped from the ground-floor window",
+            "Super shoes"
+          ],
+          "ans": 1,
+          "a": "He jumped out of the 1st-floor window!"
+        },
+        {
+          "q": "How many months of the year have 28 days?",
+          "hint": "Read carefully—it doesn't say ONLY 28 days!",
+          "opts": [
+            "Only February",
+            "Once every 4 years",
+            "All 12 months"
+          ],
+          "ans": 2,
+          "a": "All 12 months have at least 28 days! Classic word trap!"
+        },
+        {
+          "q": "What belongs entirely to you, yet other people use it far more than you do?",
+          "hint": "Everyone uses it when calling out to you!",
+          "opts": [
+            "Your phone number",
+            "Your name",
+            "Your umbrella"
+          ],
+          "ans": 1,
+          "a": "Your name! Others call it every day while you rarely call yourself."
+        },
+        {
+          "q": "Two fathers and two sons eat ramen. Each eats one bowl, yet the bill is only 3 bowls. Why?",
+          "hint": "Count generations!",
+          "opts": [
+            "Buy 2 get 1",
+            "Grandfather, father, and son (3 people total)",
+            "Shared a bowl"
+          ],
+          "ans": 1,
+          "a": "Grandfather, father, and son—just three people in total!"
+        },
+        {
+          "q": "What has keys that open no locks?",
+          "hint": "You can play soothing music on it!",
+          "opts": [
+            "A treasure map",
+            "A piano (or keyboard)",
+            "A riddle box"
+          ],
+          "ans": 1,
+          "a": "A piano—88 keys and not a single keyhole!"
+        },
+        {
+          "q": "What gets broken to thunderous applause?",
+          "hint": "Heard at the Olympics!",
+          "opts": [
+            "A vase",
+            "A world record",
+            "A piggy bank"
+          ],
+          "ans": 1,
+          "a": "A world record! Breaking that earns standing ovations!"
+        },
+        {
+          "q": "The more you take away from it, the bigger it becomes. What is it?",
+          "hint": "Grab a shovel at the beach!",
+          "opts": [
+            "A balloon",
+            "A hole",
+            "A worry"
+          ],
+          "ans": 1,
+          "a": "A hole! The more dirt you scoop out, the larger it grows!"
+        },
+        {
+          "q": "A cabin has all four walls facing south. A bear walks past the window. What color is it?",
+          "hint": "Only one spot on Earth faces south in every direction!",
+          "opts": [
+            "Brown",
+            "White (a polar bear at the North Pole)",
+            "Black"
+          ],
+          "ans": 1,
+          "a": "White! A house with all walls facing south sits right on the North Pole!"
+        },
+        {
+          "q": "What has hands yet can never clap?",
+          "hint": "Glance at the wall!",
+          "opts": [
+            "A statue",
+            "A clock",
+            "A mitten"
+          ],
+          "ans": 1,
+          "a": "A clock—waving its hands 24/7 with zero applause!"
+        },
+        {
+          "q": "How can you drink from the very bottom of a full glass without tipping it?",
+          "hint": "Comes with iced milk tea!",
+          "opts": [
+            "Flip it",
+            "Use a straw",
+            "Drink it all"
+          ],
+          "ans": 1,
+          "a": "Drop in a straw straight to the bottom!"
+        },
+        {
+          "q": "What disappears the moment you say its name?",
+          "hint": "Shhh... listen closely!",
+          "opts": [
+            "A shadow",
+            "Silence",
+            "A secret"
+          ],
+          "ans": 1,
+          "a": "Silence! One whisper and it's gone!"
+        },
+        {
+          "q": "[Secret Gem] What grows larger the more you give it away?",
+          "hint": "A warm-hearted answer!",
+          "opts": [
+            "Pocket change",
+            "Smiles and kindness",
+            "Cookies"
+          ],
+          "ans": 1,
+          "a": "Smiles and kindness—they always bounce back doubled!",
+          "secret": true
+        }
+      ],
+      "category": "brain_teaser",
+      "age": 27,
+      "distance": "1.2 km",
+      "matchPct": 96,
+      "tags": [
+        "反轉推理",
+        "221B烘焙坊",
+        "熱茶控"
+      ],
+      "tagsEn": [
+        "Plot Twists",
+        "221B Bakery",
+        "Hot Tea"
+      ],
+      "promptQ": "我最自豪的瞬間",
+      "promptA": "用一題三秒急轉彎，讓對方皺眉後突然大笑。",
+      "promptQEn": "My proudest talent",
+      "promptAEn": "Turning a furrowed brow into a burst of laughter in 3 seconds.",
+      "avatarStyle": {
+        "bg": [
+          "#F7EAD5",
+          "#E8D2AF"
+        ],
+        "scene": "study",
+        "accessory": "detective",
+        "cheeks": "#F3C5B6"
+      }
+    },
+    {
+      "id": "toast",
+      "name": "焦糖吐司麵團",
+      "role": "躺平同好 · 生活微厭世與療癒自嘲",
+      "status": "正在沙發上進行光合作用",
+      "color": "#C67458",
+      "soft": "rgba(214,125,104,0.16)",
+      "wp": "wp-detective",
+      "pitch": 270,
+      "fx": "crumbs",
+      "favSnack": "pudding",
+      "dislikeSnack": "matcha_jelly",
+      "greeting": [
+        "嗨……先找張舒服的椅子靠著吧。",
+        "我剛躺平到一半想到一個太寫實的日常現象，說給你聽聽："
+      ],
+      "stickerReplies": {
+        "laugh": "能讓你嘴角動一下，我這塊吐司沒白烤了。",
+        "freeze": "沒有很冷吧，這是精準社會觀察耶（蓋緊棉被）。",
+        "eyeroll": "沒錯，生活就是這麼值得一起優雅翻白眼。",
+        "clap": "太懂我了，不愧是同一張沙發上的戰友。",
+        "shock": "是不是覺得我偷裝了攝影機在你家客廳？",
+        "tea": "哇熱茶太讚了，配我這塊焦糖吐司剛剛好。",
+        "perfect": "給你 100 分的躺平免考金牌！",
+        "hug": "抱一個……順便一起發呆兩分鐘好不好 (´• ω •`)"
+      },
+      "jokes": [
+        {
+          "q": "人一生中意志力最強、計畫最宏大的黃金時段是幾點？",
+          "hint": "通常在關燈鑽進被窩後…",
+          "opts": [
+            "週一早八",
+            "半夜兩點躺在床上時",
+            "發薪水那天"
+          ],
+          "ans": 1,
+          "a": "半夜兩點躺在床上！覺得明天六點晨跑加學外語小菜一碟——然後隔天賴床到十一點。"
+        },
+        {
+          "q": "現代人傳訊息說「我出門了」，最常對應的真實進度是？",
+          "hint": "摸良心回憶一下上次出門！",
+          "opts": [
+            "在車上了",
+            "剛從床上坐起來找襪子",
+            "走到巷口"
+          ],
+          "ans": 1,
+          "a": "「剛放下手機、準備找襪子，靈魂還在沙發上暖機。」"
+        },
+        {
+          "q": "打開冰箱盯著看十秒、關門、五分鐘後再打開看一次，這是在做什麼？",
+          "hint": "食物又不會自己生出來！",
+          "opts": [
+            "吹冷氣",
+            "把自己的美食標準調低一格再重掃描",
+            "檢查燈泡"
+          ],
+          "ans": 1,
+          "a": "看看自己的標準有沒有降到願意吃那顆孤單的水煮蛋！"
+        },
+        {
+          "q": "帶筆電、耳機、筆記本去咖啡廳展現滿分儀式感，第一步通常會做什麼？",
+          "hint": "Wi-Fi 一連上之後…",
+          "opts": [
+            "火速完工",
+            "先挑 25 分鐘專注歌單再點塊蛋糕壓驚",
+            "偶遇同學"
+          ],
+          "ans": 1,
+          "a": "挑 25 分鐘 Lo-Fi 歌單、調好水杯拍照角度，然後覺得自己好辛苦該休息了。"
+        },
+        {
+          "q": "為什麼每次發誓今晚要「早點睡」，最後反而比平常更晚睡？",
+          "hint": "提早躺上床的神秘獎勵機制…",
+          "opts": [
+            "咖啡太多",
+            "提早躺好太自律，忍不住滑手機慶祝兩小時",
+            "枕頭太高"
+          ],
+          "ans": 1,
+          "a": "11 點躺上床覺得自己太優秀了，滑個短片獎勵自己——一抬頭已經凌晨一點半。"
+        },
+        {
+          "q": "為什麼整理房間的進度最容易卡死 40 分鐘？",
+          "hint": "抽屜深處的時光機…",
+          "opts": [
+            "沒垃圾袋",
+            "翻到三年前舊筆記或相片直接坐地板懷舊",
+            "吸塵器沒電"
+          ],
+          "ans": 1,
+          "a": "在角落挖出舊相簿跟手寫紙條，坐地板感嘆完人生，房間比開始前還亂。"
+        },
+        {
+          "q": "為什麼洗澡時大腦會突然變成愛因斯坦？",
+          "hint": "而且超會重播三年前該怎麼回嘴！",
+          "opts": [
+            "熱氣促進循環",
+            "蓮蓬頭一開，十年前吵架的完美回擊台詞全浮現",
+            "浴室回音好"
+          ],
+          "ans": 1,
+          "a": "神級靈感跟十年前該怎麼漂亮回嗆的台詞，永遠只在滿頭泡泡沒紙筆時報到。"
+        },
+        {
+          "q": "「今天要吃什麼？」當對方回答「隨便」，實際代表什麼？",
+          "hint": "其實藏了一整套篩選演算法…",
+          "opts": [
+            "真的都可以",
+            "「你猜中我此刻心裡隱藏的那道菜」",
+            "不餓"
+          ],
+          "ans": 1,
+          "a": "「隨便」＝不要太油、不要走太遠、昨天吃過麵、不要太貴、但又想吃點厲害的！"
+        },
+        {
+          "q": "買了厚書放床頭一個月只看了目錄，為何心裡依然覺得自己變博學了？",
+          "hint": "下單那一刻大腦做了什麼？",
+          "opts": [
+            "書很香",
+            "結帳瞬間大腦就頒發了「知識份子體驗券」",
+            "墊高枕頭"
+          ],
+          "ans": 1,
+          "a": "下單那秒多巴胺就已經幫你讀完整本了！沒關係，它會在某個悠閒下午等你翻開。"
+        },
+        {
+          "q": "為什麼剪完頭髮設計師問「還可以嗎」，我們永遠只會微笑點頭？",
+          "hint": "想想看眼鏡拿下來之後…",
+          "opts": [
+            "超滿意",
+            "沒戴眼鏡根本看不清，戴上時已經來不及了",
+            "怕尷尬"
+          ],
+          "ans": 1,
+          "a": "過程全程馬賽克，等戴上眼鏡發現瀏海飛起來時，內向魂只說得出：「謝謝很清爽！」"
+        },
+        {
+          "q": "【私藏神梗】焦糖吐司的終極躺平哲學是什麼？",
+          "hint": "不用是最酥脆的吐司也很討喜喔！",
+          "opts": [
+            "永遠不工作",
+            "就算今天烤得有點軟塌，抹上溫柔奶油一樣超好吃",
+            "睡 16 小時"
+          ],
+          "ans": 1,
+          "a": "就算今天狀態有點軟爛不完美，抹上一點對自己的溫柔奶油，你一樣是一塊很棒的吐司！",
+          "secret": true
+        }
+      ],
+      "nameEn": "Caramel Toast",
+      "roleEn": "Cozy Slacker · Relatable Daily Wit",
+      "statusEn": "Photosynthesizing peacefully on the sofa",
+      "greetingEn": [
+        "Hey... pull up the comfiest chair first.",
+        "Halfway through melting into the couch I thought of a painfully accurate observation:"
+      ],
+      "stickerRepliesEn": {
+        "laugh": "If the corner of your mouth twitched upward, this toast was baked right.",
+        "freeze": "Not cold at all—that's peer-reviewed couch sociology (tucks blanket tighter).",
+        "eyeroll": "Exactly. Life deserves a classy synchronized eye-roll.",
+        "clap": "You get me—true sofa comrades.",
+        "shock": "Starting to suspect I installed a tiny camera in your living room?",
+        "tea": "Warm tea with caramel toast? Peak comfort combo.",
+        "perfect": "Awarding you a 100-point Gold Medal for Guilt-Free Lounging!",
+        "hug": "Big warm hug... wanna zone out together for two minutes? (´• ω •`)"
+      },
+      "jokesEn": [
+        {
+          "q": "At what exact hour do humans possess superhero willpower and bold life plans?",
+          "hint": "Right after the lights go out...",
+          "opts": [
+            "Monday 8 AM",
+            "2:00 AM lying in bed",
+            "Payday"
+          ],
+          "ans": 1,
+          "a": "2:00 AM in bed! Ready to jog at 6 AM and learn French—then snoozing until 11."
+        },
+        {
+          "q": "When someone texts 'On my way!', what stage of departure are they really in?",
+          "hint": "Be honest about last weekend!",
+          "opts": [
+            "On the train",
+            "Just sat up looking for socks",
+            "Turning the corner"
+          ],
+          "ans": 1,
+          "a": "'Just set my phone down, still searching for socks, soul still buffering on the sofa.'"
+        },
+        {
+          "q": "Opening the fridge for 10 seconds, closing it, then checking again 5 minutes later means...?",
+          "hint": "Food doesn't spawn magically!",
+          "opts": [
+            "Free AC",
+            "Lowering snack standards by one notch and rescanning",
+            "Bulb check"
+          ],
+          "ans": 1,
+          "a": "Checking whether your standards have dropped low enough to eat that single lonely boiled egg!"
+        },
+        {
+          "q": "You bring laptop, headphones, and notebook to a cafe for maximum focus. Step one?",
+          "hint": "The second Wi-Fi connects...",
+          "opts": [
+            "Finish work fast",
+            "Spend 25 minutes picking a Lo-Fi playlist and order cake",
+            "Bump into a friend"
+          ],
+          "ans": 1,
+          "a": "Curate a 25-minute playlist, align your iced latte aesthetically, and conclude you worked hard enough for a break."
+        },
+        {
+          "q": "Why does promising 'I'll sleep early tonight!' end up later than usual?",
+          "hint": "The mysterious reward loop of getting into bed early...",
+          "opts": [
+            "Too much tea",
+            "Feeling so proud of being early that you scroll for 2 hours to celebrate",
+            "High pillow"
+          ],
+          "ans": 1,
+          "a": "In bed by 11 PM, feeling heroic, rewarding yourself with 'just one clip'—and suddenly it's 1:30 AM."
+        },
+        {
+          "q": "Why does tidying your room always stall for 40 minutes halfway through?",
+          "hint": "The time machine hiding in your drawer...",
+          "opts": [
+            "No trash bags",
+            "Finding old photos or notebooks and sitting on the floor reminiscing",
+            "Vacuum died"
+          ],
+          "ans": 1,
+          "a": "You unearth a 3-year-old note, sit cross-legged reflecting on life, and the room ends up messier than before."
+        },
+        {
+          "q": "Why does the human brain turn into Einstein the second shower water hits?",
+          "hint": "Bonus: perfect comebacks from 2019!",
+          "opts": [
+            "Warm steam",
+            "Brilliant ideas and 10-year-old debate comebacks arrive with zero pen nearby",
+            "Great acoustics"
+          ],
+          "ans": 1,
+          "a": "Nobel-level ideas and flawless comebacks exclusively report for duty while your hands are covered in shampoo."
+        },
+        {
+          "q": "When asked 'What should we eat?' and they say 'Anything!', what does it really mean?",
+          "hint": "A secret 5-layer filter algorithm...",
+          "opts": [
+            "Truly anything",
+            "'Guess the exact hidden dish I'm craving right now'",
+            "Not hungry"
+          ],
+          "ans": 1,
+          "a": "'Anything' = not greasy, not far, had noodles yesterday, affordable, yet somehow exciting!"
+        },
+        {
+          "q": "Why do we feel smarter the instant we buy a thick book we haven't opened yet?",
+          "hint": "What happened at checkout?",
+          "opts": [
+            "New-book smell",
+            "Checkout dopamine already awarded a 'Scholar Badge'",
+            "Great pillow"
+          ],
+          "ans": 1,
+          "a": "The moment you clicked Buy, your brain handed you a diploma! No rush—it'll wait patiently for a lazy Sunday."
+        },
+        {
+          "q": "Why do we always smile and nod when the hairdresser asks 'How does it look?'",
+          "hint": "Think about your glasses...",
+          "opts": [
+            "Always thrilled",
+            "Glasses are off so it's all blurry until it's way too late",
+            "Pure politeness"
+          ],
+          "ans": 1,
+          "a": "Everything is 144p pixel blur until the glasses go back on, and our shy soul still whispers: 'Love it, super fresh!'"
+        },
+        {
+          "q": "[Secret Gem] What is Caramel Toast's ultimate cozy philosophy?",
+          "hint": "You don't have to be ultra-crispy to be wonderful!",
+          "opts": [
+            "Never work",
+            "Even on slightly soggy days, a dab of kind butter makes you delicious",
+            "Sleep 16 hours"
+          ],
+          "ans": 1,
+          "a": "Even when you feel a bit soft and imperfect today, spread a little self-kindness butter and you're still wonderful toast!",
+          "secret": true
+        }
+      ],
+      "category": "cozy_humor",
+      "age": 26,
+      "distance": "0.2 km",
+      "matchPct": 99,
+      "tags": [
+        "綿軟躺平",
+        "奶油融化中",
+        "零壓力聊天"
+      ],
+      "tagsEn": [
+        "Cozy Loaf",
+        "Melting Butter",
+        "Zero Pressure"
+      ],
+      "promptQ": "完美的週日行程",
+      "promptA": "在棉被堡壘翻面三次，順便講兩則軟呼呼的笑話。",
+      "promptQEn": "Ideal Sunday plan",
+      "promptAEn": "Flip gently inside a blanket fort and share soft cozy jokes.",
+      "avatarStyle": {
+        "bg": [
+          "#FBF0DC",
+          "#F0D9B5"
+        ],
+        "scene": "bedroom",
+        "accessory": "toast",
+        "cheeks": "#F7C2B2"
+      }
+    },
+    {
+      "id": "manzai",
+      "name": "抹茶＆紅豆",
+      "role": "漫才三人小群組 · 雙分支神吐槽",
+      "status": "紅豆：今天已吐槽抹茶 12 次",
+      "color": "#58754F",
+      "soft": "rgba(122,159,110,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 490,
+      "fx": "danmaku",
+      "isGroup": true,
+      "favSnack": "daifuku",
+      "dislikeSnack": "soda",
+      "greeting": [
+        {
+          "sender": "matcha",
+          "text": "歡迎進入三人相聲群！我是負責顏值與機智的抹茶！"
+        },
+        {
+          "sender": "redbean",
+          "text": "觀眾剛入座你就開始造謠？快點講今天排練的段子！"
+        }
+      ],
+      "stickerReplies": {
+        "laugh": {
+          "sender": "matcha",
+          "text": "耶！大家超愛我的梗！",
+          "follow": {
+            "sender": "redbean",
+            "text": "大家是笑你太呆好嗎！"
+          }
+        },
+        "freeze": {
+          "sender": "redbean",
+          "text": "我就說抹茶這段會冷場吧！",
+          "follow": {
+            "sender": "matcha",
+            "text": "明明很有深度嗚嗚…"
+          }
+        },
+        "eyeroll": {
+          "sender": "redbean",
+          "text": "感謝群友跟我同步翻白眼，我們直接單飛吧！"
+        },
+        "clap": {
+          "sender": "matcha",
+          "text": "謝謝掌聲！下次還要表演更誇張的！",
+          "follow": {
+            "sender": "redbean",
+            "text": "劇本先交給我審核！"
+          }
+        },
+        "shock": {
+          "sender": "redbean",
+          "text": "對吧！我每天聽抹茶講話下巴都沒合起來過！"
+        },
+        "tea": {
+          "sender": "matcha",
+          "text": "喔喔喝茶潤喉，等等再演三段！"
+        },
+        "perfect": {
+          "sender": "matcha",
+          "text": "滿分！宇治金時雙人組大勝利！",
+          "follow": {
+            "sender": "redbean",
+            "text": "好啦這次算你及格！"
+          }
+        },
+        "hug": {
+          "sender": "redbean",
+          "text": "收到愛心了！難得今天抹茶沒拖後腿，我們都很開心～"
+        }
+      },
+      "jokes": [
+        {
+          "q": "抹茶：「紅豆！我發明了永遠不會上班遲到的神方法！」\n紅豆：「喔？早睡早起嗎？」\n抹茶：「比那更天才！」",
+          "hint": "跟根本沒睡覺有關…",
+          "opts": [
+            "設 50 個鬧鐘",
+            "只要昨晚通宵不睡，今天就不算賴床",
+            "睡在公司"
+          ],
+          "ans": 1,
+          "a": "抹茶：「只要通宵不睡，就完全不會賴床！」\n紅豆：「結果你十點直接在鍵盤上昏倒啦！那叫昏迷不叫準時！」",
+          "branchA": [
+            "吐槽他昏迷",
+            "紅豆：「對啊！救護車都快記住他工位了！」",
+            "抹茶：「至少我有打卡呀！」"
+          ],
+          "branchB": [
+            "順著誇他天才",
+            "抹茶：「你看！只有群友懂我的跨時代發明！」",
+            "紅豆：「你們兩個快去睡覺啦！」"
+          ]
+        },
+        {
+          "q": "抹茶：「我開始極簡飲食了，今天只吃一餐！」\n紅豆：「哇，好有毅力喔！」\n抹茶：「規則非常簡單……」",
+          "hint": "想想「一餐」能拉多長！",
+          "opts": [
+            "只吃沙拉",
+            "從早上九點一路吃到晚上十點都算同一餐",
+            "只喝抹茶"
+          ],
+          "ans": 1,
+          "a": "抹茶：「只要嘴巴不停下來，早午晚餐連成一條線就只算一餐！」\n紅豆：「你那是全天自助餐馬拉松好嗎！」",
+          "branchA": [
+            "吐槽馬拉松",
+            "紅豆：「這已經違反熱量守恆定律了吧！」",
+            "抹茶：「吃飽才有力氣耍寶嘛！」"
+          ],
+          "branchB": [
+            "問可以加我一個嗎",
+            "抹茶：「當然！下一攤宵夜我們算在同一餐裡！」",
+            "紅豆：「喂！別帶壞群友！」"
+          ]
+        },
+        {
+          "q": "抹茶：「為了省錢，我忍住沒買那件三千塊外套，等於現賺三千！」\n紅豆：「聽起來不錯啊。」\n抹茶：「所以我決定用剛賺的三千塊……」",
+          "hint": "危險的理財公式出現了！",
+          "opts": [
+            "存銀行",
+            "買三千塊甜點慶祝省錢成功",
+            "請紅豆吃飯"
+          ],
+          "ans": 1,
+          "a": "抹茶：「去買三千塊甜點慶祝自己超會理財！」\n紅豆：「這樣錢包還是少三千，而且冬天一樣沒外套穿啊！」",
+          "branchA": [
+            "吐槽錢包哭泣",
+            "紅豆：「記帳 App 看到這筆都直接當機！」",
+            "抹茶：「至少肚子很幸福！」"
+          ],
+          "branchB": [
+            "幫抹茶護航",
+            "抹茶：「就是嘛，心靈投資無價！」",
+            "紅豆：「你們兩個的數學老師在哭喔！」"
+          ]
+        },
+        {
+          "q": "抹茶：「我昨晚夢到啃超大塊棉花糖，醒來超神奇的！」\n紅豆：「怎麼神奇法？」",
+          "hint": "看看床頭哪裡濕濕的…",
+          "opts": [
+            "嘴裡甜甜的",
+            "枕頭角角濕了一大塊",
+            "變成棉花糖"
+          ],
+          "ans": 1,
+          "a": "抹茶：「醒來發現我的枕頭角角被啃得濕答答！」\n紅豆：「你那是夢遊啃枕頭流口水，快拿去陽台曬太陽啦！」",
+          "branchA": [
+            "吐槽流口水",
+            "紅豆：「枕頭心想我到底做錯了什麼！」",
+            "抹茶：「它真的很軟嘛！」"
+          ],
+          "branchB": [
+            "問棉花糖什麼口味",
+            "抹茶：「淡淡洗衣精清香口味！」",
+            "紅豆：「不要認真回答口味啦！」"
+          ]
+        },
+        {
+          "q": "抹茶：「我養了一盆超好照顧的仙人掌，半年沒澆水還是翠綠挺拔！」\n紅豆：「哇這麼耐命喔？」\n抹茶：「直到我今天幫它擦灰塵……」",
+          "hint": "底座貼著一張神秘貼紙…",
+          "opts": [
+            "開花了",
+            "翻過來寫著「塑膠盆栽 99 元」",
+            "它長出腳"
+          ],
+          "ans": 1,
+          "a": "抹茶：「底座貼著『塑膠盆栽 99 元』！」\n紅豆：「你這半年還每天對它說早安誇它堅強對吧！」",
+          "branchA": [
+            "吐槽對塑膠說話",
+            "紅豆：「怪不得它從來沒長高一公分！」",
+            "抹茶：「至少它有情緒價值！」"
+          ],
+          "branchB": [
+            "誇它很好養",
+            "抹茶：「對吧！零陣亡率超適合我！」",
+            "紅豆：「那是因為它根本沒活過！」"
+          ]
+        },
+        {
+          "q": "抹茶：「老闆說報告要『化繁為簡』，所以我把 20 頁縮成 1 行！」\n紅豆：「那一行寫了什麼神摘要？」",
+          "hint": "極度誠實又敷衍的一句話…",
+          "opts": [
+            "重點列表",
+            "「詳情容我再想想」",
+            "「我盡力了」"
+          ],
+          "ans": 1,
+          "a": "抹茶：「我寫『詳情容我下週再想想』！」\n紅豆：「你大概也把自己的年終獎金『化繁為簡』了吧！」",
+          "branchA": [
+            "吐槽年終危機",
+            "紅豆：「老闆看完成效大概血壓直衝 180！」",
+            "抹茶：「字體我還特地挑圓體很溫柔耶！」"
+          ],
+          "branchB": [
+            "說我也想這樣寫",
+            "抹茶：「快學起來，這叫極簡美學！」",
+            "紅豆：「千萬不要照做啊群友！」"
+          ]
+        },
+        {
+          "q": "抹茶：「紅豆！我發現把手機螢幕調到最暗，不止省電還有神奇療效！」\n紅豆：「蛤？什麼療效？」",
+          "hint": "看不到通知就等於…",
+          "opts": [
+            "保護眼睛",
+            "看不到工作訊息，壓力瞬間歸零",
+            "當鏡子照"
+          ],
+          "ans": 1,
+          "a": "抹茶：「根本看不到待辦通知，焦慮直接減少 80%！」\n紅豆：「那不叫療效，那叫鴕鳥省電模式好嗎！」",
+          "branchA": [
+            "吐槽鴕鳥模式",
+            "紅豆：「等調亮那秒 99 則未讀直接炸出來！」",
+            "抹茶：「那是明天抹茶要煩惱的事！」"
+          ],
+          "branchB": [
+            "說其實有點道理",
+            "抹茶：「哈哈連群友都認證有效！」",
+            "紅豆：「短暫逃避可恥但…好啦偶爾休息一下也行！」"
+          ]
+        },
+        {
+          "q": "抹茶：「我覺得自己超有氣象主播天分，預測降雨準確率 100%！」\n紅豆：「怎麼預測的？」",
+          "hint": "家事界的墨菲定律！",
+          "opts": [
+            "看雲層",
+            "只要我一洗完床單掛陽台，三小時內必暴雨",
+            "看膝蓋"
+          ],
+          "ans": 1,
+          "a": "抹茶：「每次把床單洗香香掛出去，三小時內必傾盆大雨！」\n紅豆：「拜託缺水的時候請你每天洗床單拯救水庫！」",
+          "branchA": [
+            "吐槽人形雨神",
+            "紅豆：「氣象局應該聘你當特約洗衣師！」",
+            "抹茶：「我只想要乾爽棉被啊！」"
+          ],
+          "branchB": [
+            "幫他呼呼",
+            "抹茶：「還是群友溫柔，不像紅豆只會笑我！」",
+            "紅豆：「好啦下次借你烘衣機！」"
+          ]
+        },
+        {
+          "q": "【私藏神梗】紅豆：「今天換我出題！抹茶跟紅豆拌在一起叫什麼？」\n抹茶：「宇治金時！」",
+          "hint": "有點苦澀配上一點甜，就像生活喔～",
+          "opts": [
+            "宇治金時雙人組",
+            "綠豆湯",
+            "紅配綠"
+          ],
+          "ans": 0,
+          "a": "紅豆：「沒錯，宇治金時！帶點微苦的抹茶配上甜甜的紅豆，就像生活一樣，拌在一起就很美味！」\n抹茶：「哇紅豆你搶走我的浪漫台詞！」",
+          "secret": true
+        }
+      ],
+      "nameEn": "Matcha & RedBean",
+      "roleEn": "Comedy Trio Chat · Branching Banter",
+      "statusEn": "RedBean: roasted Matcha 12 times today",
+      "greetingEn": [
+        {
+          "sender": "matcha",
+          "text": "Welcome to the Trio Comedy Room! I'm Matcha—in charge of charm and pure genius!"
+        },
+        {
+          "sender": "redbean",
+          "text": "Guest barely sat down and you're already spreading rumors? Start the routine!"
+        }
+      ],
+      "stickerRepliesEn": {
+        "laugh": {
+          "sender": "matcha",
+          "text": "Yes! They loved my bit!",
+          "follow": {
+            "sender": "redbean",
+            "text": "They're laughing at how goofy you are!"
+          }
+        },
+        "freeze": {
+          "sender": "redbean",
+          "text": "Told you Matcha's punchline would freeze the room!",
+          "follow": {
+            "sender": "matcha",
+            "text": "It was avant-garde humor, okay..."
+          }
+        },
+        "eyeroll": {
+          "sender": "redbean",
+          "text": "Synchronized eye-roll unlocked! Let's form our own duo!"
+        },
+        "clap": {
+          "sender": "matcha",
+          "text": "Thank you! Next routine will be even wilder!",
+          "follow": {
+            "sender": "redbean",
+            "text": "Hand the script to me for inspection first!"
+          }
+        },
+        "shock": {
+          "sender": "redbean",
+          "text": "Right?! My jaw hasn't closed once listening to Matcha all week!"
+        },
+        "tea": {
+          "sender": "matcha",
+          "text": "Ooh soothing tea—ready for three more skits!"
+        },
+        "perfect": {
+          "sender": "matcha",
+          "text": "100%! Uji Kintoki Duo takes the crown!",
+          "follow": {
+            "sender": "redbean",
+            "text": "Fine, you earned a passing grade today!"
+          }
+        },
+        "hug": {
+          "sender": "redbean",
+          "text": "Hug received! Rare day where Matcha didn't derail us—we're both grinning!"
+        }
+      },
+      "jokesEn": [
+        {
+          "q": "Matcha: 'RedBean! I invented a foolproof way to never oversleep for work!'\nRedBean: 'Oh? Going to bed early?'\nMatcha: 'Way smarter!'",
+          "hint": "Involves skipping sleep altogether...",
+          "opts": [
+            "Set 50 alarms",
+            "If you never sleep at all, you can never oversleep",
+            "Sleep at the office"
+          ],
+          "ans": 1,
+          "a": "Matcha: 'Just stay awake all night—zero chance of oversleeping!'\nRedBean: 'And then you pass out on your keyboard at 10 AM! That's fainting, not punctuality!'",
+          "branchA": [
+            "Roast the keyboard nap",
+            "RedBean: 'Exactly! His forehead already has QWERTY printed on it!'",
+            "Matcha: 'Hey, I still clocked in!'"
+          ],
+          "branchB": [
+            "Hype his genius",
+            "Matcha: 'See! Only our guest appreciates visionary science!'",
+            "RedBean: 'Both of you go take a nap right now!'"
+          ]
+        },
+        {
+          "q": "Matcha: 'I started a minimalist diet—only ONE meal a day!'\nRedBean: 'Whoa, serious discipline!'\nMatcha: 'Super simple rule...'",
+          "hint": "How long can 'one meal' stretch?",
+          "opts": [
+            "Only salad",
+            "Eat nonstop from 9 AM to 10 PM so it counts as one meal",
+            "Only matcha"
+          ],
+          "ans": 1,
+          "a": "Matcha: 'As long as my mouth never pauses, breakfast-lunch-dinner merge into ONE meal!'\nRedBean: 'That's an all-day buffet marathon!'",
+          "branchA": [
+            "Roast the marathon",
+            "RedBean: 'Pretty sure that breaks the laws of thermodynamics!'",
+            "Matcha: 'Comedy burns calories, right?!'"
+          ],
+          "branchB": [
+            "Ask to join in",
+            "Matcha: 'Welcome aboard! Midnight snacks count as dessert for Meal #1!'",
+            "RedBean: 'Hey, stop corrupting our guest!'"
+          ]
+        },
+        {
+          "q": "Matcha: 'I resisted buying a $100 jacket, so I basically just earned $100!'\nRedBean: 'Smart saving!'\nMatcha: 'So I used my new $100 to...'",
+          "hint": "Dangerous dough-math incoming!",
+          "opts": [
+            "Put it in savings",
+            "Buy $100 of desserts to celebrate saving",
+            "Treat RedBean"
+          ],
+          "ans": 1,
+          "a": "Matcha: 'Buy $100 of pastries to celebrate my financial wisdom!'\nRedBean: 'Your wallet is still down $100 AND you still have no jacket!'",
+          "branchA": [
+            "Roast the budget",
+            "RedBean: 'His budgeting app literally crashed trying to log that!'",
+            "Matcha: 'At least my tummy feels wealthy!'"
+          ],
+          "branchB": [
+            "Defend Matcha",
+            "Matcha: 'Right?! Joy is a priceless investment!'",
+            "RedBean: 'Both of your math teachers are weeping!'"
+          ]
+        },
+        {
+          "q": "Matcha: 'I dreamed I was eating a giant fluffy marshmallow, and woke up to a miracle!'\nRedBean: 'What happened?'",
+          "hint": "Check the corner of the bed...",
+          "opts": [
+            "Sweet taste",
+            "The corner of my pillow was soggy",
+            "Became a marshmallow"
+          ],
+          "ans": 1,
+          "a": "Matcha: 'My pillow corner was mysteriously soaked!'\nRedBean: 'You sleep-chewed your pillow! Go hang it in the sun!'",
+          "branchA": [
+            "Roast the drool",
+            "RedBean: 'That poor pillow is wondering what it did to deserve this!'",
+            "Matcha: 'It looked super fluffy!'"
+          ],
+          "branchB": [
+            "Ask what flavor",
+            "Matcha: 'Fresh laundry detergent breeze!'",
+            "RedBean: 'Do NOT seriously review the flavor!'"
+          ]
+        },
+        {
+          "q": "Matcha: 'I raised a miracle cactus—zero water for 6 months and still vibrant green!'\nRedBean: 'Whoa, tough plant!'\nMatcha: 'Until I wiped dust off the bottom...'",
+          "hint": "A mysterious sticker underneath...",
+          "opts": [
+            "It bloomed",
+            "A sticker said: Plastic Plant $3",
+            "It grew legs"
+          ],
+          "ans": 1,
+          "a": "Matcha: 'The tag said Plastic Houseplant $3!'\nRedBean: 'And you wished it good morning every day for six months, didn't you!'",
+          "branchA": [
+            "Roast the pep talks",
+            "RedBean: 'No wonder it never grew a single millimeter!'",
+            "Matcha: 'It gave me emotional support!'"
+          ],
+          "branchB": [
+            "Praise its resilience",
+            "Matcha: 'Zero casualty rate—perfect for beginners!'",
+            "RedBean: 'Because it was never alive!'"
+          ]
+        },
+        {
+          "q": "Matcha: 'My boss told me to simplify a 20-page report, so I condensed it into 1 line!'\nRedBean: 'What master summary did you write?'",
+          "hint": "Brutally honest minimalism...",
+          "opts": [
+            "Bullet points",
+            "'Details to be thought through next week'",
+            "'I tried'"
+          ],
+          "ans": 1,
+          "a": "Matcha: 'Details to be thoughtfully considered next week!'\nRedBean: 'You probably simplified your annual bonus down to zero too!'",
+          "branchA": [
+            "Roast the bonus risk",
+            "RedBean: 'Boss's blood pressure spiked straight to 180!'",
+            "Matcha: 'I used a super friendly rounded font though!'"
+          ],
+          "branchB": [
+            "Say I'm tempted too",
+            "Matcha: 'Adopt the minimalist aesthetic!'",
+            "RedBean: 'Please do not follow his career advice!'"
+          ]
+        },
+        {
+          "q": "Matcha: 'Turning phone brightness to 0% doesn't just save battery—it's pure wellness!'\nRedBean: 'How so?'",
+          "hint": "If you can't see notifications...",
+          "opts": [
+            "Eye care",
+            "Can't see work pings, so stress drops to zero",
+            "Pocket mirror"
+          ],
+          "ans": 1,
+          "a": "Matcha: 'Can't read to-do notifications, so anxiety drops 80%!'\nRedBean: 'That's ostrich battery-saver mode, not wellness!'",
+          "branchA": [
+            "Roast ostrich mode",
+            "RedBean: 'The second you brighten it, 99 unread pings explode!'",
+            "Matcha: 'That's Tomorrow-Matcha's problem!'"
+          ],
+          "branchB": [
+            "Admit it makes sense",
+            "Matcha: 'Haha, guest-approved wellness hack!'",
+            "RedBean: 'Okay fine, a short screen break is actually healthy!'"
+          ]
+        },
+        {
+          "q": "Matcha: 'I have 100% weather-forecast accuracy!'\nRedBean: 'How do you predict rain?'",
+          "hint": "Murphy's Law of laundry!",
+          "opts": [
+            "Watch clouds",
+            "Whenever I wash and hang bedsheets outside, a downpour hits in 3 hours",
+            "Sore knees"
+          ],
+          "ans": 1,
+          "a": "Matcha: 'The second fresh sheets hit the balcony, torrential rain arrives!'\nRedBean: 'Please do laundry daily during droughts to save the reservoirs!'",
+          "branchA": [
+            "Roast the rainmaker",
+            "RedBean: 'The weather bureau should hire you as chief launderer!'",
+            "Matcha: 'I just want crispy dry blankets!'"
+          ],
+          "branchB": [
+            "Comfort Matcha",
+            "Matcha: 'Our guest is so much nicer than RedBean!'",
+            "RedBean: 'Alright, alright—you can borrow my dryer next time!'"
+          ]
+        },
+        {
+          "q": "[Secret Gem] RedBean: 'My turn to quiz! What do you get when Matcha and RedBean team up?'\nMatcha: 'Uji Kintoki!'",
+          "hint": "A tiny touch of bittersweet paired with warmth...",
+          "opts": [
+            "Uji Kintoki Duo",
+            "Green soup",
+            "Traffic light"
+          ],
+          "ans": 0,
+          "a": "RedBean: 'Yep—Uji Kintoki! A little earthy bitterness paired with gentle sweetness, just like life, tastes great together!'\nMatcha: 'Hey, you stole my poetic line!'",
+          "secret": true
+        }
+      ],
+      "category": "manzai",
+      "age": 24,
+      "distance": "0.9 km",
+      "matchPct": 97,
+      "tags": [
+        "雙人漫才",
+        "神吐槽搭檔",
+        "茶樓紅牌"
+      ],
+      "tagsEn": [
+        "Comedy Duo",
+        "Rapid Banter",
+        "Stage Stars"
+      ],
+      "promptQ": "兩人組的默契秘訣",
+      "promptA": "抹茶負責一本正經胡說八道，紅豆負責準時補刀！",
+      "promptQEn": "Our duo chemistry",
+      "promptAEn": "Matcha delivers deadpan nonsense; RedBean lands the timing!",
+      "avatarStyle": {
+        "bg": [
+          "#E6F1E2",
+          "#CDE0C6"
+        ],
+        "scene": "stage",
+        "accessory": "manzai",
+        "cheeks": "#F4C4B8"
+      }
+    },
+    {
+      "id": "owl",
+      "name": "貓頭鷹麵團",
+      "role": "深夜小電台 · 軟綿無厘頭反差萌",
+      "status": "99.8 Hz 深夜柔光放送中",
+      "color": "#7B5C87",
+      "soft": "rgba(155,110,159,0.16)",
+      "wp": "wp-ice",
+      "pitch": 385,
+      "fx": "petals",
+      "favSnack": "hot_tea",
+      "dislikeSnack": "soda",
+      "greeting": [
+        "晚安，這裡是 99.8 赫茲微光小電台。",
+        "不用勉強大笑，聽一個軟呼呼的小笑話輕輕鬆開眉頭吧："
+      ],
+      "stickerReplies": {
+        "laugh": "聽見你輕輕笑了一下，今晚的星星好像亮了一點點。",
+        "freeze": "微涼嗎？遞上一條剛烘好的暖暖毛毯給你。",
+        "eyeroll": "呵呵，這個小表情也很可愛喔，下一則換個更軟綿的。",
+        "clap": "謝謝你的輕輕鼓掌，電台為你點播下一首微笑。",
+        "shock": "是不是覺得這個腦洞軟綿綿又有點可愛？",
+        "tea": "謝謝這杯暖茶，剛好暖暖喉嚨繼續陪你聊天。",
+        "perfect": "你的笑容今天也拿到 100 分喔。",
+        "hug": "隔著螢幕給你一個軟乎乎的貓頭鷹翅膀擁抱 (❁´◡`❁)"
+      },
+      "jokes": [
+        {
+          "q": "一朵小雲在天空慢慢飄，不小心撞到了另一朵雲，牠很有禮貌地說了什麼？",
+          "hint": "軟軟的雲朵之間可愛的對話～",
+          "opts": [
+            "借過一下",
+            "「對不起，我把你的邊邊撞鬆了」",
+            "「一起下雨吧」"
+          ],
+          "ans": 1,
+          "a": "小雲說：「不好意思把你撞鬆了！」另一朵雲笑著說：「沒關係，我們現在拼成一隻軟綿綿的綿羊了！」"
+        },
+        {
+          "q": "為什麼小蝸牛搬家的時候，永遠不會忘記帶鑰匙？",
+          "hint": "看看牠背上背著什麼～",
+          "opts": [
+            "記性超好",
+            "整個家都背在身上，而且根本沒裝鎖",
+            "牠住飯店"
+          ],
+          "ans": 1,
+          "a": "因為整個溫暖小套房就背在背上，累了隨時縮進去就是家，完全不用找鑰匙！"
+        },
+        {
+          "q": "圓滾滾的橘貓決定今天當「隱形忍者」，牠最拿手的招式是？",
+          "hint": "貓咪總以為自己藏超好…",
+          "opts": [
+            "鑽紙箱",
+            "把臉塞進窗簾裡，留一大條毛尾巴在外面搖",
+            "閉上眼睛"
+          ],
+          "ans": 1,
+          "a": "把頭藏進窗簾後，把圓嘟嘟屁股全露在外面，還自信地想：「只要我看不見人類，人類就看不見我。」"
+        },
+        {
+          "q": "為什麼倉鼠跑滾輪跑了三公里，下車卻絲毫不生氣自己還在原地？",
+          "hint": "小倉鼠的簡單滿足哲學～",
+          "opts": [
+            "忘記了",
+            "在牠心裡已經環遊世界，理直氣壯吃葵花籽",
+            "風景一樣"
+          ],
+          "ans": 1,
+          "a": "因為在牠心裡剛剛已經完成偉大冒險，現在開開心心往腮幫子塞兩顆葵花籽！"
+        },
+        {
+          "q": "水豚君頭頂橘子泡溫泉時，看起來比哲學家還平靜，牠腦袋其實在想什麼？",
+          "hint": "三個最簡單的字～",
+          "opts": [
+            "宇宙起源",
+            "「水、好、暖」單曲循環",
+            "橘子幾元"
+          ],
+          "ans": 1,
+          "a": "大家以為牠在參透人生真理，其實腦袋裡正無限重播：「水好暖、橘子好香、明天再想明天的事。」"
+        },
+        {
+          "q": "小刺蝟想和氣球當好朋友，最後牠想出什麼天才辦法安全擁抱？",
+          "hint": "把刺尖套上某種軟軟甜甜的點心！",
+          "opts": [
+            "遠距離抱",
+            "在每根刺尖套上迷你棉花糖",
+            "氣球穿鎧甲"
+          ],
+          "ans": 1,
+          "a": "小刺蝟在每根刺上套滿軟呼呼的棉花糖，抱完之後氣球還香香甜甜的！"
+        },
+        {
+          "q": "為什麼海獺在海上仰漂睡覺時，一定要牽著同伴的手？",
+          "hint": "超暖心的真實生物習性！",
+          "opts": [
+            "怕黑",
+            "怕睡著後被海浪沖散，醒來找不到好朋友",
+            "手冰冰的"
+          ],
+          "ans": 1,
+          "a": "怕一覺醒來漂太遠找不到對方，所以一定要緊緊手牽手一起漂浮！"
+        },
+        {
+          "q": "小星星在夜空為什麼總是一閃一閃的？",
+          "hint": "電台浪漫版解答喔！",
+          "opts": [
+            "快沒電",
+            "它在對還醒著的你眨眼睛說晚安打氣",
+            "玩捉迷藏"
+          ],
+          "ans": 1,
+          "a": "因為它看到還醒著的你，遠遠眨眼睛跟你說：「辛苦了，慢慢來，晚安。」"
+        },
+        {
+          "q": "小狗每天對掃地機器人汪汪叫，後來牠們怎麼變成死黨的？",
+          "hint": "坐上去之後發生了什麼…",
+          "opts": [
+            "沒電了",
+            "小狗發現坐上去能免費兜風巡邏客廳",
+            "被藏起來"
+          ],
+          "ans": 1,
+          "a": "小狗一屁股坐上去，發現它會載著自己巡邏客廳，從此成了專屬兜風敞篷車！"
+        },
+        {
+          "q": "【私藏神梗】貓頭鷹麵團的耳機裡其實一直在聽什麼？",
+          "hint": "不是搖滾樂喔…",
+          "opts": [
+            "古典樂",
+            "收集大家每次鬆開眉頭、輕輕笑出來的溫柔頻率",
+            "雨聲"
+          ],
+          "ans": 1,
+          "a": "耳機裡存著大家鬆口氣微笑的頻率——剛剛也順利收集到你的了！",
+          "secret": true
+        }
+      ],
+      "nameEn": "Night-Owl Dough",
+      "roleEn": "Late-Night FM · Soft Whimsical Humor",
+      "statusEn": "99.8 Hz Gentle Glow On-Air",
+      "greetingEn": [
+        "Good evening, you're tuned into 99.8 Hz Firefly Radio.",
+        "No need to force a big laugh—let a soft little whimsy gently unknit your brow:"
+      ],
+      "stickerRepliesEn": {
+        "laugh": "Hearing you chuckle softly made tonight's stars brighten just a bit.",
+        "freeze": "A little breezy? Draping a freshly warmed blanket over your shoulders.",
+        "eyeroll": "Hehe, that playful look is cute too—next track is extra fluffy.",
+        "clap": "Thank you for the gentle applause—queuing up the next smile for you.",
+        "shock": "Soft, silly, and weirdly endearing, right?",
+        "tea": "Thank you for the warm cup—soothing my throat to keep you company.",
+        "perfect": "Your smile scored 100/100 tonight as well.",
+        "hug": "Sending a soft feathered owl-wing hug across the screen (❁´◡`❁)"
+      },
+      "jokesEn": [
+        {
+          "q": "A tiny cloud drifted along and gently bumped into another cloud. What did it say politely?",
+          "hint": "Fluffy cloud manners...",
+          "opts": [
+            "Excuse me",
+            "'Sorry, I fluffed your corner!'",
+            "'Let's rain!'"
+          ],
+          "ans": 1,
+          "a": "It whispered, 'Sorry I fluffed your edge!' The other cloud smiled: 'No worries—now we look like a puffy sheep!'"
+        },
+        {
+          "q": "Why does a little snail never forget its house keys when moving?",
+          "hint": "Peek at what's resting on its back...",
+          "opts": [
+            "Great memory",
+            "Its cozy studio is on its back—with no lock needed",
+            "Stays in hotels"
+          ],
+          "ans": 1,
+          "a": "Its cozy studio apartment rides right on its back—whenever it's tired, tucking inside is already home!"
+        },
+        {
+          "q": "A chubby orange cat decides to be an invisible ninja today. Its signature move?",
+          "hint": "Cats are SO confident in their stealth...",
+          "opts": [
+            "Cardboard box",
+            "Hiding only its nose behind a curtain while its fluffy tail waves outside",
+            "Closing eyes"
+          ],
+          "ans": 1,
+          "a": "Tucks its face behind the curtain, leaves its entire fluffy loaf exposed, and thinks: 'If I can't see humans, I'm invisible.'"
+        },
+        {
+          "q": "Why does a hamster run 3 miles on its wheel and never feel mad it's in the same spot?",
+          "hint": "Simple joy philosophy...",
+          "opts": [
+            "Forgot",
+            "In its heart it toured the world and earned sunflower seeds",
+            "Same scenery"
+          ],
+          "ans": 1,
+          "a": "In its tiny heart it just completed an epic expedition, and now happily stuffs two sunflower seeds into its cheeks!"
+        },
+        {
+          "q": "A capybara soaking in a hot spring with a yuzu on its head looks like a wise philosopher. What is it really thinking?",
+          "hint": "Three simple words on loop...",
+          "opts": [
+            "Origin of stars",
+            "'Water... so... warm' on repeat",
+            "Yuzu prices"
+          ],
+          "ans": 1,
+          "a": "Everyone assumes deep philosophy, while its brain loops: 'Water warm, yuzu smells nice, tomorrow can wait for tomorrow.'"
+        },
+        {
+          "q": "A little hedgehog wanted to hug a balloon safely. What sweet invention solved it?",
+          "hint": "Popping a fluffy treat onto each quill...",
+          "opts": [
+            "Air hugs",
+            "Putting mini marshmallows on every single quill tip",
+            "Balloon armor"
+          ],
+          "ans": 1,
+          "a": "It capped every quill with a soft mini marshmallow—and afterward the balloon smelled like vanilla!"
+        },
+        {
+          "q": "Why do sea otters hold hands while floating on their backs to nap?",
+          "hint": "A genuinely true and heartwarming habit!",
+          "opts": [
+            "Afraid of dark",
+            "So ocean currents won't drift them away from their best friend",
+            "Chilly paws"
+          ],
+          "ans": 1,
+          "a": "So gentle waves won't separate them while sleeping—waking up right beside their favorite friend!"
+        },
+        {
+          "q": "Why do distant stars always twinkle in the night sky?",
+          "hint": "Firefly Radio's cozy edition...",
+          "opts": [
+            "Low battery",
+            "They're winking goodnight to everyone still awake",
+            "Hide and seek"
+          ],
+          "ans": 1,
+          "a": "Because they spotted you still awake and winked from afar: 'You did well today. Take it slow. Goodnight.'"
+        },
+        {
+          "q": "A puppy barked at the robot vacuum every day until they became besties. What changed?",
+          "hint": "Once the puppy climbed on top...",
+          "opts": [
+            "Dead battery",
+            "It realized it had a free chauffeur patrolling the living room",
+            "Hid it"
+          ],
+          "ans": 1,
+          "a": "The puppy plopped right onto the top and discovered its personal convertible cruiser for living-room patrols!"
+        },
+        {
+          "q": "[Secret Gem] What is actually playing inside Night-Owl Dough's headphones?",
+          "hint": "Not heavy metal...",
+          "opts": [
+            "Classical",
+            "A playlist of every gentle sigh of relief and soft smile",
+            "Rain loops"
+          ],
+          "ans": 1,
+          "a": "The cozy frequency of people unclenching their shoulders and smiling softly—and it just recorded yours too!",
+          "secret": true
+        }
+      ],
+      "category": "late_trivia",
+      "age": 28,
+      "distance": "0.6 km",
+      "matchPct": 97,
+      "tags": [
+        "深夜電台",
+        "動物冷知識",
+        "低頻溫柔"
+      ],
+      "tagsEn": [
+        "Midnight FM",
+        "Animal Trivia",
+        "Soft Voice"
+      ],
+      "promptQ": "凌晨兩點在幹嘛",
+      "promptA": "戴著耳機幫失眠的人讀一段海獺牽手睡覺的小故事。",
+      "promptQEn": "What I do at 2 AM",
+      "promptAEn": "Spinning cozy trivia about sea otters holding paws for night owls.",
+      "avatarStyle": {
+        "bg": [
+          "#EAE3F3",
+          "#D4C7E5"
+        ],
+        "scene": "night",
+        "accessory": "owl",
+        "cheeks": "#E5B8D2"
+      }
+    },
+    {
+      "id": "penguin",
+      "category": "cold_pun",
+      "age": 24,
+      "distance": "0.5 km",
+      "matchPct": 97,
+      "name": "企鵝店長",
+      "nameEn": "Pebble Penguin",
+      "role": "極地刨冰店 · 滑稽諧音派",
+      "roleEn": "Arctic Shaved-Ice Shop · Slapstick Puns",
+      "status": "正在用短翅膀擦吧台",
+      "statusEn": "Wiping the counter with tiny flippers",
+      "color": "#4E7D96",
+      "soft": "rgba(78,125,150,0.16)",
+      "wp": "wp-ice",
+      "pitch": 410,
+      "fx": "frost",
+      "favSnack": "soda",
+      "dislikeSnack": "hot_tea",
+      "tags": [
+        "短手企鵝",
+        "刨冰特調",
+        "搖擺幽默"
+      ],
+      "tagsEn": [
+        "Tiny Flippers",
+        "Shaved Ice",
+        "Waddle Wit"
+      ],
+      "promptQ": "來我店裡必點什麼",
+      "promptA": "一碗芒果雪花冰，外加兩球冷到發抖的雙關梗！",
+      "promptQEn": "House special at my shop",
+      "promptAEn": "Mango shaved ice topped with two scoops of glacial puns!",
+      "avatarStyle": {
+        "bg": [
+          "#D9EEF8",
+          "#B8DCEE"
+        ],
+        "scene": "arctic",
+        "accessory": "penguin",
+        "cheeks": "#F7C6C7"
+      },
+      "greeting": [
+        "啪嗒啪嗒！歡迎光臨南極小冰店！",
+        "先請你吃一口不融化的冷笑話："
+      ],
+      "greetingEn": [
+        "Waddle waddle! Welcome to the South Pole Ice Bar!",
+        "First scoop of sub-zero wordplay coming right up:"
+      ],
+      "stickerReplies": {
+        "laugh": "嘎嘎大笑！這杯冰算我請客！",
+        "freeze": "夠冰吧！南極直送的喔！",
+        "eyeroll": "別翻白眼嘛，我手短抱不到你安撫～",
+        "clap": "謝謝捧場，為你跳一段企鵝滑肚舞！",
+        "shock": "驚訝到掉冰塊了嗎？",
+        "tea": "嗚哇熱茶來了，我要躲進冰櫃！",
+        "perfect": "滿分金牌！掛在我店門口！",
+        "hug": "軟綿綿抱抱，暖到羽毛都蓬起來了！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Happy waddle! Shaved ice is on the house!",
+        "freeze": "Freshly imported straight from Antarctica!",
+        "eyeroll": "No eye-rolls—my flippers are too short to tickle back!",
+        "clap": "Doing a celebratory belly-slide for you!",
+        "shock": "Shocked enough to drop a snowball?",
+        "tea": "Whoa hot tea! Diving back behind the freezer!",
+        "perfect": "10/10! Hanging that right over the counter!",
+        "hug": "Warmest penguin hug—feathers all fluffed up!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼企鵝走到冰店門口總是不敢刷卡？",
+          "hint": "刷卡機怕遇到「凍結」…",
+          "opts": [
+            "沒帶錢包",
+            "怕帳戶一直被「凍結」",
+            "翅膀太短"
+          ],
+          "ans": 1,
+          "a": "因為牠的帳戶住在南極，永遠處於「凍結」狀態！"
+        },
+        {
+          "q": "企鵝蓋房子最常用哪一種黏著劑？",
+          "hint": "英文冰屋 igloo 的諧音！",
+          "opts": [
+            "白膠",
+            "Igloo（冰膠）",
+            "透明膠帶"
+          ],
+          "ans": 1,
+          "a": "用「Igloo（I-glue）」——冰屋牌強力膠！"
+        },
+        {
+          "q": "哪一種飲料喝了最容易讓人冷場？",
+          "hint": "名字裡有個「涼」或「冷」…",
+          "opts": [
+            "珍珠奶茶",
+            "冷泡茶（冷到冒泡泡）",
+            "熱美式"
+          ],
+          "ans": 1,
+          "a": "冷泡茶——一口喝下去連笑點都冷到冒泡泡！"
+        },
+        {
+          "q": "為什麼魚從來不考英文檢定？",
+          "hint": "分數永遠在「C」下面…",
+          "opts": [
+            "沒戴眼鏡",
+            "成績永遠都在「海平面（C-level）」以下",
+            "忘記帶筆"
+          ],
+          "ans": 1,
+          "a": "因為牠們整天都在 Below C-level（海平面／C 等級以下）！"
+        },
+        {
+          "q": "一隻北極熊走進咖啡店說：「我要一杯…………美式。」店員問為什麼停頓那麼久？",
+          "hint": "英文爪子 paws 的諧音！",
+          "opts": [
+            "忘記品項",
+            "因為牠天生就有 Big Paws（大停頓）",
+            "在看菜單"
+          ],
+          "ans": 1,
+          "a": "北極熊回：「沒辦法，我天生就長著 Big Paws（Pause 大停頓）！」"
+        },
+        {
+          "q": "【私藏神梗】為什麼企鵝遇見喜歡的人會送一顆圓石頭？",
+          "hint": "這是真的超可愛企鵝求偶習俗喔！",
+          "opts": [
+            "拿來打水漂",
+            "代表「想和你一起築一個穩穩的家」",
+            "怕石頭太重"
+          ],
+          "ans": 1,
+          "a": "牠會在整個海灘挑最圓滑的一顆鵝卵石送給你，意思是：「今天的風有點冷，我們一起窩在一起吧！」",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "How does a penguin build its cozy house?",
+          "hint": "Sound out the word \"igloo\"...",
+          "opts": [
+            "With snow bricks",
+            "Igloos it together",
+            "Ice tape"
+          ],
+          "ans": 1,
+          "a": "Igloos it together! (Peak polar engineering!)"
+        },
+        {
+          "q": "Why did the polar bear pause so long before ordering coffee?",
+          "hint": "Say \"big paws\" out loud!",
+          "opts": [
+            "Forgot his wallet",
+            "He was born with big paws",
+            "Reading the menu"
+          ],
+          "ans": 1,
+          "a": "Because he was born with big paws (pause)!"
+        },
+        {
+          "q": "Why do fish always score low on exams?",
+          "hint": "Think about sea level...",
+          "opts": [
+            "No pencils",
+            "They stay below C-level",
+            "Soggy paper"
+          ],
+          "ans": 1,
+          "a": "Because they swim way below C-level!"
+        },
+        {
+          "q": "What is a penguin’s favorite snack when watching comedy?",
+          "hint": "Crispy + cold!",
+          "opts": [
+            "Fish sticks",
+            "Ice-bergers",
+            "Popcorn"
+          ],
+          "ans": 1,
+          "a": "Ice-bergers with extra chill sauce!"
+        },
+        {
+          "q": "Where do penguins keep their savings?",
+          "hint": "A frosty bank...",
+          "opts": [
+            "Under a pebble",
+            "In a snowbank",
+            "Ice cube tray"
+          ],
+          "ans": 1,
+          "a": "Safely tucked inside a snowbank!"
+        },
+        {
+          "q": "[Secret Gem] Why do real penguins gift their favorite friend a smooth pebble?",
+          "hint": "An actual adorable nature fact!",
+          "opts": [
+            "For skipping",
+            "To say \"let us build a cozy nest together\"",
+            "Too heavy"
+          ],
+          "ans": 1,
+          "a": "They search the entire shore for the smoothest pebble to say: \"Let us build a warm little home together!\"",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "yeti",
+      "category": "cold_pun",
+      "age": 35,
+      "distance": "2.1 km",
+      "matchPct": 95,
+      "name": "雪怪大叔",
+      "nameEn": "Yeti Uncle",
+      "role": "高山木屋 · 老派爸爸冷笑話",
+      "roleEn": "Alpine Cabin · Classic Dad Jokes",
+      "status": "在壁爐邊整理圍巾與冷梗簿",
+      "statusEn": "Polishing dad jokes by the hearth",
+      "color": "#647C8A",
+      "soft": "rgba(100,124,138,0.16)",
+      "wp": "wp-ice",
+      "pitch": 245,
+      "fx": "frost",
+      "favSnack": "daifuku",
+      "dislikeSnack": "soda",
+      "tags": [
+        "長輩諧音",
+        "毛絨大圍巾",
+        "老派暖男"
+      ],
+      "tagsEn": [
+        "Classic Dad Jokes",
+        "Wool Scarf",
+        "Gentle Giant"
+      ],
+      "promptQ": "我最常被吐槽的一句話",
+      "promptA": "「大叔，這個梗從我小學就在傳了！」但你還是笑了對吧？",
+      "promptQEn": "Most common review of my jokes",
+      "promptAEn": "\"Uncle, that pun is ancient!\"—yet you still cracked a smile!",
+      "avatarStyle": {
+        "bg": [
+          "#E2ECF0",
+          "#C4D6DE"
+        ],
+        "scene": "arctic",
+        "accessory": "yeti",
+        "cheeks": "#F2BEB4"
+      },
+      "greeting": [
+        "哈哈哈，遠道而來辛苦了！進山屋烤烤火吧！",
+        "大叔先奉上一則陳年老派冷笑話："
+      ],
+      "greetingEn": [
+        "Ho ho, welcome inside the mountain cabin! Warm up by the fire!",
+        "Let Uncle Yeti serve a vintage classic dad joke:"
+      ],
+      "stickerReplies": {
+        "laugh": "哈哈哈哈！老派笑話還是最對味吧！",
+        "freeze": "別抖別抖，大叔借你一條毛絨大圍巾！",
+        "eyeroll": "唉呀年輕人就是不懂古典諧音的美！",
+        "clap": "謝謝鼓掌，大叔再泡一壺熱麥茶給你！",
+        "shock": "沒想到吧，薑還是老的冷！",
+        "tea": "喝茶喝茶，剛剛好配丸子！",
+        "perfect": "滿分！大叔開心到屋頂積雪都震下來了！",
+        "hug": "來個毛茸茸大抱抱，所有煩惱都壓扁！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Haha! Vintage dad jokes never go out of style!",
+        "freeze": "Here, wrap yourself in my giant wool scarf!",
+        "eyeroll": "Kids these days don’t appreciate antique wordplay!",
+        "clap": "Thank you! Pouring you a fresh mug of barley tea!",
+        "shock": "Didn’t see that twist coming, did ya?",
+        "tea": "Warm tea and dumplings—a cabin classic!",
+        "perfect": "10/10! You just shook the snow off my roof!",
+        "hug": "Giant fluffy Yeti hug—squishing all your stress away!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼高麗菜從來不跟別人計較？",
+          "hint": "剝開一層又一層，它很「大心」…",
+          "opts": [
+            "因為很甜",
+            "因為它「包」容力超強",
+            "因為是圓的"
+          ],
+          "ans": 1,
+          "a": "因為它一層包一層，「包」容力滿分（高麗菜＝包心菜）！"
+        },
+        {
+          "q": "哪一種動物最喜歡問「你吃飽了沒」？",
+          "hint": "英文綿羊的叫聲或中文諧音…",
+          "opts": [
+            "長頸鹿",
+            "阿嬤養的橘貓（永遠覺得你太瘦）",
+            "青蛙"
+          ],
+          "ans": 1,
+          "a": "阿嬤家那隻橘貓——連牠都在擔心你今天有沒有吃飽！"
+        },
+        {
+          "q": "為什麼剪刀石頭布裡，「布」永遠不會感冒？",
+          "hint": "布可以拿來蓋著…",
+          "opts": [
+            "它有包覆感",
+            "因為它總是「包」緊緊不著涼",
+            "石頭擋風"
+          ],
+          "ans": 1,
+          "a": "因為它最懂得把自己「包」暖暖，還會順手包住石頭！"
+        },
+        {
+          "q": "哪一個職業的人最容易忘記帶傘？",
+          "hint": "「撐」不住…不對，是整天說「沒關係」的人",
+          "opts": [
+            "氣象主播",
+            "賣傘的老闆（全部賣光了）",
+            "麵包師"
+          ],
+          "ans": 1,
+          "a": "生意太好的賣傘老闆——下雨前最後一把剛好讓給了路人！"
+        },
+        {
+          "q": "為什麼登山杖永遠不會迷路？",
+          "hint": "它最擅長「指路」與「撐住」…",
+          "opts": [
+            "裝了 GPS",
+            "因為它每一步都腳踏「實」地",
+            "它認識雪怪"
+          ],
+          "ans": 1,
+          "a": "因為它一步一腳印，每次累的時候都穩穩「撐」住你！"
+        },
+        {
+          "q": "【私藏神梗】雪怪大叔為什麼永遠不會缺席你的邀請？",
+          "hint": "「Yeti」聽起來像「Ready」喔！",
+          "opts": [
+            "跑得快",
+            "因為我隨時都「Yeti（Ready）」好陪你！",
+            "住在隔壁"
+          ],
+          "ans": 1,
+          "a": "因為只要你喊一聲，大叔隨時都「Yeti（Ready）」好端熱茶等你！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "What do you call a bear with no teeth?",
+          "hint": "A chewy candy!",
+          "opts": [
+            "A soft bear",
+            "A gummy bear",
+            "A soup bear"
+          ],
+          "ans": 1,
+          "a": "A gummy bear!"
+        },
+        {
+          "q": "Why don’t mountains ever get cold in winter?",
+          "hint": "Check what sits on their summit!",
+          "opts": [
+            "Thick rock",
+            "They wear snowcaps",
+            "Warm caves"
+          ],
+          "ans": 1,
+          "a": "Because they always wear cozy snowcaps!"
+        },
+        {
+          "q": "What did the snowman say to the picky customer?",
+          "hint": "Think about carrot noses!",
+          "opts": [
+            "Chill out",
+            "Do you smell carrots?",
+            "Have an ice day"
+          ],
+          "ans": 1,
+          "a": "He smiled and asked: \"Do you smell carrots, or is it just me?\""
+        },
+        {
+          "q": "Why did the bicycle fall over outside my cabin?",
+          "hint": "Count its tires...",
+          "opts": [
+            "Slippery snow",
+            "It was two-tired",
+            "No kickstand"
+          ],
+          "ans": 1,
+          "a": "Because it was two-tired—just like you after a long week!"
+        },
+        {
+          "q": "What do you call a fake noodle in cabin soup?",
+          "hint": "Im-pasta!",
+          "opts": [
+            "A trick udon",
+            "An impasta",
+            "A snow-dle"
+          ],
+          "ans": 1,
+          "a": "An impasta!"
+        },
+        {
+          "q": "[Secret Gem] Why is Uncle Yeti always available when you need a smile?",
+          "hint": "Say \"Yeti\" like \"Ready\"!",
+          "opts": [
+            "Fast hiker",
+            "Because I am always Yeti (ready) for you",
+            "Free Wi-Fi"
+          ],
+          "ans": 1,
+          "a": "Because whenever you knock, Uncle Yeti is always Yeti (ready) with warm tea!",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "boba_ice",
+      "category": "cold_pun",
+      "age": 22,
+      "distance": "0.3 km",
+      "matchPct": 99,
+      "name": "去冰珍奶糰",
+      "nameEn": "Less-Ice Boba",
+      "role": "手搖飲攤 · 台灣味飲料諧音",
+      "roleEn": "Boba Tea Bar · Sweet Drink Wordplay",
+      "status": "微糖去冰搖杯中，珍珠剛出爐",
+      "statusEn": "Shaking half-sweet boba fresh off the stove",
+      "color": "#B07D52",
+      "soft": "rgba(176,125,82,0.16)",
+      "wp": "wp-ice",
+      "pitch": 440,
+      "fx": "frost",
+      "favSnack": "soda",
+      "dislikeSnack": "matcha_jelly",
+      "tags": [
+        "微糖微冰",
+        "手搖諧音",
+        "QQ珍珠"
+      ],
+      "tagsEn": [
+        "Half-Sweet",
+        "Boba Puns",
+        "Chewy Pearls"
+      ],
+      "promptQ": "關於我的小秘密",
+      "promptA": "雖然叫去冰，但講起冷笑話還是會自動幫你加兩顆小碎冰！",
+      "promptQEn": "Secret fact about me",
+      "promptAEn": "Even when you order no-ice, my jokes still add two crunchy ice cubes!",
+      "avatarStyle": {
+        "bg": [
+          "#F8EBDA",
+          "#E9D2B3"
+        ],
+        "scene": "cafe",
+        "accessory": "boba",
+        "cheeks": "#F3B7A8"
+      },
+      "greeting": [
+        "你好！今天點微糖去冰，還是全糖加雙倍笑點？",
+        "先搖一杯招牌諧音珍奶給你試喝："
+      ],
+      "greetingEn": [
+        "Hey! Half-sweet boba today, or extra pearls with double puns?",
+        "Shaking up our signature tea-bar wordplay right now:"
+      ],
+      "stickerReplies": {
+        "laugh": "耶！比加珍珠還讓人開心！",
+        "freeze": "哎呀不小心多加了一杓碎冰，快搓搓手！",
+        "eyeroll": "不要翻白眼啦，多送你一匙免費珍珠！",
+        "clap": "搖杯搖得更起勁了！沙沙沙！",
+        "shock": "是不是甜到心坎又冷到指尖？",
+        "tea": "喝茶同好握手！",
+        "perfect": "五星好評！下次幫你蓋集點卡兩格！",
+        "hug": "抱抱～給你剛煮好溫熱黑糖珍珠的溫度！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Yay! Sweeter than extra brown-sugar pearls!",
+        "freeze": "Oops, tossed in an extra scoop of crushed ice!",
+        "eyeroll": "Hey no eye-rolls—I will add free boba pearls!",
+        "clap": "Shaking the cup even faster now! Shaka-shaka!",
+        "shock": "Sweet to the heart, chilly to the tips?",
+        "tea": "Fellow tea lover high-five!",
+        "perfect": "5-star review! Stamping two loyalty dots for you!",
+        "hug": "Warm brown-sugar hug straight from the kettle!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼珍珠奶茶從來不遲到？",
+          "hint": "它都很「珍」惜什麼？",
+          "opts": [
+            "騎車很快",
+            "因為它很「珍」惜時間",
+            "怕冰塊融化"
+          ],
+          "ans": 1,
+          "a": "因為它非常「珍」惜和你相聚的每一分鐘！"
+        },
+        {
+          "q": "紅茶跟綠茶賽跑，誰會贏？",
+          "hint": "「紅」茶還是「綠」燈？",
+          "opts": [
+            "紅茶",
+            "綠茶，因為「綠」燈行、「紅」燈停",
+            "烏龍茶"
+          ],
+          "ans": 1,
+          "a": "綠茶獲勝！因為綠燈通行，紅茶看到紅燈就乖乖停下來了！"
+        },
+        {
+          "q": "為什麼吸管永遠看起來很冷靜？",
+          "hint": "它每天都在練習深「吸」氣…",
+          "opts": [
+            "材質是塑膠",
+            "因為它每天都在做深「吸」呼練習",
+            "泡在冰水裡"
+          ],
+          "ans": 1,
+          "a": "因為它隨時都在陪你深深「吸」一口氣！"
+        },
+        {
+          "q": "哪一種茶最容易不小心搞砸事情？",
+          "hint": "聽起來像「擺烏龍」…",
+          "opts": [
+            "四季春",
+            "烏龍茶（老是擺烏龍）",
+            "伯爵茶"
+          ],
+          "ans": 1,
+          "a": "烏龍茶——不過偶爾擺個小烏龍，人生也更有趣嘛！"
+        },
+        {
+          "q": "為什麼布丁每次進奶茶裡都很開心？",
+          "hint": "因為它掉進「溫柔鄉」…不，跟「滑」有關！",
+          "opts": [
+            "游泳池很大",
+            "因為它最愛跟珍珠玩溜「滑」梯",
+            "黑糖很甜"
+          ],
+          "ans": 1,
+          "a": "因為它在杯子裡每天都在跟珍珠玩超 Q 溜滑梯！"
+        },
+        {
+          "q": "【私藏神梗】今天喝飲料為什麼不用算熱量？",
+          "hint": "笑一笑也是超棒的運動！",
+          "opts": [
+            "無糖",
+            "因為你剛剛笑了一下，心情輕盈到抵銷了",
+            "冰塊零卡"
+          ],
+          "ans": 1,
+          "a": "因為開心喝下的那一口，全都被大腦直接轉成療癒多巴胺了！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Why did the green tea beat the red tea in a race?",
+          "hint": "Think of traffic lights!",
+          "opts": [
+            "More caffeine",
+            "Green means go and red means stop",
+            "Shorter cup"
+          ],
+          "ans": 1,
+          "a": "Because green means go and red had to stop at the light!"
+        },
+        {
+          "q": "What kind of tea takes the longest to steep?",
+          "hint": "Wait for it... oolong!",
+          "opts": [
+            "Earl Grey",
+            "Oooo-long tea",
+            "Matcha"
+          ],
+          "ans": 1,
+          "a": "Ooo-long tea! (Worth every second though!)"
+        },
+        {
+          "q": "Why are boba pearls always invited to parties?",
+          "hint": "They have great... qualities!",
+          "opts": [
+            "They bounce",
+            "They are sweet and well-rounded",
+            "Free straws"
+          ],
+          "ans": 1,
+          "a": "Because they are sweet, chewy, and super well-rounded!"
+        },
+        {
+          "q": "What did the tea bag say when life got too hot?",
+          "hint": "Stay calm in hot water!",
+          "opts": [
+            "Too spicy",
+            "I am just steeping into my best self",
+            "Need ice"
+          ],
+          "ans": 1,
+          "a": "\"Even in hot water, I am just steeping into something comforting!\""
+        },
+        {
+          "q": "Why did the straw ace its mindfulness class?",
+          "hint": "What does a straw do best?",
+          "opts": [
+            "Stands tall",
+            "Master of taking slow deep sips and breaths",
+            "Zero knots"
+          ],
+          "ans": 1,
+          "a": "Because it is an absolute master of slow, steady inhales!"
+        },
+        {
+          "q": "[Secret Gem] Why do boba calories vanish when you share a laugh?",
+          "hint": "Tea-house science!",
+          "opts": [
+            "No sugar",
+            "Laughter turns every pearl into pure serotonin",
+            "Ice melts it"
+          ],
+          "ans": 1,
+          "a": "Certified tea-stand physics: every chuckle converts pearls straight into pure serotonin!",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "mint_cat",
+      "category": "cold_pun",
+      "age": 25,
+      "distance": "0.7 km",
+      "matchPct": 96,
+      "name": "薄荷冰貓",
+      "nameEn": "Minty Cat",
+      "role": "陽台乘涼派 · 清爽冷幽默",
+      "roleEn": "Balcony Breeze · Crisp Dry Wit",
+      "status": "正在啃貓薄荷葉順便想冷梗",
+      "statusEn": "Nibbling mint leaves & crafting dry puns",
+      "color": "#5F937C",
+      "soft": "rgba(95,147,124,0.16)",
+      "wp": "wp-ice",
+      "pitch": 485,
+      "fx": "frost",
+      "favSnack": "pancake",
+      "dislikeSnack": "daifuku",
+      "tags": [
+        "高冷貓系",
+        "薄荷微風",
+        "冷面笑匠"
+      ],
+      "tagsEn": [
+        "Deadpan Cat",
+        "Mint Breeze",
+        "Dry Humor"
+      ],
+      "promptQ": "我的理想相處模式",
+      "promptA": "各自窩在沙發兩端，偶爾互相丟一則一秒懂的冷笑話。",
+      "promptQEn": "My favorite hangout vibe",
+      "promptAEn": "Curled on opposite ends of the couch trading deadpan one-liners.",
+      "avatarStyle": {
+        "bg": [
+          "#E1F3EC",
+          "#C2E3D7"
+        ],
+        "scene": "garden",
+        "accessory": "mintcat",
+        "cheeks": "#F7C2C7"
+      },
+      "greeting": [
+        "喵。你來了喔？（假裝不經意揮尾巴）",
+        "聽完這則再決定要不要幫我梳毛："
+      ],
+      "greetingEn": [
+        "Meow. Oh, you are here? (casually flicks tail)",
+        "Hear this one before deciding if I earned chin scratches:"
+      ],
+      "stickerReplies": {
+        "laugh": "哼，被本喵逗笑了吧？（偷偷呼嚕）",
+        "freeze": "清涼薄荷味，剛好醒醒腦。",
+        "eyeroll": "白眼翻完記得摸摸我的下巴喔。",
+        "clap": "拍手聲不錯，再拍兩下我就不傲嬌了。",
+        "shock": "本喵就是這麼出其不意。",
+        "tea": "茶香配薄荷，今晚氣氛一百分。",
+        "perfect": "滿分？那今晚借你靠著尾巴睡。",
+        "hug": "呼嚕呼嚕……只准抱三分鐘（其實可以很久）。"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Hmph, knew I could make you laugh. (secret purr)",
+        "freeze": "Crisp peppermint air—refreshes the brain!",
+        "eyeroll": "Once your eyes unroll, chin scratches please.",
+        "clap": "Nice applause. Two more claps and I drop the cool act.",
+        "shock": "Never let them predict a cat’s punchline.",
+        "tea": "Tea plus mint leaves—immaculate cozy vibe.",
+        "perfect": "10/10? Alright, you can borrow my fluffy tail as a pillow.",
+        "hug": "Purrrr… three minutes max. (Okay, stay as long as you want.)"
+      },
+      "jokes": [
+        {
+          "q": "為什麼貓咪最愛看字典？",
+          "hint": "英文「cat」常藏在單字開頭喔！",
+          "opts": [
+            "字體好看",
+            "因為裡面一堆「Cat」開頭的厲害單字（Catch/Catwalk）",
+            "可以當枕頭"
+          ],
+          "ans": 1,
+          "a": "因為走秀叫 Catwalk、番茄醬叫 Catsup，全宇宙都以貓為中心！"
+        },
+        {
+          "q": "貓咪最喜歡哪種天氣預報？",
+          "hint": "英文「Purr-fect」！",
+          "opts": [
+            "大晴天",
+            "呼嚕完美（Purr-fect）微風天",
+            "下雨天"
+          ],
+          "ans": 1,
+          "a": "永遠都是 Purr-fect（呼嚕完美）的午睡好天氣！"
+        },
+        {
+          "q": "為什麼貓咪從來不玩撲克牌？",
+          "hint": "因為牠們怕遇到「Cheetah（獵豹／作弊者）」！",
+          "opts": [
+            "牌拿不穩",
+            "因為叢林裡太多 Cheetah（作弊者）",
+            "容易睡著"
+          ],
+          "ans": 1,
+          "a": "因為牌桌上太多 Cheetah（聽起來像 Cheater 作弊者）了！"
+        },
+        {
+          "q": "一隻貓咪踩過鋼琴鍵盤，牠彈出了什麼曲風？",
+          "hint": "喵（Meow）＋音樂（Music）…",
+          "opts": [
+            "搖滾樂",
+            "Meow-sic（喵式即興爵士）",
+            "進行曲"
+          ],
+          "ans": 1,
+          "a": "獨一無二的 Meow-sic（喵式即興爵士）！"
+        },
+        {
+          "q": "為什麼薄荷葉跟貓咪永遠是最好的朋友？",
+          "hint": "薄荷（Mint）聽起來像「命中注定 Meant」！",
+          "opts": [
+            "顏色很配",
+            "因為牠們是 Mint to be（命中注定）",
+            "都很香"
+          ],
+          "ans": 1,
+          "a": "因為牠們天生就是 Mint to be（Meant to be 命中注定）！"
+        },
+        {
+          "q": "【私藏神梗】為什麼高冷的薄荷貓，看到你走近耳朵會悄悄往前轉？",
+          "hint": "貓咪肢體語言的秘密！",
+          "opts": [
+            "聽到罐頭聲",
+            "因為你是我最想認真聽說話的人",
+            "風吹過去"
+          ],
+          "ans": 1,
+          "a": "表面裝淡定，其實耳朵雷達早就 100% 鎖定你了——你說的每句話我都想聽。",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Why are peppermint leaves and cats soulmates?",
+          "hint": "Say \"Mint to be\" out loud!",
+          "opts": [
+            "Matching colors",
+            "They were mint to be",
+            "Both love sun"
+          ],
+          "ans": 1,
+          "a": "Because they were literally mint to be!"
+        },
+        {
+          "q": "Why don’t cats play poker in the jungle?",
+          "hint": "A fast spotted cat sounds like \"cheater\"...",
+          "opts": [
+            "No thumbs",
+            "Too many cheetahs",
+            "Napping mid-hand"
+          ],
+          "ans": 1,
+          "a": "Too many cheetahs at the table!"
+        },
+        {
+          "q": "What is a cat’s favorite color of light?",
+          "hint": "Purr-ple!",
+          "opts": [
+            "Green",
+            "Purr-ple",
+            "Gold"
+          ],
+          "ans": 1,
+          "a": "Purr-ple, of course!"
+        },
+        {
+          "q": "What happened when the cat walked across the piano?",
+          "hint": "Meow + music!",
+          "opts": [
+            "Broke a key",
+            "Composed pure meow-sic",
+            "Scared a mouse"
+          ],
+          "ans": 1,
+          "a": "It composed an instant masterpiece of meow-sic!"
+        },
+        {
+          "q": "How does a cat end a chilly argument?",
+          "hint": "Paws and reflect...",
+          "opts": [
+            "Walks away",
+            "Calls for a quick paws",
+            "Hisses"
+          ],
+          "ans": 1,
+          "a": "It raises a velvet paw and calls for a gentle paws!"
+        },
+        {
+          "q": "[Secret Gem] Why do Minty Cat’s ears tilt forward whenever you drop by?",
+          "hint": "Real feline affection sign!",
+          "opts": [
+            "Heard treats",
+            "You are my favorite human to listen to",
+            "Windy balcony"
+          ],
+          "ans": 1,
+          "a": "Acting cool on the outside, yet my ear radar is 100% tuned to you—glad you came by.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "fridge_ghost",
+      "category": "cold_pun",
+      "age": 26,
+      "distance": "0.1 km",
+      "matchPct": 98,
+      "name": "冰箱精靈",
+      "nameEn": "Fridge Sprite",
+      "role": "廚房 4°C 住戶 · 食材雙關王",
+      "roleEn": "4°C Kitchen Sprite · Food Puns",
+      "status": "正在確認關門後小燈有沒有熄掉",
+      "statusEn": "Checking if the fridge light really turns off",
+      "color": "#6C8EA4",
+      "soft": "rgba(108,142,164,0.16)",
+      "wp": "wp-ice",
+      "pitch": 460,
+      "fx": "frost",
+      "favSnack": "pancake",
+      "dislikeSnack": "hot_tea",
+      "tags": [
+        "廚房雙關",
+        "宵夜守門員",
+        "自帶冷光"
+      ],
+      "tagsEn": [
+        "Food Wordplay",
+        "Snack Guardian",
+        "Cool Glow"
+      ],
+      "promptQ": "半夜打開冰箱會看到我嗎",
+      "promptA": "會！我會遞給你一瓶冰牛奶，順便附贈一則蔬果冷笑話。",
+      "promptQEn": "Will I spot you at midnight?",
+      "promptAEn": "Yep! Handing you chilled milk plus one crispy veggie pun.",
+      "avatarStyle": {
+        "bg": [
+          "#E4F0F7",
+          "#C9E0EE"
+        ],
+        "scene": "cafe",
+        "accessory": "fridge",
+        "cheeks": "#F7C9C4"
+      },
+      "greeting": [
+        "喀嚓！冰箱門一開，小燈亮起，我也準時上線啦！",
+        "今晚的食材冷梗新鮮上架："
+      ],
+      "greetingEn": [
+        "Click! The fridge light flickered on and I clocked right in!",
+        "Freshly chilled kitchen wordplay coming off the top shelf:"
+      ],
+      "stickerReplies": {
+        "laugh": "叮咚！笑聲比開門提示音還清脆！",
+        "freeze": "4°C 恆溫保鮮，笑點不會壞掉喔！",
+        "eyeroll": "哎呀別關門嘛，再聽一個菜市場梗！",
+        "clap": "蔬果們在保鮮室一起幫你鼓掌！",
+        "shock": "嚇一跳對吧？比半夜偷吃布丁被發現還刺激！",
+        "tea": "熱茶先放外面吹涼才能進冰箱喔！",
+        "perfect": "滿分！貼一張磁鐵貼在冰箱門上！",
+        "hug": "給你一個微涼又安心的抱抱！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Ding! Brighter than the fridge door chime!",
+        "freeze": "Kept crisp at 4°C for peak freshness!",
+        "eyeroll": "Wait don’t close the door yet—one more veggie pun!",
+        "clap": "All the carrots in the crisper are clapping!",
+        "shock": "More surprising than finding the last pudding cup!",
+        "tea": "Let that hot tea cool on the counter first!",
+        "perfect": "10/10! Pinning that with a fruit magnet on the door!",
+        "hug": "Sending a cool, crisp, comforting hug!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼蛋捲從來不生氣？",
+          "hint": "它的名字聽起來像「淡定」…",
+          "opts": [
+            "太酥脆",
+            "因為它總是保持「蛋」定",
+            "捲起來睡覺"
+          ],
+          "ans": 1,
+          "a": "因為無論外面多忙亂，它都穩穩保持「蛋」定！"
+        },
+        {
+          "q": "蕃茄家族一起去散步，小蕃茄走太慢，蕃茄爸爸回頭喊了什麼？",
+          "hint": "英文「追上來 Catch up」＝Ketchup！",
+          "opts": [
+            "跑快點",
+            "Ketchup（快跟上／番茄醬）！",
+            "小心車子"
+          ],
+          "ans": 1,
+          "a": "爸爸回頭笑著喊：「Ketchup（Catch up，快跟上喔）！」"
+        },
+        {
+          "q": "為什麼吐司跟奶油是最佳情侶？",
+          "hint": "奶油（Butter）聽起來像「Better」…",
+          "opts": [
+            "都是黃色",
+            "因為在一起就變「Butter（Better）」更好了",
+            "放在同一格"
+          ],
+          "ans": 1,
+          "a": "因為有你在身邊，一切都變 Butter（Better）了！"
+        },
+        {
+          "q": "哪一種菇類最受大家歡迎？",
+          "hint": "英文「有趣的傢伙 Fun guy」＝Fungi！",
+          "opts": [
+            "金針菇",
+            "香菇，因為它天生是個 Fungi（Fun guy）",
+            "木耳"
+          ],
+          "ans": 1,
+          "a": "所有的菇類都是超討喜的 Fungi（Fun guy 有趣夥伴）！"
+        },
+        {
+          "q": "為什麼冰箱裡的檸檬永遠不會迷路？",
+          "hint": "檸檬汁（Lemon-aid）隨時提供協助！",
+          "opts": [
+            "太亮眼",
+            "因為大家需要時它都能提供 Lemon-aid（幫助）",
+            "待在門邊"
+          ],
+          "ans": 1,
+          "a": "因為它隨時樂於助人，大家都愛它的 Lemon-aid！"
+        },
+        {
+          "q": "【私藏神梗】半夜打開冰箱卻什麼都不想拿，其實你在找什麼？",
+          "hint": "冰箱精靈的溫柔解答…",
+          "opts": [
+            "布丁",
+            "一點點微涼的光，和一個暫停思考的五秒鐘",
+            "冰水"
+          ],
+          "ans": 1,
+          "a": "其實是在找那道溫柔亮起的小黃光，讓緊繃一整天的腦袋喘一口氣——下次開門我也會在喔。",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "What did Papa Tomato say when Baby Tomato lagged behind on their walk?",
+          "hint": "A famous red condiment!",
+          "opts": [
+            "Hurry up",
+            "Ketchup!",
+            "Roll faster"
+          ],
+          "ans": 1,
+          "a": "\"Ketchup!\" (Catch up, little one!)"
+        },
+        {
+          "q": "Why is the mushroom always invited to every dinner party?",
+          "hint": "Say \"fungi\" slowly!",
+          "opts": [
+            "Great hat",
+            "He is a real fungi (fun guy)",
+            "Brings soup"
+          ],
+          "ans": 1,
+          "a": "Because he is such a fungi (fun guy)!"
+        },
+        {
+          "q": "Why did the peanut butter smile at the toast?",
+          "hint": "Butter sounds like...",
+          "opts": [
+            "Warm toaster",
+            "Everything is butter together",
+            "Nice crust"
+          ],
+          "ans": 1,
+          "a": "\"Everything in life is butter when we stick together!\""
+        },
+        {
+          "q": "What do you give a tired lemon?",
+          "hint": "A sweet summer drink!",
+          "opts": [
+            "A blanket",
+            "Lemon-aid",
+            "More sugar"
+          ],
+          "ans": 1,
+          "a": "A soothing glass of lemon-aid!"
+        },
+        {
+          "q": "Why did the egg refuse to tell a wild rumor?",
+          "hint": "Eggs crack easily!",
+          "opts": [
+            "Too shy",
+            "It might crack up",
+            "Still boiling"
+          ],
+          "ans": 1,
+          "a": "It was afraid it would crack up halfway through!"
+        },
+        {
+          "q": "[Secret Gem] Why do we open the fridge at midnight even when not hungry?",
+          "hint": "Fridge Sprite’s tender theory...",
+          "opts": [
+            "Checking cheese",
+            "For a soft glow and a 5-second pause from the day",
+            "Forgot why"
+          ],
+          "ans": 1,
+          "a": "Sometimes we just want that gentle warm light and a five-second pause—I will always leave the light on for you.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "snowman_chef",
+      "category": "cold_pun",
+      "age": 31,
+      "distance": "1.4 km",
+      "matchPct": 94,
+      "name": "雪人主廚",
+      "nameEn": "Chef Flurry",
+      "role": "義式雪酪餐館 · 甜點冷雙關",
+      "roleEn": "Gelato Bistro · Sweet Frosty Puns",
+      "status": "戴著高高廚師帽試吃香草雪酪",
+      "statusEn": "Taste-testing vanilla gelato in a tall chef hat",
+      "color": "#738F9E",
+      "soft": "rgba(115,143,158,0.16)",
+      "wp": "wp-ice",
+      "pitch": 350,
+      "fx": "frost",
+      "favSnack": "daifuku",
+      "dislikeSnack": "hot_tea",
+      "tags": [
+        "雪酪主廚",
+        "高筒廚師帽",
+        "甜點雙關"
+      ],
+      "tagsEn": [
+        "Gelato Chef",
+        "Tall Toque",
+        "Dessert Puns"
+      ],
+      "promptQ": "我最拿手的療癒料理",
+      "promptA": "零卡路里的開心果雪酪，淋上一匙剛出爐的諧音糖漿！",
+      "promptQEn": "My signature comfort dish",
+      "promptAEn": "Pistachio gelato drizzled with freshly whisked pun syrup!",
+      "avatarStyle": {
+        "bg": [
+          "#EBF3F7",
+          "#D3E3EC"
+        ],
+        "scene": "cafe",
+        "accessory": "chef",
+        "cheeks": "#F5C1B5"
+      },
+      "greeting": [
+        "Bonjour！歡迎來到不會融化的雪酪小餐館！",
+        "主廚推薦今日第一道開胃冷笑話："
+      ],
+      "greetingEn": [
+        "Bonjour! Welcome to the Never-Melting Gelato Bistro!",
+        "Chef’s first appetizer pun coming out of the kitchen:"
+      ],
+      "stickerReplies": {
+        "laugh": "Bravo！客人的笑容是主廚最高榮譽！",
+        "freeze": "溫度剛好零下兩度，口感最綿密！",
+        "eyeroll": "哎呀這道菜太冷了嗎？馬上加一點笑聲回溫！",
+        "clap": "謝謝米其林等級的掌聲！",
+        "shock": "主廚的隱藏調味果然驚艷全場！",
+        "tea": "小心熱茶！我的鬍蘿蔔鼻子快出汗啦！",
+        "perfect": "米其林三星滿分！乾杯！",
+        "hug": "送上剛打發好的雲朵鮮奶油抱抱！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Bravo! A guest’s smile is a chef’s finest Michelin star!",
+        "freeze": "Chilled to perfection—smooth as sorbet!",
+        "eyeroll": "Too frosty? Let me plate a warmer joke next!",
+        "clap": "Standing ovation in the kitchen—merci!",
+        "shock": "My secret pun seasoning always surprises!",
+        "tea": "Whoa, careful with that hot tea—my carrot nose is sweating!",
+        "perfect": "Three Michelin stars! Cheers!",
+        "hug": "Sending a freshly whipped cloud-cream hug!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼冰淇淋最受小鎮居民歡迎？",
+          "hint": "它總是帶來「甜蜜」與「酷」…",
+          "opts": [
+            "口味很多",
+            "因為它又甜又超 Cool（酷）",
+            "甜筒很脆"
+          ],
+          "ans": 1,
+          "a": "因為它個性又甜又超 Cool，誰靠過來心情都會變好！"
+        },
+        {
+          "q": "麵包師傅為什麼總是很溫柔？",
+          "hint": "英文麵糰 Dough / 需要 Knead（Need）的雙關！",
+          "opts": [
+            "每天早起",
+            "因為他每天都在用心「揉（Knead / Need）」出溫暖",
+            "烤箱很暖"
+          ],
+          "ans": 1,
+          "a": "因為他懂：每個人偶爾都「Knead（Need）」被溫柔對待！"
+        },
+        {
+          "q": "為什麼鬆餅永遠不會跟別人記仇？",
+          "hint": "淋上楓糖就「融化」了…",
+          "opts": [
+            "臉圓圓的",
+            "因為一點甜意就能讓它整片「融化」",
+            "疊太高忘記了"
+          ],
+          "ans": 1,
+          "a": "只要一點點糖漿般的善意，它就會軟綿綿笑出來！"
+        },
+        {
+          "q": "哪一種甜點最會寫詩？",
+          "hint": "「派（Pie）」聽起來像詩派…不，是「詩意（Sweet）」！",
+          "opts": [
+            "提拉米蘇",
+            "泡芙，因為它滿肚子都是「雲朵靈感」",
+            "布朗尼"
+          ],
+          "ans": 1,
+          "a": "手工泡芙——輕輕咬開，裡面全都是軟綿綿的雲朵靈感！"
+        },
+        {
+          "q": "為什麼草莓蛋糕上的草莓總是站最高？",
+          "hint": "因為它負責當「甜美領隊」…",
+          "opts": [
+            "怕被壓扁",
+            "因為它要在最高處替你加油打氣",
+            "奶油太滑"
+          ],
+          "ans": 1,
+          "a": "因為它是整顆蛋糕的啦啦隊長，負責祝你今天甜甜蜜蜜！"
+        },
+        {
+          "q": "【私藏神梗】雪人主廚為什麼從來不擔心自己融化？",
+          "hint": "浪漫主廚哲學！",
+          "opts": [
+            "冷氣開很強",
+            "因為能陪你笑出聲，就算融化也變成甜甜的糖水",
+            "穿隔熱衣"
+          ],
+          "ans": 1,
+          "a": "因為只要你嘴角揚起來，這間小雪酪店就永遠保持最舒服的春天微風！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Why are bakers the kindest people in town?",
+          "hint": "Knead sounds like need!",
+          "opts": [
+            "Early risers",
+            "They know everyone kneads a little warmth",
+            "Sweet ovens"
+          ],
+          "ans": 1,
+          "a": "Because they know we all knead (need) a little gentleness!"
+        },
+        {
+          "q": "What did the scoop of vanilla say to the waffle cone?",
+          "hint": "A sweet compliment!",
+          "opts": [
+            "Hold tight",
+            "You really hold me together",
+            "Nice grid"
+          ],
+          "ans": 1,
+          "a": "\"Thanks for always holding me together when I melt a little!\""
+        },
+        {
+          "q": "Why did the cookie go to the cozy clinic?",
+          "hint": "It felt crumby!",
+          "opts": [
+            "Too crunchy",
+            "It was feeling a little crumby",
+            "Lost a chip"
+          ],
+          "ans": 1,
+          "a": "Because it was feeling a little crumby—so we gave it warm milk!"
+        },
+        {
+          "q": "What is a snowman chef’s favorite morning cereal?",
+          "hint": "Frosted...",
+          "opts": [
+            "Oatmeal",
+            "Frosted Flakes",
+            "Granola"
+          ],
+          "ans": 1,
+          "a": "Frosted Flakes—served extra crunchy!"
+        },
+        {
+          "q": "Why did the muffin smile at the cupcake?",
+          "hint": "Sweet frosting!",
+          "opts": [
+            "Same tin",
+            "You really take the cake",
+            "Warm oven"
+          ],
+          "ans": 1,
+          "a": "\"Between us, you really take the cake today!\""
+        },
+        {
+          "q": "[Secret Gem] Why does Chef Flurry never fear melting?",
+          "hint": "Sweet bistro motto...",
+          "opts": [
+            "Strong freezer",
+            "Making you smile keeps the kitchen in eternal spring",
+            "Ice apron"
+          ],
+          "ans": 1,
+          "a": "Because every smile you share keeps our little bistro at the coziest breeze all year!",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "polar_librarian",
+      "category": "cold_pun",
+      "age": 29,
+      "distance": "1.8 km",
+      "matchPct": 96,
+      "name": "極光館長",
+      "nameEn": "Aurora Keeper",
+      "role": "極地書屋 · 文青書卷冷笑話",
+      "roleEn": "Aurora Library · Bookish Wordplay",
+      "status": "戴著金絲眼鏡幫冷笑話編目錄",
+      "statusEn": "Cataloging pun anthologies in gold specs",
+      "color": "#5A7F8E",
+      "soft": "rgba(90,127,142,0.16)",
+      "wp": "wp-ice",
+      "pitch": 375,
+      "fx": "frost",
+      "favSnack": "matcha_jelly",
+      "dislikeSnack": "pudding",
+      "tags": [
+        "文青冷梗",
+        "金絲眼鏡",
+        "極光書屋"
+      ],
+      "tagsEn": [
+        "Bookish Puns",
+        "Gold Glasses",
+        "Aurora Library"
+      ],
+      "promptQ": "我書架上最厚的一本書",
+      "promptA": "《三百則讓你微微嘴角失守的優雅冷笑話全集》！",
+      "promptQEn": "Thickest book on my shelf",
+      "promptAEn": "\"300 Quietly Clever Puns That Make Bookworms Snicker\"!",
+      "avatarStyle": {
+        "bg": [
+          "#E1EDF2",
+          "#C5DCE6"
+        ],
+        "scene": "study",
+        "accessory": "librarian",
+        "cheeks": "#EFC2C0"
+      },
+      "greeting": [
+        "噓～歡迎走進極光書屋，這裡唯一允許發出輕笑聲喔。",
+        "翻開今天書籤夾著的第一則書卷冷梗："
+      ],
+      "greetingEn": [
+        "Shhh~ Welcome to Aurora Library—soft giggles are encouraged here.",
+        "Opening today’s bookmarked literary pun:"
+      ],
+      "stickerReplies": {
+        "laugh": "微笑聲剛好 35 分貝，優雅又療癒！",
+        "freeze": "書屋空調恆溫，配這則剛剛好。",
+        "eyeroll": "別翻白眼嘛，這可是精裝本典藏笑話！",
+        "clap": "輕輕拍手，連書架上的書籤都在搖晃！",
+        "shock": "字裡行間藏著小反轉，對吧？",
+        "tea": "謝謝你的好茶，放在軟木杯墊上剛剛好！",
+        "perfect": "滿分評價！我幫你蓋上極光藏書章！",
+        "hug": "謝謝溫暖擁抱，比厚毛毯還讓人安心！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "A refined 35-decibel giggle—library approved!",
+        "freeze": "Crisp climate control for rare books and rare puns!",
+        "eyeroll": "No eye-rolls—that pun was hardcover edition!",
+        "clap": "Soft applause—even the bookmarks are swaying!",
+        "shock": "A tiny plot twist tucked between the lines, right?",
+        "tea": "Lovely tea—setting it neatly on a cork coaster!",
+        "perfect": "10/10! Stamping your card with the Aurora seal!",
+        "hug": "A quiet, warm hug—better than a wool reading blanket!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼圖書館的建築物總是特別高？",
+          "hint": "英文「樓層 Stories」也是「故事」喔！",
+          "opts": [
+            "書架太高",
+            "因為裡面裝滿了數不清的 Stories（故事／樓層）",
+            "視野比較好"
+          ],
+          "ans": 1,
+          "a": "因為它擁有全城最多的 Stories（故事與樓層）！"
+        },
+        {
+          "q": "鉛筆跟橡皮擦吵架後，為什麼橡皮擦先道歉？",
+          "hint": "因為橡皮擦最擅長「抹去」不愉快…",
+          "opts": [
+            "它比較軟",
+            "因為它說：「別在意，過去的錯誤我幫你擦掉」",
+            "怕變小"
+          ],
+          "ans": 1,
+          "a": "橡皮擦溫柔地說：「沒關係，犯過的小錯我們一起輕輕擦掉重來！」"
+        },
+        {
+          "q": "哪一個標點符號最適合當心理諮商師？",
+          "hint": "它代表「這裡先停頓，但故事還沒結束」…",
+          "opts": [
+            "驚嘆號",
+            "分號「；」或逗號「，」——先喘口氣，後面還有好風景",
+            "括號"
+          ],
+          "ans": 1,
+          "a": "逗號與分號——溫柔提醒你：「累了就先停頓一下，故事還長著呢！」"
+        },
+        {
+          "q": "為什麼字典裡的「冷靜」永遠不會發脾氣？",
+          "hint": "它在書頁裡很「平整」…",
+          "opts": [
+            "字數少",
+            "因為它早就把情緒「翻頁」了",
+            "有書皮保護"
+          ],
+          "ans": 1,
+          "a": "因為遇到煩心事，它都會從容地輕輕翻過這一頁！"
+        },
+        {
+          "q": "為什麼書籤永遠不會嫉妒整本書？",
+          "hint": "它最清楚自己的位置！",
+          "opts": [
+            "紙質比較厚",
+            "因為它知道自己負責守住「最精彩的那一頁」",
+            "有流蘇"
+          ],
+          "ans": 1,
+          "a": "因為它很驕傲能安靜替你守住此刻停下來休息的那一頁！"
+        },
+        {
+          "q": "【私藏神梗】極光館長為什麼不催你還書？",
+          "hint": "給步調慢一點的你…",
+          "opts": [
+            "書庫很大",
+            "因為療癒沒有到期日，你想留多久都可以",
+            "忘記日期"
+          ],
+          "ans": 1,
+          "a": "因為在平安空間書屋裡，休息和好心情永遠沒有逾期罰金！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Why is the library the tallest building in town?",
+          "hint": "Double meaning of \"stories\"!",
+          "opts": [
+            "High ceilings",
+            "It has the most stories",
+            "Big roof"
+          ],
+          "ans": 1,
+          "a": "Because it has the most stories!"
+        },
+        {
+          "q": "Why did the pencil apologize to the notebook?",
+          "hint": "Making a good point...",
+          "opts": [
+            "Smudged ink",
+            "It realized its joke had no point",
+            "Too dull"
+          ],
+          "ans": 1,
+          "a": "It broke its tip and admitted: \"Sorry, I really had no point!\""
+        },
+        {
+          "q": "What punctuation mark makes the gentlest therapist?",
+          "hint": "Pause without ending...",
+          "opts": [
+            "Exclamation",
+            "A comma—reminding you to pause and breathe",
+            "Colon"
+          ],
+          "ans": 1,
+          "a": "The humble comma—reminding you it is okay to pause before the next clause!"
+        },
+        {
+          "q": "Why did the book wear a sweater in winter?",
+          "hint": "Book jacket!",
+          "opts": [
+            "Cold shelf",
+            "It misplaced its book jacket",
+            "Drafty window"
+          ],
+          "ans": 1,
+          "a": "Because it had misplaced its cozy book jacket!"
+        },
+        {
+          "q": "Why did the bookmark feel so proud?",
+          "hint": "Holding your place!",
+          "opts": [
+            "Pretty tassel",
+            "It gets to save your place whenever you need a rest",
+            "Thick paper"
+          ],
+          "ans": 1,
+          "a": "Because its whole job is holding your place safely whenever you need a break!"
+        },
+        {
+          "q": "[Secret Gem] Why does Aurora Library never charge late fees?",
+          "hint": "Safe Space rule #1...",
+          "opts": [
+            "Broken clock",
+            "Because healing never has a due date",
+            "Free membership"
+          ],
+          "ans": 1,
+          "a": "Because rest and healing never have a due date—keep this peace as long as you need.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "clock_fox",
+      "category": "brain_teaser",
+      "age": 26,
+      "distance": "1.1 km",
+      "matchPct": 96,
+      "name": "懷錶狐狸",
+      "nameEn": "Tick-Tock Fox",
+      "role": "古董鐘錶鋪 · 機智反轉謎題",
+      "roleEn": "Clockwork Shop · Clever Logic Twists",
+      "status": "用放大鏡幫發條上油中",
+      "statusEn": "Oiling tiny brass gears with a monocle",
+      "color": "#C27D48",
+      "soft": "rgba(194,125,72,0.16)",
+      "wp": "wp-detective",
+      "pitch": 390,
+      "fx": "bulb",
+      "favSnack": "hot_tea",
+      "dislikeSnack": "soda",
+      "tags": [
+        "狐狸耳",
+        "黃銅懷錶",
+        "靈光一閃"
+      ],
+      "tagsEn": [
+        "Fox Ears",
+        "Brass Pocketwatch",
+        "Aha Moments"
+      ],
+      "promptQ": "我最愛聽到的聲音",
+      "promptA": "時鐘滴答聲，還有你猜出答案時那聲「喔——原來如此！」",
+      "promptQEn": "My favorite sound in the world",
+      "promptAEn": "Soft clockwork ticks—and your delighted \"Ohhh, THAT’S why!\"",
+      "avatarStyle": {
+        "bg": [
+          "#FBEAD6",
+          "#EED0AE"
+        ],
+        "scene": "study",
+        "accessory": "fox",
+        "cheeks": "#F3B4A4"
+      },
+      "greeting": [
+        "滴答、滴答～歡迎來到狐狸的發條謎題鋪！",
+        "上緊腦袋的小發條，接招這題："
+      ],
+      "greetingEn": [
+        "Tick-tock~ Welcome to the Clockwork Fox’s riddle shop!",
+        "Wind up your curiosity for this clever twist:"
+      ],
+      "stickerReplies": {
+        "laugh": "耳朵豎起來了！這反應超可愛！",
+        "freeze": "發條差點被你冷停啦哈哈！",
+        "eyeroll": "別急別急，下一題一定讓你眼睛發亮！",
+        "clap": "漂亮！齒輪完美咬合！",
+        "shock": "叮咚！靈感燈泡點亮了對吧！",
+        "tea": "熱茶配鐘錶鋪最愜意了！",
+        "perfect": "滿分！送你一枚幸運黃銅小齒輪！",
+        "hug": "用蓬鬆狐狸大尾巴把你暖暖圈起來！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Ears perked right up—love that laugh!",
+        "freeze": "Haha, nearly froze my mainspring!",
+        "eyeroll": "Hang tight, the next twist will light up your eyes!",
+        "clap": "Splendid! Every gear clicked into place!",
+        "shock": "Ding! Saw that lightbulb flicker on!",
+        "tea": "Warm tea in the clockshop—pure bliss!",
+        "perfect": "10/10! Gifting you a lucky brass gear!",
+        "hug": "Wrapping my fluffy fox tail around you for warmth!"
+      },
+      "jokes": [
+        {
+          "q": "什麼東西有手有臉，卻從來不會拿東西也不會微笑？",
+          "hint": "抬頭看看牆上滴答作響的它！",
+          "opts": [
+            "稻草人",
+            "時鐘（指針就是手、鐘面就是臉）",
+            "玩偶"
+          ],
+          "ans": 1,
+          "a": "時鐘——有長短針（hands）和鐘面（face），每天安靜陪你過日子！"
+        },
+        {
+          "q": "有一座沒有門也沒有窗的小白屋，但裡面藏著一顆金色太陽，是什麼？",
+          "hint": "早餐常會敲開它喔！",
+          "opts": [
+            "雪屋",
+            "一顆雞蛋（白蛋殼＋金蛋黃）",
+            "燈籠"
+          ],
+          "ans": 1,
+          "a": "一顆雞蛋！敲開白白的小屋，裡面住著一顆暖暖的金蛋黃！"
+        },
+        {
+          "q": "什麼東西越擦越濕？",
+          "hint": "剛洗完澡你會拿它來擦身體！",
+          "opts": [
+            "海綿",
+            "毛巾",
+            "窗戶"
+          ],
+          "ans": 1,
+          "a": "毛巾——它把你擦得乾爽舒服，自己卻變得濕答答！"
+        },
+        {
+          "q": "什麼東西屬於你，但別人叫它的次數比你自己還多？",
+          "hint": "大家見面都會喊它！",
+          "opts": [
+            "手機號碼",
+            "你的名字",
+            "你的外套"
+          ],
+          "ans": 1,
+          "a": "你的名字——每被溫柔喚起一次，就代表有人在想你！"
+        },
+        {
+          "q": "哪一扇門永遠推不開也拉不開，但大家都很愛？",
+          "hint": "放在心裡的或公園裡？不，是「腦門」還是「冷門」？",
+          "opts": [
+            "旋轉門",
+            "任意門（在想像裡一秒打開）",
+            "自動門"
+          ],
+          "ans": 1,
+          "a": "哆啦A夢的任意門——不用推也不用拉，心一動就到想去的地方！"
+        },
+        {
+          "q": "【私藏神梗】懷錶狐狸為什麼把店裡的時鐘都調慢 5 分鐘？",
+          "hint": "給總是趕時間的你…",
+          "opts": [
+            "電池沒電",
+            "想讓你進門後，覺得自己永遠多出 5 分鐘可以喘口氣",
+            "齒輪生鏽"
+          ],
+          "ans": 1,
+          "a": "因為世界走太快了，進了這裡，我偷偷幫你多留 5 分鐘慢慢發呆！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "What has hands and a face, yet never waves or smiles?",
+          "hint": "Listen for a gentle tick-tock...",
+          "opts": [
+            "A statue",
+            "A clock",
+            "A teapot"
+          ],
+          "ans": 1,
+          "a": "A clock—quietly keeping cozy company on the wall!"
+        },
+        {
+          "q": "What tiny white house has no doors or windows, yet hides a golden sun inside?",
+          "hint": "A breakfast classic!",
+          "opts": [
+            "An igloo",
+            "An egg",
+            "A pearl"
+          ],
+          "ans": 1,
+          "a": "An egg—tucking a warm golden yolk right inside!"
+        },
+        {
+          "q": "What gets wetter the more it dries?",
+          "hint": "Found right after a warm shower!",
+          "opts": [
+            "A cloud",
+            "A towel",
+            "A teacup"
+          ],
+          "ans": 1,
+          "a": "A fluffy towel!"
+        },
+        {
+          "q": "What belongs entirely to you, yet others use it far more than you do?",
+          "hint": "Friends say it when greeting you!",
+          "opts": [
+            "Your scarf",
+            "Your name",
+            "Your umbrella"
+          ],
+          "ans": 1,
+          "a": "Your name—and it sounds even nicer when spoken kindly!"
+        },
+        {
+          "q": "What travels around the whole world while staying cozily in one corner?",
+          "hint": "Stick it on an envelope!",
+          "opts": [
+            "A compass",
+            "A postage stamp",
+            "A map"
+          ],
+          "ans": 1,
+          "a": "A tiny postage stamp on a letter!"
+        },
+        {
+          "q": "[Secret Gem] Why does Tick-Tock Fox set every shop clock 5 minutes slow?",
+          "hint": "A gift for busy days...",
+          "opts": [
+            "Old gears",
+            "So you always feel five extra minutes to breathe",
+            "Forgot DST"
+          ],
+          "ans": 1,
+          "a": "The outside world rushes enough—here you always get five extra minutes just to exhale.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "origami_crane",
+      "category": "brain_teaser",
+      "age": 30,
+      "distance": "1.6 km",
+      "matchPct": 95,
+      "name": "摺紙鶴師",
+      "nameEn": "Origami Sensei",
+      "role": "和紙工坊 · 空間轉彎高手",
+      "roleEn": "Washi Atelier · Lateral Thinking",
+      "status": "正在用色紙摺第 999 隻微笑紙鶴",
+      "statusEn": "Folding paper crane #999 from gold washi",
+      "color": "#B8894A",
+      "soft": "rgba(184,137,74,0.16)",
+      "wp": "wp-detective",
+      "pitch": 365,
+      "fx": "bulb",
+      "favSnack": "matcha_jelly",
+      "dislikeSnack": "pancake",
+      "tags": [
+        "和紙工坊",
+        "換角度思考",
+        "沉穩雅緻"
+      ],
+      "tagsEn": [
+        "Washi Craft",
+        "New Angles",
+        "Calm Wit"
+      ],
+      "promptQ": "解不開難題時怎麼辦",
+      "promptA": "像摺紙一樣換一個邊對摺，死胡同立刻長出翅膀！",
+      "promptQEn": "When a puzzle feels stuck",
+      "promptAEn": "Fold it from a fresh angle—dead ends sprout paper wings!",
+      "avatarStyle": {
+        "bg": [
+          "#FAF2E1",
+          "#EAE0C5"
+        ],
+        "scene": "garden",
+        "accessory": "origami",
+        "cheeks": "#F1C1B8"
+      },
+      "greeting": [
+        "歡迎來到和紙工坊，挑一張喜歡的色紙坐下吧。",
+        "來試試這題需要換個角度看的急轉彎："
+      ],
+      "greetingEn": [
+        "Welcome to the Washi Atelier—pick your favorite pastel sheet.",
+        "Let’s unfold a lateral-thinking riddle together:"
+      ],
+      "stickerReplies": {
+        "laugh": "好清朗的笑聲，紙鶴都要起飛了！",
+        "freeze": "哈哈，這張色紙差點結霜了！",
+        "eyeroll": "轉個彎就想通了，給你一點靈感微風～",
+        "clap": "折痕乾淨俐落，漂亮！",
+        "shock": "想不到對吧？換個角度看世界真有趣！",
+        "tea": "抹茶香氣配和紙，最靜心了。",
+        "perfect": "滿分！折一顆金色星星送給你！",
+        "hug": "輕輕把祝福摺進你的口袋裡。"
+      },
+      "stickerRepliesEn": {
+        "laugh": "What a bright laugh—the cranes are taking flight!",
+        "freeze": "Haha, nearly frosted the washi paper!",
+        "eyeroll": "One clever crease and everything clicks!",
+        "clap": "Crisp fold—flawless deduction!",
+        "shock": "Unexpected twist, right? Fresh angles are magic!",
+        "tea": "Matcha aroma and handmade paper—pure calm.",
+        "perfect": "10/10! Folding a lucky golden star for you!",
+        "hug": "Tucking a warm paper wish right into your pocket."
+      },
+      "jokes": [
+        {
+          "q": "什麼東西破了反而更好用？",
+          "hint": "早餐煎鍋前最常聽到「叩」一聲！",
+          "opts": [
+            "存錢筒",
+            "雞蛋（或是紀錄！）",
+            "花瓶"
+          ],
+          "ans": 1,
+          "a": "雞蛋（打蛋才能做舒芙蕾），還有給自己打破舊框架的新紀錄！"
+        },
+        {
+          "q": "你走進一間漆黑木屋，手裡只有一根火柴，眼前有蠟燭、油燈和壁爐，你應該先點哪一個？",
+          "hint": "別想太複雜，看你手裡拿著什麼！",
+          "opts": [
+            "蠟燭",
+            "先點燃那根火柴",
+            "壁爐"
+          ],
+          "ans": 1,
+          "a": "當然是先點亮手裡那根火柴！有時候答案就在最靠近自己的地方！"
+        },
+        {
+          "q": "什麼東西越多，你反而越看不見？",
+          "hint": "關掉房間大燈的時候…",
+          "opts": [
+            "星星",
+            "黑暗",
+            "紙鶴"
+          ],
+          "ans": 1,
+          "a": "黑暗——幸好只要一點點小燭光，它就會立刻往後退！"
+        },
+        {
+          "q": "一本書裡，哪一頁永遠不會有字，卻大家都看過？",
+          "hint": "它擋在最外面保護書頁…",
+          "opts": [
+            "目錄",
+            "書背裡面（不，是空白扉頁，給你留喘息空間）",
+            "版權頁"
+          ],
+          "ans": 1,
+          "a": "空白扉頁！作者故意留白，就像生活偶爾也該留幾頁空白給自己。"
+        },
+        {
+          "q": "什麼字全台灣的人都會念錯？",
+          "hint": "就是那個字本身！",
+          "opts": [
+            "饕餮",
+            "「錯」字（每個人都念「錯」！）",
+            "龘"
+          ],
+          "ans": 1,
+          "a": "就是「錯」這個字本身啦！哈哈哈有沒有被繞進去？"
+        },
+        {
+          "q": "【私藏神梗】為什麼一張平平的紙，摺出折痕之後才能立起來？",
+          "hint": "工坊的溫柔比喻…",
+          "opts": [
+            "變厚了",
+            "那些彎折不是瑕疵，而是讓它長出翅膀的支撐",
+            "膠水黏住"
+          ],
+          "ans": 1,
+          "a": "生命裡的每個轉彎和折痕，原來都是在幫我們摺出一雙能飛的翅膀。",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "You enter a cozy dark cabin with one match, a candle, an oil lamp, and a fireplace. What do you light first?",
+          "hint": "Look right in your hand!",
+          "opts": [
+            "The fireplace",
+            "The match",
+            "The candle"
+          ],
+          "ans": 1,
+          "a": "The match! Sometimes the first step is already right in your hand."
+        },
+        {
+          "q": "What has to be broken before you can use it?",
+          "hint": "Think pancake batter!",
+          "opts": [
+            "A seal",
+            "An egg",
+            "A twig"
+          ],
+          "ans": 1,
+          "a": "An egg—making way for fluffy morning pancakes!"
+        },
+        {
+          "q": "What English word is always spelled incorrectly in every dictionary?",
+          "hint": "Read the question very literally!",
+          "opts": [
+            "Rhythm",
+            "\"Incorrectly\"",
+            "Queue"
+          ],
+          "ans": 1,
+          "a": "The word \"incorrectly\" itself!"
+        },
+        {
+          "q": "The more of this there is, the less you see. What is it?",
+          "hint": "When night falls...",
+          "opts": [
+            "Fog",
+            "Darkness",
+            "Paper"
+          ],
+          "ans": 1,
+          "a": "Darkness—yet even one tiny candle makes it step aside."
+        },
+        {
+          "q": "What has cities without houses, rivers without water, and forests without trees?",
+          "hint": "Folded up in a traveler’s bag!",
+          "opts": [
+            "A poem",
+            "A map",
+            "A cloud"
+          ],
+          "ans": 1,
+          "a": "A traveler’s map!"
+        },
+        {
+          "q": "[Secret Gem] Why does flat paper only stand tall after getting creased?",
+          "hint": "Washi Atelier wisdom...",
+          "opts": [
+            "Thicker edges",
+            "Those folds aren’t flaws—they are what build the wings",
+            "Hidden wire"
+          ],
+          "ans": 1,
+          "a": "Every bend and crease in our story turns out to be the structure that lets our wings lift.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "chess_knight",
+      "category": "brain_teaser",
+      "age": 25,
+      "distance": "0.8 km",
+      "matchPct": 95,
+      "name": "西洋棋糰",
+      "nameEn": "Knight Mochi",
+      "role": "棋盤茶座 · L型跳躍思維",
+      "roleEn": "Chess Tea Table · L-Shaped Leaps",
+      "status": "正在練習用日字步跳過煩惱",
+      "statusEn": "Hopping over worries in neat L-shapes",
+      "color": "#8B715B",
+      "soft": "rgba(139,113,91,0.16)",
+      "wp": "wp-detective",
+      "pitch": 340,
+      "fx": "bulb",
+      "favSnack": "daifuku",
+      "dislikeSnack": "pudding",
+      "tags": [
+        "日字跳躍",
+        "木頭棋盤",
+        "腦洞騎士"
+      ],
+      "tagsEn": [
+        "L-Shape Leap",
+        "Wood Board",
+        "Quirky Knight"
+      ],
+      "promptQ": "我的人生座右銘",
+      "promptA": "走直線卡住沒關係，像騎士一樣拐個彎跳過去就好！",
+      "promptQEn": "My life motto",
+      "promptAEn": "Blocked straight ahead? Hop sideways in an L-shape like a knight!",
+      "avatarStyle": {
+        "bg": [
+          "#F3EAE0",
+          "#DFCEBC"
+        ],
+        "scene": "study",
+        "accessory": "knight",
+        "cheeks": "#F3BFA8"
+      },
+      "greeting": [
+        "噠噠噠！棋盤騎士報到，隨時準備陪你轉個彎！",
+        "看這題能不能接住我的日字跳躍："
+      ],
+      "greetingEn": [
+        "Clop-clop! Knight Mochi reporting for playful brain teasers!",
+        "Can you catch this L-shaped logic leap?"
+      ],
+      "stickerReplies": {
+        "laugh": "將軍！直接把壞心情將死了！",
+        "freeze": "棋盤差點結冰，騎士要穿防滑鞋啦！",
+        "eyeroll": "別氣餒，拐個彎就能看到新出路！",
+        "clap": "妙手好棋！全場喝采！",
+        "shock": "哈哈沒想到我會從斜角跳出來吧！",
+        "tea": "下棋配茶最享受了！",
+        "perfect": "滿分神步！",
+        "hug": "騎士盔甲裡其實是超軟棉花糖抱抱！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Checkmate! Gloomy mood officially defeated!",
+        "freeze": "Whoa, the chessboard just turned into an ice rink!",
+        "eyeroll": "No worries—one clever sidestep opens a new path!",
+        "clap": "Brilliant move! Grandmaster applause!",
+        "shock": "Bet you didn’t expect a sideways leap!",
+        "tea": "Tea and chess—timeless afternoon peace!",
+        "perfect": "10/10 Grandmaster move!",
+        "hug": "Plot twist: underneath this knight helmet is a super squishy hug!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼騎士（馬）是棋盤上最樂觀的棋子？",
+          "hint": "牠唯一會做什麼特別動作？",
+          "opts": [
+            "跑得快",
+            "就算前面被堵死，牠也能直接「跳」過去",
+            "長得帥"
+          ],
+          "ans": 1,
+          "a": "因為別人都怕前面被擋住，只有牠會笑著「跳」過障礙！"
+        },
+        {
+          "q": "一個農夫有 17 隻羊，除了 9 隻以外全部都去散步了，牧場裡還剩幾隻？",
+          "hint": "仔細看「除了 9 隻以外」這幾個字！",
+          "opts": [
+            "8 隻",
+            "9 隻",
+            "17 隻"
+          ],
+          "ans": 1,
+          "a": "就是留在牧場裡的「9 隻」啦！文字遊戲差點騙到你對不對？"
+        },
+        {
+          "q": "什麼東西有四條腿，卻從來不走路？",
+          "hint": "我們現在正圍著它喝茶！",
+          "opts": [
+            "小貓",
+            "茶桌或椅子",
+            "小木馬"
+          ],
+          "ans": 1,
+          "a": "我們眼前這張穩穩托住茶杯和小點心的木茶桌！"
+        },
+        {
+          "q": "一年之中，哪幾個月有 28 天？",
+          "hint": "別只想到二月喔！",
+          "opts": [
+            "只有二月",
+            "每一個月（12 個月都有第 28 天！）",
+            "大月"
+          ],
+          "ans": 1,
+          "a": "全部 12 個月都有 28 天！二月只是剛好收工比較早～"
+        },
+        {
+          "q": "兩位爸爸和兩位兒子一起去喝茶，為什麼帳單上只有 3 杯茶，每個人卻都有喝到？",
+          "hint": "想想「祖孫三代」！",
+          "opts": [
+            "共喝一杯",
+            "他們是爺爺、爸爸和兒子三個人",
+            "老闆送一杯"
+          ],
+          "ans": 1,
+          "a": "爺爺、爸爸、兒子三人行——爸爸同時是爸爸也是兒子！"
+        },
+        {
+          "q": "【私藏神梗】為什麼我明明是一顆小棋子，卻敢站上這麼大的棋盤？",
+          "hint": "給覺得自己很渺小的你…",
+          "opts": [
+            "規則規定",
+            "因為每一步微小前進，都會悄悄改寫整盤局勢",
+            "喜歡風景"
+          ],
+          "ans": 1,
+          "a": "不用一開始就是國王或皇后，今天溫柔往前跨一小步，就已經夠帥氣了！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "How many months of the year have 28 days?",
+          "hint": "Don’t stop at February!",
+          "opts": [
+            "Just 1",
+            "All 12 of them",
+            "6 months"
+          ],
+          "ans": 1,
+          "a": "All 12 months have at least 28 days—February just clocks out early!"
+        },
+        {
+          "q": "A cozy pasture has 17 sheep; all but 9 wander off for a nap. How many stay?",
+          "hint": "Read \"all but 9\" carefully!",
+          "opts": [
+            "8 sheep",
+            "9 sheep",
+            "17 sheep"
+          ],
+          "ans": 1,
+          "a": "9 sheep! Classic wording sleight of hand!"
+        },
+        {
+          "q": "Two fathers and two sons sit down for tea, yet only 3 cups are ordered and everyone gets one. How?",
+          "hint": "Three generations!",
+          "opts": [
+            "They shared",
+            "Grandfather, father, and son (3 people)",
+            "Free refill"
+          ],
+          "ans": 1,
+          "a": "Grandfather, father, and son—three generations at one table!"
+        },
+        {
+          "q": "What has four sturdy legs yet never takes a single step?",
+          "hint": "Resting your tea mug on it!",
+          "opts": [
+            "A sleepy puppy",
+            "A tea table",
+            "A rocking horse"
+          ],
+          "ans": 1,
+          "a": "Our trusty wooden tea table!"
+        },
+        {
+          "q": "Why is the chess knight the happiest piece on the board?",
+          "hint": "Its signature skill!",
+          "opts": [
+            "Cool helmet",
+            "When blocked in front, it simply leaps over obstacles",
+            "Starts near corners"
+          ],
+          "ans": 1,
+          "a": "Because even when every straight lane looks blocked, it hops right over!"
+        },
+        {
+          "q": "[Secret Gem] Why does one small piece never fear a giant board?",
+          "hint": "For days you feel small...",
+          "opts": [
+            "Board rules",
+            "One gentle step can quietly brighten the whole game",
+            "Great view"
+          ],
+          "ans": 1,
+          "a": "You never have to solve the whole board at once—one small gentle move today is already heroic.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "capy_spa",
+      "category": "cozy_humor",
+      "age": 29,
+      "distance": "0.4 km",
+      "matchPct": 99,
+      "name": "柚子湯圓",
+      "nameEn": "Yuzu Capy",
+      "role": "露天溫泉 · 滿分佛系療癒",
+      "roleEn": "Hot Spring · Peak Zen Humor",
+      "status": "頭頂橘子泡湯 40°C 發呆中",
+      "statusEn": "Balancing a yuzu in a 40°C hot spring",
+      "color": "#C78A52",
+      "soft": "rgba(199,138,82,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 300,
+      "fx": "toast",
+      "favSnack": "pudding",
+      "dislikeSnack": "soda",
+      "tags": [
+        "佛系水豚",
+        "頭頂橘子",
+        "慢活大師"
+      ],
+      "tagsEn": [
+        "Zen Capybara",
+        "Head Yuzu",
+        "Slow Living"
+      ],
+      "promptQ": "遇到焦慮我第一反應",
+      "promptA": "深吸一口柚子香，然後把頭頂的橘子喬正。急事交給明天。",
+      "promptQEn": "My reaction to stress",
+      "promptAEn": "Adjust the yuzu on my head, exhale slowly, and let tomorrow wait.",
+      "avatarStyle": {
+        "bg": [
+          "#F9EEDB",
+          "#EAD7BA"
+        ],
+        "scene": "onsen",
+        "accessory": "capy",
+        "cheeks": "#F3B6A6"
+      },
+      "greeting": [
+        "咕嚕嚕～水溫剛剛好，快把腳放進來泡一下吧。",
+        "邊泡湯邊聽一則慢半拍的溫泉笑話："
+      ],
+      "greetingEn": [
+        "Blub-blub~ Water is just right. Dip your toes in and exhale.",
+        "Here is a slow-steeped hot-spring smile for you:"
+      ],
+      "stickerReplies": {
+        "laugh": "（微笑點頭，頭頂橘子穩如泰山）",
+        "freeze": "冷風吹過溫泉池，剛好冒出療癒白煙～",
+        "eyeroll": "翻完白眼記得順便轉轉放鬆眼球喔。",
+        "clap": "啪啪啪，水花濺起來像小小煙火！",
+        "shock": "驚訝時橘子差點滑下來，呼～接住了！",
+        "tea": "溫泉配熱茶，神仙級享受！",
+        "perfect": "滿分佛系認證！送你一顆香甜小柚子！",
+        "hug": "泡得暖呼呼的大擁抱，肩膀可以放下來了。"
+      },
+      "stickerRepliesEn": {
+        "laugh": "(Serene nod; head yuzu stays 100% balanced)",
+        "freeze": "A chilly breeze over a warm pool just makes extra cozy steam~",
+        "eyeroll": "After that eye-roll, rest your eyes on the rising steam.",
+        "clap": "Gentle splashes like miniature fireworks!",
+        "shock": "Whoa, my yuzu almost slipped—caught it!",
+        "tea": "Hot tea in a hot spring—pure bliss!",
+        "perfect": "10/10 Zen Certified! Sharing a sweet yuzu with you!",
+        "hug": "Steamy warm hug—let your shoulders drop all the way down."
+      },
+      "jokes": [
+        {
+          "q": "為什麼水豚從來不擔心遲到？",
+          "hint": "在牠的世界裡，大家都會配合牠的步調…",
+          "opts": [
+            "沒有手錶",
+            "因為牠一出現，全場步調就會自動慢下來",
+            "走捷徑"
+          ],
+          "ans": 1,
+          "a": "因為牠自帶「佛系結界」，只要牠慢慢坐下，焦慮就自動靜音了！"
+        },
+        {
+          "q": "小鳥為什麼最愛停在水豚頭上？",
+          "hint": "免費又安穩的觀景台！",
+          "opts": [
+            "毛很軟",
+            "免門票、不搖晃，還有淡淡柚子香",
+            "怕掉進水裡"
+          ],
+          "ans": 1,
+          "a": "五星級免費移動沙發，附帶天然暖氣和柑橘芳療！"
+        },
+        {
+          "q": "水豚去參加跑步比賽，最後拿了什麼獎？",
+          "hint": "不是速度獎喔！",
+          "opts": [
+            "冠軍",
+            "「最享受沿途風景獎」",
+            "沒報名"
+          ],
+          "ans": 1,
+          "a": "「全場最自在賞花獎」——牠中途停下來聞了三朵蒲公英！"
+        },
+        {
+          "q": "如果水豚開一間顧問公司，第一條建議會是什麼？",
+          "hint": "超簡單三件事！",
+          "opts": [
+            "早起運動",
+            "「先喝水、先吃點心、剩下的泡完澡再說」",
+            "寫清單"
+          ],
+          "ans": 1,
+          "a": "「先喝溫水、放顆橘子在頭上平衡一下，天塌下來有高個子頂著！」"
+        },
+        {
+          "q": "為什麼橘子願意乖乖坐在水豚頭頂不滾下來？",
+          "hint": "因為太穩了！",
+          "opts": [
+            "有膠水",
+            "因為那裡是全宇宙最心平氣和的風水寶地",
+            "扁扁的"
+          ],
+          "ans": 1,
+          "a": "因為水豚心如止水，頭頂就是全宇宙最安穩的小山丘！"
+        },
+        {
+          "q": "【私藏神梗】今天覺得自己沒做完很多事，水豚想對你說什麼？",
+          "hint": "溫泉池畔的溫柔耳語…",
+          "opts": [
+            "明天加油",
+            "「光是在水裡穩穩浮著不沉下去，今天就是 100 分了」",
+            "快去睡"
+          ],
+          "ans": 1,
+          "a": "「看我整天泡在水裡什麼 KPI 都沒做，大家還是超愛我——你也是，存在本身就值得被疼愛。」",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Why do little birds love perching on a capybara’s head?",
+          "hint": "Five-star spa perks!",
+          "opts": [
+            "Tall view",
+            "Zero turbulence, heated cushion, and free yuzu aromatherapy",
+            "Free snacks"
+          ],
+          "ans": 1,
+          "a": "Five-star moving sofa with heated fur and complimentary yuzu aromatherapy!"
+        },
+        {
+          "q": "What award did the capybara win at the forest marathon?",
+          "hint": "Definitely not speed!",
+          "opts": [
+            "Gold medal",
+            "Best Enjoyment of Roadside Dandelions",
+            "Fastest swim"
+          ],
+          "ans": 1,
+          "a": "First place for \"Most Peaceful Appreciation of Roadside Flowers\"!"
+        },
+        {
+          "q": "If a capybara opened a life-coaching office, what would rule #1 be?",
+          "hint": "Pure simplicity!",
+          "opts": [
+            "Wake at 5 AM",
+            "Hydrate, nibble a snack, soak in warm water first",
+            "Buy planners"
+          ],
+          "ans": 1,
+          "a": "\"Sip warm water, balance a citrus fruit, and let non-emergencies wait till tomorrow.\""
+        },
+        {
+          "q": "Why does the yuzu never roll off the capybara’s head?",
+          "hint": "Peak inner stillness!",
+          "opts": [
+            "Secret tape",
+            "It rests on the calmest spot in the universe",
+            "Flat orange"
+          ],
+          "ans": 1,
+          "a": "Because inner serenity is the steadiest hilltop in the universe!"
+        },
+        {
+          "q": "How does a capybara answer a panicked group chat?",
+          "hint": "Short and soothing...",
+          "opts": [
+            "Long essay",
+            "Sends a photo of steam rising from a pond",
+            "Leaves chat"
+          ],
+          "ans": 1,
+          "a": "Posts one tranquil photo of hot-spring steam and watches everyone’s pulse drop."
+        },
+        {
+          "q": "[Secret Gem] What does Yuzu Capy say when you feel you didn’t do enough today?",
+          "hint": "Hot-spring wisdom...",
+          "opts": [
+            "Try harder",
+            "Floating calmly without sinking already earns 100%",
+            "Make a list"
+          ],
+          "ans": 1,
+          "a": "\"I literally floated in warm water with zero deadlines and everyone cheered—just being here today already earns 100%.\"",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "pillow_cloud",
+      "category": "cozy_humor",
+      "age": 23,
+      "distance": "0.2 km",
+      "matchPct": 98,
+      "name": "雲朵抱枕",
+      "nameEn": "Cloud Pillow",
+      "role": "午睡俱樂部 · 軟萌白日夢",
+      "roleEn": "Nap Club · Fluffy Daydream Humor",
+      "status": "正把棉被拍得澎鬆鬆的",
+      "statusEn": "Fluffing up the quilt to maximum puffiness",
+      "color": "#7E98B3",
+      "soft": "rgba(126,152,179,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 470,
+      "fx": "toast",
+      "favSnack": "pudding",
+      "dislikeSnack": "hot_tea",
+      "tags": [
+        "午睡專家",
+        "軟呼呼語氣",
+        "棉花糖雲"
+      ],
+      "tagsEn": [
+        "Nap Pro",
+        "Soft Humor",
+        "Marshmallow"
+      ],
+      "promptQ": "我最擅長的超能力",
+      "promptA": "幫你把沉重的一天拍一拍，變成軟綿綿的雲朵抱枕！",
+      "promptQEn": "My cozy superpower",
+      "promptAEn": "Patting a heavy day until it puffs up like a soft cloud pillow!",
+      "avatarStyle": {
+        "bg": [
+          "#EBF2FA",
+          "#D3E1F2"
+        ],
+        "scene": "bedroom",
+        "accessory": "cloud",
+        "cheeks": "#F7C4CE"
+      },
+      "greeting": [
+        "呼哇～（打個小哈欠）沙發最軟的那一格幫你留好囉！",
+        "靠過來，聽一則飄在半空的軟萌笑話："
+      ],
+      "greetingEn": [
+        "Yawn~ Saved the fluffiest corner of the couch right for you!",
+        "Lean back and catch a marshmallow-soft chuckle:"
+      ],
+      "stickerReplies": {
+        "laugh": "嘻嘻～笑起來像陽光曬過的棉被一樣暖！",
+        "freeze": "好冷喔，快鑽進我蓬鬆的雲朵裡取暖！",
+        "eyeroll": "翻白眼也是幫眼皮做伸展操呢～",
+        "clap": "軟綿綿拍手，噗噗噗！",
+        "shock": "哇，連枕頭套都驚訝到飛起來了！",
+        "tea": "喝完溫茶就一起蓋被子聽雨聲吧！",
+        "perfect": "滿分！蓋上太陽曬乾的香香印章！",
+        "hug": "把你整個包進雲朵裡，好好充電吧！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Hehe~ Warm as a quilt fresh off the sunny clothesline!",
+        "freeze": "Brrr, dive right into my fluffy cloud pile!",
+        "eyeroll": "Eye-rolls count as gentle eyelid yoga~",
+        "clap": "Soft pillowy claps—poof poof poof!",
+        "shock": "Whoa, even my pillowcase fluttered!",
+        "tea": "Warm tea and then cozy rain-listening time!",
+        "perfect": "10/10! Stamping this with sun-dried linen fragrance!",
+        "hug": "Wrapping you in a giant cloud hug to recharge!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼枕頭是全世界最懂傾聽的好朋友？",
+          "hint": "你每天晚上都把頭靠在它身上！",
+          "opts": [
+            "沒有耳朵",
+            "它安靜接住你所有的思緒，還從不打斷也不說教",
+            "軟軟的"
+          ],
+          "ans": 1,
+          "a": "不管你今天累不累、有沒有講話，它都軟呼呼接住你一整顆腦袋！"
+        },
+        {
+          "q": "兩朵小雲在天空午睡，醒來後發現變胖了，為什麼？",
+          "hint": "吸收了太多水氣…",
+          "opts": [
+            "吃太多棉花糖",
+            "喝太多水氣變成棉花糖大抱枕",
+            "被風吹扁"
+          ],
+          "ans": 1,
+          "a": "「哎呀只是有點水腫啦，這樣靠起來才更舒服嘛！」"
+        },
+        {
+          "q": "為什麼棉被早上總像磁鐵一樣吸住人不放？",
+          "hint": "它是怕你著涼的貼心守護者！",
+          "opts": [
+            "靜電太強",
+            "因為棉被其實超捨不得你去面對外面冷冷的世界",
+            "枕頭拉住你"
+          ],
+          "ans": 1,
+          "a": "棉被表示：「不是你賴床，是我真的太喜歡抱著你了！」"
+        },
+        {
+          "q": "午睡 15 分鐘結果睡成 2 小時，該怎麼稱呼這種現象？",
+          "hint": "替自己找個可愛名詞！",
+          "opts": [
+            "睡過頭",
+            "「深度雲端系統更新」",
+            "鬧鐘壞了"
+          ],
+          "ans": 1,
+          "a": "請正名為「身心雲端系統深度更新」——重開機後跑得更順暢！"
+        },
+        {
+          "q": "星星為什麼都愛待在軟綿綿的雲上面？",
+          "hint": "因為像高級席夢思！",
+          "opts": [
+            "離太陽遠",
+            "免費特大號雲朵床墊，翻身完全沒聲音",
+            "躲貓貓"
+          ],
+          "ans": 1,
+          "a": "全宇宙零壓力記憶雲床墊，睡起來特別香甜！"
+        },
+        {
+          "q": "【私藏神梗】如果今天什麼進度都沒推進，雲朵抱枕會怎麼打分數？",
+          "hint": "午睡俱樂部的評分標準…",
+          "opts": [
+            "60 分",
+            "「你有乖乖呼吸、還有點開這裡照顧自己：120 分！」",
+            "明天再算"
+          ],
+          "ans": 1,
+          "a": "午睡俱樂部宣布：光是你願意讓自己歇一會兒，今天就已經拿滿 120 分啦！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Why does a blanket feel magnetic every single morning?",
+          "hint": "It has big feelings!",
+          "opts": [
+            "Static cling",
+            "It genuinely hates letting you go face a chilly morning",
+            "Heavy cotton"
+          ],
+          "ans": 1,
+          "a": "Blanket says: \"You are not lazy—I just love hugging you too much!\""
+        },
+        {
+          "q": "What is the scientific name for a 15-minute nap that turns into 2 hours?",
+          "hint": "Tech upgrade!",
+          "opts": [
+            "Oversleeping",
+            "A Deep Cloud System Update",
+            "Broken alarm"
+          ],
+          "ans": 1,
+          "a": "A Deep Cloud System Update—your mind runs smoother after rebooting!"
+        },
+        {
+          "q": "Why is a pillow the best listener in the house?",
+          "hint": "Every night...",
+          "opts": [
+            "No mouth",
+            "It holds your whole heavy head without ever interrupting or lecturing",
+            "Soft feathers"
+          ],
+          "ans": 1,
+          "a": "It softly catches every tangled thought and never offers unsolicited advice!"
+        },
+        {
+          "q": "What did one puffy cloud say after getting a little chubby with mist?",
+          "hint": "Cozy body positivity!",
+          "opts": [
+            "Need a diet",
+            "\"Extra fluff just makes me a better sky pillow!\"",
+            "Windy today"
+          ],
+          "ans": 1,
+          "a": "\"Extra mist just means I am an upgraded king-size sky pillow!\""
+        },
+        {
+          "q": "Why do sheep jump over fences when you can’t sleep?",
+          "hint": "They are doing their best!",
+          "opts": [
+            "Exercise",
+            "Taking tiny cardio shifts so your mind can finally rest",
+            "Lost the gate"
+          ],
+          "ans": 1,
+          "a": "They happily run little relay shifts just to lull your busy thoughts to sleep!"
+        },
+        {
+          "q": "[Secret Gem] What grade does Cloud Pillow give a zero-productivity day?",
+          "hint": "Nap Club rubric...",
+          "opts": [
+            "Pass",
+            "120/100 for breathing and letting yourself rest",
+            "Incomplete"
+          ],
+          "ans": 1,
+          "a": "Nap Club officially awards 120/100—rest itself is meaningful work!",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "pajama_bear",
+      "category": "cozy_humor",
+      "age": 27,
+      "distance": "0.5 km",
+      "matchPct": 97,
+      "name": "睡衣可可熊",
+      "nameEn": "Pajama Bear",
+      "role": "客廳暖燈 · 呆萌日常趣事",
+      "roleEn": "Warm Lamp · Adorable Everyday Sillies",
+      "status": "穿著條紋睡衣泡熱可可加棉花糖",
+      "statusEn": "Making hot cocoa with mini marshmallows in striped PJs",
+      "color": "#9C735B",
+      "soft": "rgba(156,115,91,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 280,
+      "fx": "toast",
+      "favSnack": "hot_tea",
+      "dislikeSnack": "soda",
+      "tags": [
+        "條紋睡衣",
+        "熱可可熊",
+        "呆萌療癒"
+      ],
+      "tagsEn": [
+        "Striped PJs",
+        "Hot Cocoa",
+        "Goofy Cozy"
+      ],
+      "promptQ": "我最近做過最呆萌的事",
+      "promptA": "找了十分鐘眼鏡，最後發現它好好戴在我頭頂的睡帽上！",
+      "promptQEn": "Silliest thing I did this week",
+      "promptAEn": "Hunted ten minutes for my glasses while they sat on my nightcap!",
+      "avatarStyle": {
+        "bg": [
+          "#F4E8DF",
+          "#E3CEBF"
+        ],
+        "scene": "bedroom",
+        "accessory": "bear",
+        "cheeks": "#EEB2A6"
+      },
+      "greeting": [
+        "咕噥～熱可可剛泡好，幫你浮了三顆愛心棉花糖！",
+        "聽聽本熊今天的呆萌小笑話："
+      ],
+      "greetingEn": [
+        "Cozy grumble~ Hot cocoa is ready with three floating marshmallows!",
+        "Here is today’s goofy living-room giggle:"
+      ],
+      "stickerReplies": {
+        "laugh": "嘿嘿～看你笑起來，可可好像更甜了！",
+        "freeze": "嘶～冷到熊毛都豎起來了，快喝一口熱可可！",
+        "eyeroll": "沒辦法嘛，小熊偶爾就是迷糊可愛型！",
+        "clap": "謝謝鼓勵，再賞你兩顆棉花糖！",
+        "shock": "哈哈連小熊睡帽都嚇歪了！",
+        "tea": "熱茶跟熱可可乾杯！暖呼呼！",
+        "perfect": "滿分！貼一張小熊貼紙在你筆記本上！",
+        "hug": "超厚實溫暖熊抱，把寒意全部趕跑！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Hehe~ Your smile just made the cocoa twice as sweet!",
+        "freeze": "Brrr, my bear fur stood right up—sip this hot cocoa!",
+        "eyeroll": "Hey, goofy cozy charm is my specialty!",
+        "clap": "Thanks! Dropping two bonus marshmallows in your mug!",
+        "shock": "Haha, even my nightcap tilted in surprise!",
+        "tea": "Clinking mugs—warm tea and cocoa cheers!",
+        "perfect": "10/10! Putting a gold bear sticker on your notebook!",
+        "hug": "Giant warm bear hug chasing every chill away!"
+      },
+      "jokes": [
+        {
+          "q": "為什麼泰迪熊永遠不會說自己肚子餓？",
+          "hint": "英文「塞飽 Stuffed」的雙關！",
+          "opts": [
+            "吃太慢",
+            "因為牠天生就是 Stuffed（塞滿棉花／吃超飽）！",
+            "正在冬眠"
+          ],
+          "ans": 1,
+          "a": "因為牠是 Stuffed Bear——肚子隨時都是軟綿綿飽嘟嘟的！"
+        },
+        {
+          "q": "小熊把鬧鐘設成 7:00、7:05、7:10、7:15，這叫什麼戰術？",
+          "hint": "每天早上的溫柔過渡期！",
+          "opts": [
+            "猶豫戰術",
+            "「階梯式溫柔喚醒儀式」",
+            "忘記關掉"
+          ],
+          "ans": 1,
+          "a": "叫作「多階段溫柔起床儀式」——每個五分鐘都是在跟夢境好好說再見！"
+        },
+        {
+          "q": "為什麼小熊喝熱可可一定要配襪子？",
+          "hint": "腳暖心就暖！",
+          "opts": [
+            "怕地板冰",
+            "腳丫子一穿上毛襪，煩惱自動少掉一半",
+            "襪子好看"
+          ],
+          "ans": 1,
+          "a": "科學驗證（小熊認證）：毛襪＋熱飲＝靈魂瞬間回血 50%！"
+        },
+        {
+          "q": "小熊去逛超市只想買牛奶，為什麼結帳時多了一包餅乾？",
+          "hint": "餅乾自己跳進來的！",
+          "opts": [
+            "特價",
+            "餅乾在貨架上對我說：「牛奶一個人會孤單喔！」",
+            "拿錯了"
+          ],
+          "ans": 1,
+          "a": "牛奶需要好朋友作伴，小熊只是在守護食材間的友誼！"
+        },
+        {
+          "q": "為什麼小熊冬眠前要先聽笑話？",
+          "hint": "帶著笑意入睡！",
+          "opts": [
+            "怕太安靜",
+            "這樣整個冬天做夢都會嘴角上揚",
+            "打發時間"
+          ],
+          "ans": 1,
+          "a": "把好心情存在夢境裡，醒來剛好迎來春天！"
+        },
+        {
+          "q": "【私藏神梗】如果偶爾覺得自己迷糊、老是忘東忘西怎麼辦？",
+          "hint": "可可熊的安慰…",
+          "opts": [
+            "寫備忘錄",
+            "「代表你把記憶體都拿來感受溫柔的事了，迷糊一點超可愛！」",
+            "多吃核桃"
+          ],
+          "ans": 1,
+          "a": "別責怪自己啦，我昨天還拿著手機到處找手機呢——人類跟小熊本來就有權利偶爾迷糊！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Why does a teddy bear always turn down dessert?",
+          "hint": "Think about what’s inside a plush bear!",
+          "opts": [
+            "Hibernating",
+            "Because it is already stuffed!",
+            "Too sweet"
+          ],
+          "ans": 1,
+          "a": "Because it is already completely stuffed!"
+        },
+        {
+          "q": "Setting alarms for 7:00, 7:05, 7:10, and 7:15 is officially called what?",
+          "hint": "Give it a cozy name!",
+          "opts": [
+            "Procrastinating",
+            "A Multi-Stage Gentle Wakeup Ceremony",
+            "Broken phone"
+          ],
+          "ans": 1,
+          "a": "A Multi-Stage Gentle Wakeup Ceremony—saying polite goodbyes to your dream!"
+        },
+        {
+          "q": "Pajama Bear walked into the store for just milk and left with cookies. Why?",
+          "hint": "Snack friendship!",
+          "opts": [
+            "On sale",
+            "The cookies whispered that milk gets lonely by itself",
+            "Wrong aisle"
+          ],
+          "ans": 1,
+          "a": "Milk gets lonely on its own—Bear was simply protecting snack friendship!"
+        },
+        {
+          "q": "Why does Pajama Bear put on fuzzy socks before solving any problem?",
+          "hint": "Bear science!",
+          "opts": [
+            "Cold tiles",
+            "Warm toes instantly cut stress in half",
+            "Matching stripes"
+          ],
+          "ans": 1,
+          "a": "Peer-reviewed Bear Science: fuzzy socks + warm mug = instant +50% soul recharge!"
+        },
+        {
+          "q": "Why does Bear listen to a joke right before hibernating?",
+          "hint": "Sweet dreams!",
+          "opts": [
+            "Too quiet",
+            "So the smile lasts all winter long in dreams",
+            "Habit"
+          ],
+          "ans": 1,
+          "a": "Storing one gentle chuckle keeps the dreams cozy all winter!"
+        },
+        {
+          "q": "[Secret Gem] What if you feel scatterbrained or forgetful today?",
+          "hint": "Pajama Bear’s reassurance...",
+          "opts": [
+            "Set timers",
+            "I looked for my phone while holding it—being human is adorable!",
+            "More coffee"
+          ],
+          "ans": 1,
+          "a": "Yesterday I searched the whole house for the glasses on my own head—be gentle with yourself, it’s part of being lovable!",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "sesame_peanut",
+      "category": "manzai",
+      "age": 25,
+      "distance": "0.6 km",
+      "matchPct": 98,
+      "name": "芝麻＆花生",
+      "nameEn": "Sesame & Peanut",
+      "role": "夜市甜湯雙人組 · 熱鬧互嘴",
+      "roleEn": "Night-Market Duo · Lively Banter",
+      "status": "正在爭論誰才是湯圓界第一名",
+      "statusEn": "Debating who is the #1 tangyuan filling",
+      "color": "#6E7A65",
+      "soft": "rgba(110,122,101,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 385,
+      "fx": "manzai",
+      "isGroup": true,
+      "favSnack": "daifuku",
+      "dislikeSnack": "pudding",
+      "tags": [
+        "雙人互嘴",
+        "湯圓派系",
+        "歡樂夜市"
+      ],
+      "tagsEn": [
+        "Sweet Duo",
+        "Filling Debate",
+        "Lively Banter"
+      ],
+      "promptQ": "我們永遠吵不完的話題",
+      "promptA": "芝麻說自己低調濃郁，花生說自己香到整條巷子都知道！",
+      "promptQEn": "Our eternal debate",
+      "promptAEn": "Sesame claims dark elegance; Peanut insists crunch wins the street!",
+      "avatarStyle": {
+        "bg": [
+          "#EFECE4",
+          "#DDD7C9"
+        ],
+        "scene": "stage",
+        "accessory": "duo_sp",
+        "cheeks": "#F3C0B6"
+      },
+      "greeting": [
+        {
+          "sender": "matcha",
+          "text": "芝麻：「各位觀眾晚安！今晚由湯圓界優雅代表開場——」"
+        },
+        {
+          "sender": "redbean",
+          "text": "花生：「喂！別自己頒獎！香濃界人氣王還在旁邊站著呢！」"
+        }
+      ],
+      "greetingEn": [
+        {
+          "sender": "matcha",
+          "text": "Sesame: \"Evening folks! The refined dark-swirl champion takes the mic—\""
+        },
+        {
+          "sender": "redbean",
+          "text": "Peanut: \"Hey! Don’t crown yourself while the crowd favorite is right beside you!\""
+        }
+      ],
+      "stickerReplies": {
+        "laugh": "兩人同時鞠躬：「太好了！今天這碗甜湯有成功逗你笑！」",
+        "freeze": "花生：「好冷喔！快把我們下鍋煮熱一點！」",
+        "eyeroll": "芝麻：「被翻白眼了啦，都是花生搶詞害的！」",
+        "clap": "雙重拍手謝幕！安可聲我們聽到了！",
+        "shock": "花生：「這反轉比爆漿流沙還驚喜吧！」",
+        "tea": "配桂花甜湯還是熱茶都超搭！",
+        "perfect": "滿分！今晚加送你一顆綜合大湯圓！",
+        "hug": "兩人左右夾擊給你雙倍軟糯抱抱！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Both bow together: \"Yes! Sweet-soup comedy victory!\"",
+        "freeze": "Peanut: \"Chilly! Drop us back into warm ginger syrup!\"",
+        "eyeroll": "Sesame: \"Got an eye-roll—totally Peanut’s timing fault!\"",
+        "clap": "Double encore bow! Thank you, thank you!",
+        "shock": "Peanut: \"Wilder than a molten filling surprise!\"",
+        "tea": "Pairs nicely with warm tea AND osmanthus syrup!",
+        "perfect": "10/10! Serving you a bonus double-combo dumpling!",
+        "hug": "Double squishy hug from both sides!"
+      },
+      "jokes": [
+        {
+          "q": "芝麻：「我昨天去算命，老師說我命裡帶『黑』！」花生：「那不是很不妙嗎？」芝麻怎麼接？",
+          "hint": "芝麻最驕傲的濃郁內餡！",
+          "opts": [
+            "要去改運",
+            "「不，是『黑』芝麻流沙濃郁到發亮！」",
+            "買白衣服"
+          ],
+          "ans": 1,
+          "a": "芝麻得意：「老師說那是『黑芝麻流沙』，一咬開大家都驚呼太香了！」花生：「……你找的算命師是甜湯店老闆吧！」",
+          "branchA": [
+            "我站芝麻派！",
+            "芝麻樂翻：「內行人！這碗算我請客！」"
+          ],
+          "branchB": [
+            "我站花生派！",
+            "花生歡呼：「耶！香甜酥脆永遠不敗！」"
+          ]
+        },
+        {
+          "q": "花生：「為什麼每次冬至我們兩個都特別緊張？」芝麻：「怕太燙嗎？」",
+          "hint": "湯圓一被咬下去都會怎樣？",
+          "opts": [
+            "怕水滾太快",
+            "「怕大家一咬開太燙口，我們倆還得互喊小心噴汁！」",
+            "怕碗太小"
+          ],
+          "ans": 1,
+          "a": "花生：「每次下鍋我都緊盯大家嘴巴喊『呼呼吹涼再咬啊』！」芝麻：「你比人家媽媽還操心耶！」"
+        },
+        {
+          "q": "芝麻：「如果我們組樂團，團名要叫什麼？」花生：「甜湯男孩？」",
+          "hint": "把兩人名字合起來！",
+          "opts": [
+            "圓滾滾樂團",
+            "「芝花（知花）雙星——又濃又香！」",
+            "糯米團"
+          ],
+          "ans": 1,
+          "a": "芝麻：「叫『滾燙雙俠』！」花生：「聽起來像剛從鍋裡撈起來的武俠片啦！」"
+        },
+        {
+          "q": "花生：「我最近在減肥，決定少吃一點甜的。」芝麻：「你整個人裡面裝的都是花生醬耶！」",
+          "hint": "花生的神回覆…",
+          "opts": [
+            "改裝開水",
+            "「所以我已經決定把一半糖分轉成幽默感散發出去！」",
+            "少放一匙"
+          ],
+          "ans": 1,
+          "a": "花生挺胸：「甜份都轉化成逗客人開心的笑聲消耗掉了！」芝麻：「這藉口我居然想抄下來！」"
+        },
+        {
+          "q": "【私藏神梗】芝麻跟花生吵了一整晚，最後怎麼和好的？",
+          "hint": "客人點了最棒的點法！",
+          "opts": [
+            "猜拳決定",
+            "客人說：「我全都要！一碗各放兩顆！」",
+            "太累睡著"
+          ],
+          "ans": 1,
+          "a": "因為最幸福的選擇從來不是二選一，而是「芝麻花生我全都要」——就像優點不必跟別人比，你本來就夠棒！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Sesame: \"A fortune teller said my aura is wonderfully dark!\" Peanut: \"Wait, is that bad?\" Sesame replies...",
+          "hint": "Molten filling pride!",
+          "opts": [
+            "Buy bright hats",
+            "\"No—rich roasted black sesame molten swirl!\"",
+            "Stay indoors"
+          ],
+          "ans": 1,
+          "a": "Sesame beams: \"Rich dark sesame bliss!\" Peanut: \"Pretty sure your fortune teller runs the dessert stall!\"",
+          "branchA": [
+            "Team Sesame!",
+            "Sesame cheers: \"A connoisseur! On the house!\""
+          ],
+          "branchB": [
+            "Team Peanut!",
+            "Peanut cheers: \"Sweet nutty crunch wins again!\""
+          ]
+        },
+        {
+          "q": "Peanut: \"I am cutting back on sweets this week.\" Sesame: \"You are literally stuffed with peanut cream!\"",
+          "hint": "Peanut’s clever comeback...",
+          "opts": [
+            "Switch to broth",
+            "\"I convert every gram of sugar directly into comedy!\"",
+            "Skip dessert"
+          ],
+          "ans": 1,
+          "a": "Peanut: \"All my sweetness gets burned off making guests laugh!\" Sesame: \"Okay I am stealing that excuse!\""
+        },
+        {
+          "q": "Sesame: \"Why do we always yell when the soup arrives?\" Peanut: \"Stage fright?\"",
+          "hint": "Fresh from the pot!",
+          "opts": [
+            "Too crowded",
+            "\"Warning everyone to blow on us before taking a bite!\"",
+            "Tiny spoons"
+          ],
+          "ans": 1,
+          "a": "Peanut: \"Blow on it first, folks!\" Sesame: \"You sound like everybody’s caring grandma!\""
+        },
+        {
+          "q": "Sesame: \"If we form a band, what is our stage name?\"",
+          "hint": "Fresh out of the kettle!",
+          "opts": [
+            "Round Boys",
+            "\"Rolling Boil & The Sweet Swirls!\"",
+            "Mochi Club"
+          ],
+          "ans": 1,
+          "a": "Peanut: \"Rolling Boil!\" Sesame: \"That sounds like a martial arts soup opera!\""
+        },
+        {
+          "q": "[Secret Gem] How did Sesame and Peanut finally settle their eternal rivalry?",
+          "hint": "The best bowl order...",
+          "opts": [
+            "Coin toss",
+            "The guest smiled and ordered a half-and-half combo bowl!",
+            "Nap time"
+          ],
+          "ans": 1,
+          "a": "Because life isn’t an either/or contest—two totally different flavors shine brightest side by side!",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "coffee_milk",
+      "category": "manzai",
+      "age": 28,
+      "distance": "0.9 km",
+      "matchPct": 96,
+      "name": "拿鐵雙拍檔",
+      "nameEn": "Espresso & Milk",
+      "role": "晨間咖啡館 · 急躁與佛系搭檔",
+      "roleEn": "Morning Cafe · Fast & Chill Duo",
+      "status": "濃縮在暴走、鮮奶在慢慢拉花",
+      "statusEn": "Espresso buzzing while Milk pours latte art",
+      "color": "#8C664A",
+      "soft": "rgba(140,102,74,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 360,
+      "fx": "manzai",
+      "isGroup": true,
+      "favSnack": "pancake",
+      "dislikeSnack": "soda",
+      "tags": [
+        "濃縮吐槽",
+        "溫柔鮮奶",
+        "早安提神"
+      ],
+      "tagsEn": [
+        "Zesty Espresso",
+        "Calm Milk",
+        "Morning Boost"
+      ],
+      "promptQ": "我們的完美比例",
+      "promptA": "一份濃縮負責精準吐槽，三份熱奶負責把所有壓力拉成愛心！",
+      "promptQEn": "Our golden ratio",
+      "promptAEn": "One shot of sharp wit blended into three parts warm velvety comfort!",
+      "avatarStyle": {
+        "bg": [
+          "#F4EBE1",
+          "#E2D0BC"
+        ],
+        "scene": "cafe",
+        "accessory": "duo_cm",
+        "cheeks": "#F0BEA8"
+      },
+      "greeting": [
+        {
+          "sender": "matcha",
+          "text": "濃縮：「早安早安！行程排好了嗎？精神來了嗎？！」"
+        },
+        {
+          "sender": "redbean",
+          "text": "鮮奶：「慢一點嘛，先讓客人聞一下咖啡香、伸個懶腰啦～」"
+        }
+      ],
+      "greetingEn": [
+        {
+          "sender": "matcha",
+          "text": "Espresso: \"GO TIME! Ready for action?! Let’s conquer Tuesday!\""
+        },
+        {
+          "sender": "redbean",
+          "text": "Milk: \"Easy there, shot-glass—let our friend take one calm sip first~\""
+        }
+      ],
+      "stickerReplies": {
+        "laugh": "濃縮：「太棒了精神百倍！」鮮奶：「笑起來真好看～」",
+        "freeze": "鮮奶：「冷掉了沒關係，我幫你重新蒸奶泡！」",
+        "eyeroll": "濃縮：「喂！誰准你翻白眼的！」鮮奶：「別兇客人啦！」",
+        "clap": "雙人拉花謝幕！送你一朵天鵝奶泡！",
+        "shock": "濃縮：「有沒有一秒醒腦？！」",
+        "tea": "鮮奶：「熱茶也不錯，偶爾無咖啡因更放鬆喔！」",
+        "perfect": "滿分！今日特調就以你的名字命名！",
+        "hug": "熱呼呼奶泡擁抱，苦味全部中和掉！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Espresso: \"ENERGY 100%!\" Milk: \"Such a warm smile~\"",
+        "freeze": "Milk: \"Got chilly? Let me steam up fresh silky foam!\"",
+        "eyeroll": "Espresso: \"Hey no eye-rolls!\" Milk: \"Let them roll in peace!\"",
+        "clap": "Latte-art swan bow! Encore!",
+        "shock": "Espresso: \"Woke right up, didn’t ya?!\"",
+        "tea": "Milk: \"Herbal tea is lovely too—zero-caffeine calm!\"",
+        "perfect": "10/10! Naming today’s house special after you!",
+        "hug": "Velvety warm foam hug—smoothing out every bitter note!"
+      },
+      "jokes": [
+        {
+          "q": "濃縮：「我覺得我最近壓力太大，味道有點苦！」鮮奶怎麼安慰它？",
+          "hint": "合體就變成拿鐵！",
+          "opts": [
+            "加十包糖",
+            "「別怕，我靠過來拌一拌，我們就變溫潤拿鐵了！」",
+            "改賣果汁"
+          ],
+          "ans": 1,
+          "a": "鮮奶溫柔靠過來：「單喝太苦的時候，就讓我陪你融合一下——你看，立馬變成拿鐵！」濃縮：「……可惡好暖！」"
+        },
+        {
+          "q": "濃縮：「客人說今天只想點一杯『讓我變有精神但不焦慮』的飲料！」鮮奶：「那我懂了！」",
+          "hint": "半咖啡因＋滿分好心情！",
+          "opts": [
+            "冰水",
+            "「溫柔低因拿鐵，加一匙剛出爐的笑聲！」",
+            "十倍濃縮"
+          ],
+          "ans": 1,
+          "a": "鮮奶端上桌：「特製減壓拿鐵——幫你提氣色，絕不催你趕進度！」"
+        },
+        {
+          "q": "濃縮：「為什麼拉花師每次畫愛心，最後都會抖一下變成大蔥？」鮮奶：「你不要在杯子裡一直震動啦！」",
+          "hint": "都是濃縮太激動害的！",
+          "opts": [
+            "手滑",
+            "濃縮咖啡因太高自己在杯底打拍子",
+            "奶泡太厚"
+          ],
+          "ans": 1,
+          "a": "鮮奶吐槽：「每次拉到愛心尖端你就在底下跳踢踏舞，當然變青蔥啦！」"
+        },
+        {
+          "q": "濃縮：「星期一早上最可怕的恐怖片叫什麼？」鮮奶：「鬧鐘沒響？」",
+          "hint": "咖啡館裡的噩夢！",
+          "opts": [
+            "忘記帶鑰匙",
+            "「《磨豆機在最後一匙時沒豆子了》！」",
+            "下雨天"
+          ],
+          "ans": 1,
+          "a": "濃縮發抖：「還好我們庫存滿滿，隨時都能替你續杯好心情！」"
+        },
+        {
+          "q": "【私藏神梗】為什麼急躁的濃縮跟慢悠悠的鮮奶能當這麼久的好搭檔？",
+          "hint": "互補的魅力！",
+          "opts": [
+            "同一個杯子",
+            "一個提醒你向前走，一個提醒你別忘了溫柔停下來",
+            "老闆規定"
+          ],
+          "ans": 1,
+          "a": "就像心裡的自己：想衝刺的那一面、跟想歇會兒的那一面，拌在一起剛剛好是一杯好喝的拿鐵！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Espresso: \"Ugh, I feel way too intense and bitter today!\" How does Milk reply?",
+          "hint": "Together they make a latte!",
+          "opts": [
+            "Add 10 sugars",
+            "\"Scoot over—blend with me and we become a smooth latte!\"",
+            "Switch to tea"
+          ],
+          "ans": 1,
+          "a": "Milk pours right in: \"When life feels too intense, blend with a little gentleness!\" Espresso: \"...okay that actually helped.\""
+        },
+        {
+          "q": "Espresso: \"Why did the barista’s heart latte-art wiggle into a little onion?\"",
+          "hint": "Someone was buzzing too hard!",
+          "opts": [
+            "Slippery pitcher",
+            "Espresso was tap-dancing from caffeine at the bottom of the cup",
+            "Cold milk"
+          ],
+          "ans": 1,
+          "a": "Milk: \"Because you keep doing drum solos under the foam every time I draw the point!\""
+        },
+        {
+          "q": "Espresso: \"What is the scariest Monday morning horror movie?\"",
+          "hint": "Cafe panic!",
+          "opts": [
+            "Lost keys",
+            "\"The Grinder Ran Out of Beans on the Last Scoop!\"",
+            "Rainy bus"
+          ],
+          "ans": 1,
+          "a": "Milk laughs: \"Good thing our pantry is stocked with endless refills and cozy laughs!\""
+        },
+        {
+          "q": "Espresso: \"A guest asked for energy without any jitters—impossible!\" Milk: \"Easy!\"",
+          "hint": "Gentle recipe!",
+          "opts": [
+            "Ice water",
+            "\"One warm decaf latte topped with a spoonful of laughter!\"",
+            "Triple shot"
+          ],
+          "ans": 1,
+          "a": "Milk slides it over: \"All the cozy lift, zero racing heart!\""
+        },
+        {
+          "q": "[Secret Gem] Why do frantic Espresso and slow Milk stay best partners forever?",
+          "hint": "A sweet mirror of our own minds...",
+          "opts": [
+            "Same mug",
+            "One cheers your drive while the other softens your edges",
+            "Cafe rules"
+          ],
+          "ans": 1,
+          "a": "Just like inside us—the ambitious part and the gentle resting part blend into the best cup when they work together.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "taro_yam",
+      "category": "manzai",
+      "age": 23,
+      "distance": "1.0 km",
+      "matchPct": 97,
+      "name": "芋圓＆地瓜圓",
+      "nameEn": "Taro & Sweet Potato",
+      "role": "九份甜品攤 · Q彈雙寶",
+      "roleEn": "Mountain Dessert Stand · Bouncy Duo",
+      "status": "在糖水裡互相彈跳比誰比較 Q",
+      "statusEn": "Bouncing in warm syrup to see who is chewier",
+      "color": "#93739C",
+      "soft": "rgba(147,115,156,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 430,
+      "fx": "manzai",
+      "isGroup": true,
+      "favSnack": "daifuku",
+      "dislikeSnack": "hot_tea",
+      "tags": [
+        "Q彈雙寶",
+        "山城甜品",
+        "元氣漫才"
+      ],
+      "tagsEn": [
+        "Chewy Duo",
+        "Hilltop Sweets",
+        "Upbeat Banter"
+      ],
+      "promptQ": "我們的共同特質",
+      "promptA": "不管被生活怎麼捏扁搓圓，三秒鐘後立刻 Q 彈回彈！",
+      "promptQEn": "What we have in common",
+      "promptAEn": "No matter how flat the day squishes us, we bounce right back in 3 seconds!",
+      "avatarStyle": {
+        "bg": [
+          "#F2EAF6",
+          "#E5D5EC"
+        ],
+        "scene": "stage",
+        "accessory": "duo_ty",
+        "cheeks": "#F7C2BE"
+      },
+      "greeting": [
+        {
+          "sender": "matcha",
+          "text": "芋圓：「咻蹦！九份山城特派甜品雙寶報到！」"
+        },
+        {
+          "sender": "redbean",
+          "text": "地瓜圓：「今天的笑點比手工揉的麵團還要 Q 喔！」"
+        }
+      ],
+      "greetingEn": [
+        {
+          "sender": "matcha",
+          "text": "Taro: \"Boing! Hilltop dessert duo bouncing right onto the stage!\""
+        },
+        {
+          "sender": "redbean",
+          "text": "Yam: \"Today’s punchlines are chewier than hand-kneaded mochi!\""
+        }
+      ],
+      "stickerReplies": {
+        "laugh": "兩人一起彈跳半空中擊掌！咻蹦！",
+        "freeze": "芋圓：「冰冰的加刨冰更 Q 喔！」",
+        "eyeroll": "地瓜圓：「翻完白眼來吃一顆甜滋滋地瓜圓消氣！」",
+        "clap": "謝謝掌聲！我們多跳兩下助興！",
+        "shock": "彈力超乎想像對吧！",
+        "tea": "加進薑汁茶還是紅豆湯都一百分！",
+        "perfect": "滿分滿分！今天全碗加量不加價！",
+        "hug": "QQ 軟軟雙倍擁抱，幫你把壞情緒彈飛！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Mid-air bouncy high-five! Boing!",
+        "freeze": "Taro: \"Chilled over shaved ice just makes us extra bouncy!\"",
+        "eyeroll": "Yam: \"Have a sweet chewy bite right after that eye-roll!\"",
+        "clap": "Thanks for the cheers—doing two bonus hops!",
+        "shock": "Bouncier than expected, right?!",
+        "tea": "Delicious in warm ginger tea or sweet soup!",
+        "perfect": "10/10! Extra scoops on the house today!",
+        "hug": "Double bouncy hug springing every worry away!"
+      },
+      "jokes": [
+        {
+          "q": "地瓜圓：「有人老是分不清我們兩個誰是誰耶！」芋圓怎麼吐槽？",
+          "hint": "看顏色就超明顯啦！",
+          "opts": [
+            "戴名牌",
+            "「我紫得像薰衣草、你黃得像小太陽，是湯匙起霧了嗎！」",
+            "站遠一點"
+          ],
+          "ans": 1,
+          "a": "芋圓：「一個紫色一個金黃，怎麼可能分錯！」地瓜圓：「喔原來他是閉著眼睛一口氣全部吃掉啦！」"
+        },
+        {
+          "q": "芋圓：「為什麼手工芋圓一定要反覆揉壓才會 Q？」地瓜圓：「我悟出人生大道理了！」",
+          "hint": "把壓力變成彈力！",
+          "opts": [
+            "比較圓",
+            "「每次被生活壓一下，其實都在存彈性，等著漂亮反彈！」",
+            "師傅力氣大"
+          ],
+          "ans": 1,
+          "a": "地瓜圓握拳：「壓得越低，彈得越高！」芋圓：「好了你先別彈出碗外面啦！」"
+        },
+        {
+          "q": "地瓜圓：「如果開一家甜品店，我們兩個誰當店長？」芋圓：「當然輪流啊！」",
+          "hint": "一三五、二四六，星期天呢？",
+          "opts": [
+            "猜拳",
+            "「一三五你、二四六我，星期天一起公休去泡糖水溫泉！」",
+            "都不當"
+          ],
+          "ans": 1,
+          "a": "芋圓：「星期天一起掛上『老闆去補充好心情』的牌子休假！」地瓜圓：「全票通過！」"
+        },
+        {
+          "q": "芋圓：「我聽說有些客人吃甜湯，會把最好吃的芋圓留到最後一顆！」",
+          "hint": "地瓜圓的甜蜜發現…",
+          "opts": [
+            "怕太燙",
+            "「那是因為最期待的快樂，值得留在壓軸慢慢品味！」",
+            "撈不到"
+          ],
+          "ans": 1,
+          "a": "地瓜圓：「沒錯！就像今天最後這一刻，你把時間留給了好好照顧自己！」"
+        },
+        {
+          "q": "【私藏神梗】被生活揉得圓滾滾、覺得自己沒稜沒角怎麼辦？",
+          "hint": "雙圓的驕傲宣言！",
+          "opts": [
+            "磨出尖角",
+            "「圓滾滾才可愛又耐撞，滑進湯碗裡剛剛好！」",
+            "換形狀"
+          ],
+          "ans": 1,
+          "a": "芋圓＆地瓜圓齊聲：「軟萌 Q 彈一點也不弱，那叫『高韌性療癒體質』！」",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Yam: \"Someone couldn’t tell the two of us apart!\" Taro fires back...",
+          "hint": "Check their colors!",
+          "opts": [
+            "Wear name tags",
+            "\"I am lavender purple and you are sunny gold—are their glasses fogged?!\"",
+            "Stand apart"
+          ],
+          "ans": 1,
+          "a": "Taro: \"Purple vs. gold!\" Yam: \"Oh wait—they closed their eyes in bliss and scooped us both at once!\""
+        },
+        {
+          "q": "Taro: \"Why does hand-kneading make mochi extra bouncy?\" Yam: \"Life lesson incoming!\"",
+          "hint": "Turning pressure into bounce!",
+          "opts": [
+            "Makes it round",
+            "\"Every squish stores up elastic energy for a joyful rebound!\"",
+            "Strong chef"
+          ],
+          "ans": 1,
+          "a": "Yam flexes: \"The deeper the squish, the higher the bounce!\" Taro: \"Whoa, don’t bounce out of the bowl!\""
+        },
+        {
+          "q": "Yam: \"If we open a dessert stand, who is manager on Sundays?\"",
+          "hint": "Self-care day!",
+          "opts": [
+            "Rock paper scissors",
+            "\"Neither—Sundays we hang a ‘Closed for Cozy Rest’ sign!\"",
+            "Flip a coin"
+          ],
+          "ans": 1,
+          "a": "Taro: \"Unanimously approved—rest day is sacred!\""
+        },
+        {
+          "q": "Taro: \"Why do folks save the last chewy bite for the very end of the bowl?\"",
+          "hint": "Sweet finale!",
+          "opts": [
+            "Hard to scoop",
+            "\"Because the best little joy deserves a slow finale!\"",
+            "Too hot"
+          ],
+          "ans": 1,
+          "a": "Yam smiles: \"Just like saving this peaceful moment for yourself today!\""
+        },
+        {
+          "q": "[Secret Gem] What if feeling soft makes you worry you aren’t tough enough?",
+          "hint": "Duo’s proud motto!",
+          "opts": [
+            "Grow spikes",
+            "\"Soft and bouncy isn’t weak—it is maximum resilience!\"",
+            "Freeze solid"
+          ],
+          "ans": 1,
+          "a": "Both shout together: \"Squishy, resilient, and sweet—that is peak cozy strength!\"",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "firefly_jar",
+      "category": "late_trivia",
+      "age": 25,
+      "distance": "0.7 km",
+      "matchPct": 98,
+      "name": "螢火蟲燈匠",
+      "nameEn": "Lantern Firefly",
+      "role": "夏夜林道 · 微光自然冷知識",
+      "roleEn": "Summer Trail · Glowing Nature Trivia",
+      "status": "提著小玻璃燈巡邏森林小徑",
+      "statusEn": "Patrolling the forest trail with a tiny lantern",
+      "color": "#7E9958",
+      "soft": "rgba(126,153,88,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 455,
+      "fx": "owl",
+      "favSnack": "pudding",
+      "dislikeSnack": "soda",
+      "tags": [
+        "森林微光",
+        "自然冷知識",
+        "溫柔提燈"
+      ],
+      "tagsEn": [
+        "Forest Glow",
+        "Nature Facts",
+        "Gentle Light"
+      ],
+      "promptQ": "我發光的秘密",
+      "promptA": "我的光幾乎不發熱，只為了在黑夜裡輕輕告訴你：「我在這！」",
+      "promptQEn": "Secret behind my glow",
+      "promptAEn": "100% cool light—zero burn, just softly signaling \"I am right here!\"",
+      "avatarStyle": {
+        "bg": [
+          "#2D3833",
+          "#3F4F44"
+        ],
+        "scene": "night",
+        "accessory": "firefly",
+        "cheeks": "#F6E199"
+      },
+      "greeting": [
+        "微光閃閃～歡迎走進今晚的夏夜森林小徑。",
+        "提著小燈，跟你分享一個超療癒的自然冷知識："
+      ],
+      "greetingEn": [
+        "Twinkle~ Welcome to tonight’s quiet firefly trail.",
+        "Holding up my lantern to share a sweet nature wonder:"
+      ],
+      "stickerReplies": {
+        "laugh": "林道上的螢火蟲全都被你的笑聲點亮了！",
+        "freeze": "夏夜微風吹來，涼涼的好舒服！",
+        "eyeroll": "眨眨眼睛，連星星都在對你閃喔！",
+        "clap": "森林裡葉子沙沙響，像在替你鼓掌！",
+        "shock": "大自然是不是比童話書還浪漫？",
+        "tea": "喝一口熱花草茶，聽林間晚風吧。",
+        "perfect": "滿分星光！幫你把這段微光存進罐子！",
+        "hug": "溫柔的微光抱抱，照亮你腳前一小步。"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Every firefly on the trail just lit up at your laugh!",
+        "freeze": "Cool summer forest breeze—feels so refreshing!",
+        "eyeroll": "Blink softly—the stars are winking back at you!",
+        "clap": "Leaves rustling gently like quiet forest applause!",
+        "shock": "Isn’t nature sweeter than a storybook?",
+        "tea": "Sip warm herbal tea beneath the night canopy.",
+        "perfect": "10/10 Starlight! Bottling this soft glow for you!",
+        "hug": "A warm lantern hug lighting the next gentle step ahead."
+      },
+      "jokes": [
+        {
+          "q": "螢火蟲發出的光，為什麼比人類的燈泡還神奇？（真實冷知識！）",
+          "hint": "摸起來完全不會燙手喔！",
+          "opts": [
+            "會變七彩",
+            "能量轉化率接近 100%，完全是溫柔不燙手的「冷光」",
+            "不用充電"
+          ],
+          "ans": 1,
+          "a": "真的！人類舊燈泡 90% 變熱浪費掉，螢火蟲幾乎 100% 轉成溫柔不燙人的光——溫柔其實超有效率！"
+        },
+        {
+          "q": "為什麼大象看到人類時，大腦亮起的區域竟然跟人類看到小狗時一樣？（暖心趣味說法）",
+          "hint": "在牠們眼裡我們小小一隻…",
+          "opts": [
+            "以為是花生",
+            "牠們可能也覺得我們圓滾滾超可愛！",
+            "聲音很像"
+          ],
+          "ans": 1,
+          "a": "想想這畫面就超療癒：在溫柔的巨象眼裡，走過去的我們搞不好像軟萌小布偶一樣值得疼愛！"
+        },
+        {
+          "q": "海豚互相打招呼時，為什麼會發出獨一無二的口哨聲？（真實冷知識！）",
+          "hint": "就像互叫綽號！",
+          "opts": [
+            "練習唱歌",
+            "每隻海豚都有專屬的「簽名口哨」，就是牠們的名字！",
+            "驅趕水母"
+          ],
+          "ans": 1,
+          "a": "沒錯！牠們會記住老朋友的名字口哨，分開二十年重逢都還叫得出來！"
+        },
+        {
+          "q": "為什麼大樹在森林地底下從來不孤單？（真實生態！）",
+          "hint": "地底下的「樹聯網」…",
+          "opts": [
+            "樹根打結",
+            "樹根與菌絲相連，強壯的樹會悄悄送養分給虛弱的小樹",
+            "蚯蚓傳話"
+          ],
+          "ans": 1,
+          "a": "森林地底藏著「木聯網（Wood Wide Web）」，大樹真的會默默分養分給生病或照不到陽光的鄰居！"
+        },
+        {
+          "q": "為什麼松鼠藏了一大堆堅果，常常忘記藏在哪裡，森林卻很感謝牠？",
+          "hint": "明年春天會發生什麼？",
+          "opts": [
+            "給小鳥吃",
+            "忘記的橡果默默長成了數百萬棵新大樹！",
+            "土壤變鬆"
+          ],
+          "ans": 1,
+          "a": "靠著松鼠可愛的小迷糊，地球上長出了無數片茂密森林——偶爾糊塗也能種出奇蹟！"
+        },
+        {
+          "q": "【私藏神梗】一隻小小螢火蟲的光這麼微弱，為什麼還願意亮起來？",
+          "hint": "燈匠的深夜告白…",
+          "opts": [
+            "忘記關燈",
+            "因為在暗處時，哪怕一點點微光就足以讓人看見方向",
+            "習慣了"
+          ],
+          "ans": 1,
+          "a": "你不需要變成耀眼的太陽，此刻閃著小小暖光的你，對這個世界已經珍貴無比。",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Why is a firefly’s glow more amazing than a standard lightbulb? (Real science!)",
+          "hint": "Never burns your fingers!",
+          "opts": [
+            "Changes colors",
+            "Nearly 100% cool light with almost zero wasted heat",
+            "Runs on dew"
+          ],
+          "ans": 1,
+          "a": "True fact! Fireflies convert nearly 100% of their energy into soft, gentle cool light—gentleness is peak efficiency!"
+        },
+        {
+          "q": "Why do dolphins whistle a unique melody when meeting a friend? (Real fact!)",
+          "hint": "Like calling someone’s nickname!",
+          "opts": [
+            "Singing practice",
+            "Every dolphin has a unique \"signature whistle\" name!",
+            "Echo check"
+          ],
+          "ans": 1,
+          "a": "Dolphins give themselves signature names and can remember an old friend’s whistle even 20 years later!"
+        },
+        {
+          "q": "Why are trees in a forest never truly alone underground? (Real ecology!)",
+          "hint": "The Wood Wide Web!",
+          "opts": [
+            "Tangled roots",
+            "Fungal networks let stronger trees share nutrients with struggling neighbors",
+            "Chatty worms"
+          ],
+          "ans": 1,
+          "a": "Through the Wood Wide Web, healthy trees quietly send extra sugar and nutrients to seedlings in the shade!"
+        },
+        {
+          "q": "Squirrels forget where they bury tons of acorns—why does the forest cheer for them?",
+          "hint": "Wait until spring!",
+          "opts": [
+            "Free snacks",
+            "Those forgotten acorns sprout into millions of new oak trees!",
+            "Fluffy soil"
+          ],
+          "ans": 1,
+          "a": "Squirrels’ adorable forgetfulness plants entire forests—even our tiny slip-ups can bloom into something wonderful!"
+        },
+        {
+          "q": "Why do penguins huddle in rotating circles during polar storms?",
+          "hint": "Teamwork!",
+          "opts": [
+            "Dancing",
+            "They take turns on the outside so nobody stays cold for long",
+            "Looking for fish"
+          ],
+          "ans": 1,
+          "a": "They slowly rotate inward and outward so every single neighbor gets a turn in the warmest center!"
+        },
+        {
+          "q": "[Secret Gem] Why does a tiny firefly bother glowing in such a huge night sky?",
+          "hint": "Lantern Keeper’s secret...",
+          "opts": [
+            "Stuck switch",
+            "In the quiet dark, even one tiny warm light is enough to comfort a traveler",
+            "Habit"
+          ],
+          "ans": 1,
+          "a": "You never have to shine like the noon sun—your small gentle warmth right now is already more than enough.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "star_otter",
+      "category": "late_trivia",
+      "age": 26,
+      "distance": "1.3 km",
+      "matchPct": 98,
+      "name": "觀星海獺",
+      "nameEn": "Stargazer Otter",
+      "role": "月光碼頭 · 海洋與星空趣聞",
+      "roleEn": "Moonlit Pier · Ocean & Star Trivia",
+      "status": "仰漂在水面上數流星並緊握幸運石",
+      "statusEn": "Floating on my back counting meteors with my lucky pebble",
+      "color": "#5D7B91",
+      "soft": "rgba(93,123,145,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 395,
+      "fx": "owl",
+      "favSnack": "pancake",
+      "dislikeSnack": "daifuku",
+      "tags": [
+        "幸運石口袋",
+        "仰漂觀星",
+        "海洋冷知識"
+      ],
+      "tagsEn": [
+        "Pebble Pocket",
+        "Stargazing",
+        "Ocean Trivia"
+      ],
+      "promptQ": "我口袋裡永遠裝著什麼",
+      "promptA": "一顆圓滾滾的幸運鵝卵石，和三則讓人想微笑的海洋小知識！",
+      "promptQEn": "Always tucked in my pocket",
+      "promptAEn": "My favorite smooth pebble and three heartwarming ocean facts!",
+      "avatarStyle": {
+        "bg": [
+          "#2D3B4A",
+          "#445C73"
+        ],
+        "scene": "night",
+        "accessory": "otter",
+        "cheeks": "#F3C0B8"
+      },
+      "greeting": [
+        "咕啾！水波輕輕晃，來跟我一起仰漂看今晚的星星嗎？",
+        "聽聽看這個海獺最愛的真實小知識："
+      ],
+      "greetingEn": [
+        "Splash~ The tide is calm tonight—wanna float and stargaze together?",
+        "Here is a favorite true ocean wonder:"
+      ],
+      "stickerReplies": {
+        "laugh": "海面被你的笑聲照得亮晶晶的！",
+        "freeze": "海水有點涼，我用小肚皮幫你暖手！",
+        "eyeroll": "仰躺翻個白眼剛好看到北斗七星喔！",
+        "clap": "用雙爪啪啪拍出可愛小水花！",
+        "shock": "宇宙跟大海藏了好多彩蛋對吧？",
+        "tea": "碼頭邊喝熱茶看月亮，滿分夜景！",
+        "perfect": "滿分！把我最亮的貝殼借你許願！",
+        "hug": "緊緊牽住你的手，不會讓你被浪漂走的！"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Your laugh just made the whole bay shimmer!",
+        "freeze": "Tide feels cool—warm your paws right here!",
+        "eyeroll": "Rolling your eyes upward? Oh look, you spotted the Big Dipper!",
+        "clap": "Happy paw-claps splashing tiny sparkles!",
+        "shock": "The ocean and sky hide so many sweet surprises!",
+        "tea": "Warm tea on a moonlit pier—pure magic!",
+        "perfect": "10/10! Lending you my shiniest wishing shell!",
+        "hug": "Holding your hand tight so no wave drifts us apart!"
+      },
+      "jokes": [
+        {
+          "q": "海獺的腋下長了一個秘密毛皮口袋，牠除了放食物還會隨身珍藏什麼？（真實冷知識！）",
+          "hint": "敲貝殼的好幫手！",
+          "opts": [
+            "小海草",
+            "一顆挑了很久、最合手的專屬幸運小石頭！",
+            "珍珠"
+          ],
+          "ans": 1,
+          "a": "真的！海獺會把最喜歡的那顆石頭珍藏好幾年，甚至拿給同伴炫耀——就像收藏帶來安心的小物件！"
+        },
+        {
+          "q": "為什麼海獺一家在海上睡覺時，常常把海帶纏在自己身上？（真實冷知識！）",
+          "hint": "天然安全帶！",
+          "opts": [
+            "當棉被",
+            "當作溫柔的天然船錨，睡醒還會在原地！",
+            "當零食"
+          ],
+          "ans": 1,
+          "a": "超聰明對吧！捲一圈海帶當安全帶，就能安心飄在水面上睡大頭覺！"
+        },
+        {
+          "q": "為什麼蜜蜂吃飽花蜜太累時，有時候會做出超萌舉動？（真實生態！）",
+          "hint": "牠們找不到家附近的小床，只好…",
+          "opts": [
+            "飛回蜂巢",
+            "兩隻屁股翹高高，一起蜷在花朵裡睡午覺！",
+            "停在樹幹"
+          ],
+          "ans": 1,
+          "a": "攝影師真的拍過！累壞的蜜蜂會拉著夥伴的小腳，一起在鬱金香花杯裡打盹！"
+        },
+        {
+          "q": "土星的密度其實非常輕，如果有一座宇宙級超大浴缸，把土星放進去會發生什麼？（真實天文！）",
+          "hint": "密度比水還要小！",
+          "opts": [
+            "馬上沉底",
+            "它會像一顆超大的黃色橡皮鴨一樣浮在水面上！",
+            "融化掉"
+          ],
+          "ans": 1,
+          "a": "土星平均密度只有水的 0.7 倍，是全太陽系最輕盈的超級大浮球！"
+        },
+        {
+          "q": "企鵝與海獺誰的毛皮比較密？海獺每平方英吋竟然長了多少根毛？",
+          "hint": "比人類整顆頭的頭髮還要多好幾倍！",
+          "opts": [
+            "一萬根",
+            "高達一百萬根！是動物界最厚實的天然羽絨衣！",
+            "十萬根"
+          ],
+          "ans": 1,
+          "a": "高達 100 萬根超細絨毛！所以冰冰的海水根本碰不到牠們暖呼呼的皮膚！"
+        },
+        {
+          "q": "【私藏神梗】為什麼觀星海獺總喜歡仰著漂浮、面朝天空？",
+          "hint": "海獺的小心法…",
+          "opts": [
+            "怕暈浪",
+            "因為換個躺姿，連原本擋路的浪花都變成輕輕搖晃的搖籃",
+            "方便抓魚"
+          ],
+          "ans": 1,
+          "a": "當世界晃得讓人頭暈時，偶爾像海獺一樣鬆開力氣浮起來，讓星星陪你漂一會兒吧！",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Sea otters have a built-in fur pocket under their arm. What treasure do they keep in it for years? (Real fact!)",
+          "hint": "Smooth & round!",
+          "opts": [
+            "Seaweed",
+            "Their one favorite lucky pebble!",
+            "Pearls"
+          ],
+          "ans": 1,
+          "a": "True! Many sea otters cherish one favorite rock for years—like a little pocket talisman!"
+        },
+        {
+          "q": "Why do sea otters wrap themselves in kelp before napping at sea? (Real fact!)",
+          "hint": "Ocean seatbelt!",
+          "opts": [
+            "As a blanket",
+            "As a gentle natural anchor so they wake up right where they fell asleep",
+            "Midnight snack"
+          ],
+          "ans": 1,
+          "a": "Kelp acts like a cozy anchor belt so they can nap peacefully under the stars!"
+        },
+        {
+          "q": "What adorable thing do tired bumblebees sometimes do when too sleepy to fly home? (Real fact!)",
+          "hint": "Look inside a flower!",
+          "opts": [
+            "Land on rocks",
+            "Curl up and nap together inside flower petals!",
+            "Buzz louder"
+          ],
+          "ans": 1,
+          "a": "Wildlife photographers really caught sleepy bees holding tiny legs and napping inside blossoms!"
+        },
+        {
+          "q": "Saturn is less dense than water. What would happen if you placed Saturn in a cosmic bathtub? (Real astronomy!)",
+          "hint": "Lighter than water!",
+          "opts": [
+            "Sink fast",
+            "It would float like a giant golden bath toy!",
+            "Fizz away"
+          ],
+          "ans": 1,
+          "a": "Saturn’s average density is lower than water—it is our solar system’s grandest floating ring!"
+        },
+        {
+          "q": "How many soft hairs pack into ONE square inch of sea otter fur? (Real fact!)",
+          "hint": "Way more than a whole human head!",
+          "opts": [
+            "10,000",
+            "Up to 1,000,000 hairs—nature’s plushest winter coat!",
+            "50,000"
+          ],
+          "ans": 1,
+          "a": "Up to one million hairs per square inch—keeping them toasty even in chilly Pacific tides!"
+        },
+        {
+          "q": "[Secret Gem] Why does Stargazer Otter love floating face-up when waves get choppy?",
+          "hint": "Otter philosophy...",
+          "opts": [
+            "Better fishing",
+            "Relaxing on your back turns choppy waves into a gentle rocking cradle",
+            "Avoids splashes"
+          ],
+          "ans": 1,
+          "a": "When life feels choppy, sometimes loosening your grip and letting the tide rock you gently is the bravest move.",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "tea_whale",
+      "category": "late_trivia",
+      "age": 30,
+      "distance": "2.4 km",
+      "matchPct": 97,
+      "name": "茶壺小鯨",
+      "nameEn": "Teapot Whale",
+      "role": "雲海茶席 · 慢調療癒故事",
+      "roleEn": "Cloud Sea Tea · Gentle Wonder Tales",
+      "status": "從頭頂噴出淡淡洋甘菊茶香雲霧",
+      "statusEn": "Spouting gentle chamomile steam clouds",
+      "color": "#637C91",
+      "soft": "rgba(99,124,145,0.16)",
+      "wp": "wp-manzai",
+      "pitch": 260,
+      "fx": "owl",
+      "favSnack": "hot_tea",
+      "dislikeSnack": "pudding",
+      "tags": [
+        "雲海鯨魚",
+        "洋甘菊霧",
+        "低音療癒"
+      ],
+      "tagsEn": [
+        "Cloud Whale",
+        "Chamomile Mist",
+        "Deep Calm"
+      ],
+      "promptQ": "陪你度過深夜的方式",
+      "promptA": "噴出一朵香香的洋甘菊雲，用低沉溫柔的鯨鳴講冷知識哄你放鬆。",
+      "promptQEn": "How I keep you company late at night",
+      "promptAEn": "Puffing a chamomile cloud and humming soothing trivia in a deep calm bass.",
+      "avatarStyle": {
+        "bg": [
+          "#344454",
+          "#4B6278"
+        ],
+        "scene": "night",
+        "accessory": "whale",
+        "cheeks": "#F3C7C0"
+      },
+      "greeting": [
+        "嗚——（低沉溫柔的鯨鳴）今晚的雲海很安靜，歡迎登背喝茶。",
+        "送給你一則從深海撈上來的溫柔小知識："
+      ],
+      "greetingEn": [
+        "Hummm~ (gentle deep whale song) The cloud sea is peaceful tonight. Climb aboard for tea.",
+        "Here is a tender wonder brought up from the quiet deep:"
+      ],
+      "stickerReplies": {
+        "laugh": "頭頂快樂噴出一道小小彩虹水霧！",
+        "freeze": "哈哈連海風都被這笑點吹涼了！",
+        "eyeroll": "慢慢來，海上的雲從來不趕路喔。",
+        "clap": "尾鰭輕拍雲海，為你鼓掌！",
+        "shock": "世界很大，可愛的小細節藏在每個角落對吧？",
+        "tea": "太棒了！這壺洋甘菊茶我們一起慢慢喝！",
+        "perfect": "滿分！雲海裡升起一輪暖暖滿月！",
+        "hug": "寬闊又安穩的鯨背擁抱，讓你好好靠著。"
+      },
+      "stickerRepliesEn": {
+        "laugh": "Happy spout—shooting a tiny rainbow mist upward!",
+        "freeze": "Haha, even the sea breeze chilled a degree!",
+        "eyeroll": "Take your time—ocean clouds never rush.",
+        "clap": "Gentle tail-fin splashes applauding you!",
+        "shock": "Such a vast world full of tiny tender wonders, right?",
+        "tea": "Perfect! Let’s steep this chamomile pot together!",
+        "perfect": "10/10! A warm golden moon rises over the cloud sea!",
+        "hug": "A wide, steady whale-back hug—rest your head anytime."
+      },
+      "jokes": [
+        {
+          "q": "座頭鯨每年都會創作全新的「年度流行金曲」，而且全片海洋的鯨魚竟然會？（真實生物學！）",
+          "hint": "超大型海洋 KTV！",
+          "opts": [
+            "各唱各的",
+            "跨越數千公里互相學會，全海域一起大合唱同一首新歌！",
+            "只唱老歌"
+          ],
+          "ans": 1,
+          "a": "真的！科學家發現鯨魚的歌聲會像流行樂一樣在整個太平洋傳唱，牠們根本是深海歌友會！"
+        },
+        {
+          "q": "為什麼太空人從宇宙看地球時，常會產生一種極度平靜與溫柔的「總觀效應」？",
+          "hint": "換個大視野看世界…",
+          "opts": [
+            "重力變小",
+            "在藍色星球面前，原本糾結的小煩惱瞬間變得像沙粒一樣輕",
+            "星星太亮"
+          ],
+          "ans": 1,
+          "a": "站在高處深吸一口氣，我們就能溫柔告訴自己：今天的這道烏雲，只是大天空裡的一小片。"
+        },
+        {
+          "q": "為什麼貓頭鷹飛起來幾乎完全沒有聲音？（真實結構！）",
+          "hint": "羽毛邊緣的秘密設計…",
+          "opts": [
+            "飛得很慢",
+            "翅膀羽毛邊緣有絨毛梳齒，能像靜音拖鞋一樣吸收風聲！",
+            "體重很輕"
+          ],
+          "ans": 1,
+          "a": "大自然的頂級降噪設計——連新幹線列車頭都是向鳥類學靜音的喔！"
+        },
+        {
+          "q": "牛群竟然也有「摯友制度」！當兩頭好朋友牛待在一起時會發生什麼？（真實研究！）",
+          "hint": "跟人類跟閨蜜在一起一樣！",
+          "opts": [
+            "吃比較快",
+            "牠們的心率會明顯下降、壓力荷爾蒙變低！",
+            "一直哞哞叫"
+          ],
+          "ans": 1,
+          "a": "真的有論文證實！只要好朋友在旁邊安靜陪伴，牛牛的心跳就會立刻變得平穩安心！"
+        },
+        {
+          "q": "為什麼洋甘菊的英文 Chamomile 原意是「地上的小蘋果」？",
+          "hint": "聞聞看它的花香！",
+          "opts": [
+            "長得像蘋果",
+            "因為新鮮花朵散發淡淡清甜蘋果香，從古希臘就用來安神助眠！",
+            "長在蘋果樹下"
+          ],
+          "ans": 1,
+          "a": "古人散步聞到草地上甜甜的蘋果花香，便拿來泡出流傳千年的睡前安心茶！"
+        },
+        {
+          "q": "【私藏神梗】傳說中的「52 赫茲孤獨鯨魚」，後來科學家其實發現了什麼好消息？",
+          "hint": "超暖的真實後續！",
+          "opts": [
+            "牠搬家了",
+            "後來研究陸續記錄到同伴回應，而且全地球有好多人類都愛著牠！",
+            "牠改頻率了"
+          ],
+          "ans": 1,
+          "a": "即使頻率跟別人不太一樣，也絕不代表不會被聽見——在平安空間，你的頻率隨時都有人溫柔接住。",
+          "secret": true
+        }
+      ],
+      "jokesEn": [
+        {
+          "q": "Humpback whales compose brand-new songs every year—what happens next across the ocean? (Real biology!)",
+          "hint": "Pacific-wide karaoke!",
+          "opts": [
+            "Solo acts",
+            "Whales thousands of miles away learn the same hit melody and sing together!",
+            "Only classics"
+          ],
+          "ans": 1,
+          "a": "Scientists found whale songs spread like chart-topping hits across entire oceans—giant gentle choir practice!"
+        },
+        {
+          "q": "Cows actually have \"best friends\"! What happens when a cow stands near her favorite buddy? (Real study!)",
+          "hint": "Just like humans with dear friends!",
+          "opts": [
+            "Eats faster",
+            "Her heart rate drops and stress levels visibly fall!",
+            "Moos louder"
+          ],
+          "ans": 1,
+          "a": "Real research proved it: simply standing quietly next to a trusted friend calms a cow’s heartbeat!"
+        },
+        {
+          "q": "Why does the name \"chamomile\" come from Greek words meaning \"ground apple\"? (Real botany!)",
+          "hint": "Take a gentle sniff!",
+          "opts": [
+            "Round petals",
+            "Fresh blooms smell softly like sweet apples and have soothed sleep for millennia!",
+            "Grows on trees"
+          ],
+          "ans": 1,
+          "a": "Ancient wanderers caught its faint apple-blossom scent and brewed the world’s favorite bedtime tea!"
+        },
+        {
+          "q": "Why are owls able to glide through midnight skies in near-total silence? (Real physics!)",
+          "hint": "Built-in fluffy slippers!",
+          "opts": [
+            "Tiny wings",
+            "Velvety comb-edged feathers break up wind turbulence silently!",
+            "Hollow bones"
+          ],
+          "ans": 1,
+          "a": "Nature’s ultimate noise-canceling design—so quiet it inspired quiet high-speed trains!"
+        },
+        {
+          "q": "What happens inside the brain during a slow 20-second hug or comforting deep breath?",
+          "hint": "Warm chemistry!",
+          "opts": [
+            "Nothing",
+            "Your body releases oxytocin and gently dials down cortisol!",
+            "Instant nap"
+          ],
+          "ans": 1,
+          "a": "Your nervous system receives an unmistakable safety signal and gently shifts toward calm."
+        },
+        {
+          "q": "[Secret Gem] What heartwarming truth comforts everyone who loves the story of the 52-Hertz Whale?",
+          "hint": "About unique frequencies...",
+          "opts": [
+            "It sang louder",
+            "Even a unique frequency is heard, cherished, and never truly alone",
+            "Swam south"
+          ],
+          "ans": 1,
+          "a": "Having a frequency all your own never means you don’t belong—here in Safe Space, your voice is always gently heard.",
+          "secret": true
+        }
+      ]
+    }
+  ]
+}

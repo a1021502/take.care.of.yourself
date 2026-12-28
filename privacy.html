@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4E6E44">
+    <meta name="description" content="Safe Space 平安空間隱私權政策、網路邊界說明與非醫療臨床聲明 — 100% 本機優先、零追蹤、零廣告">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Safe Space 平安空間 — 隱私權政策與臨床聲明">
+    <meta property="og:description" content="了解平安空間如何以 100% 本機優先架構與 AES-256-GCM 端對端加密保護你的每一段心事。">
+    <title>隱私權政策與臨床聲明 — Safe Space 平安空間</title>
+    <link rel="icon" type="image/svg+xml" href="./images/icon-dough.svg">
+    <style>
+        :root {
+            --primary: #7A9F6E;
+            --primary-btn: #4E6E44;
+            --primary-dark: #3E5A36;
+            --primary-light: #EBF2EA;
+            --bg: #FCFAF7;
+            --card: #FFFFFF;
+            --ink: #524B48;
+            --sub: #66605C;
+            --warm: #A94735;
+            --warm-bg: #FCF0EC;
+            --border: rgba(82, 75, 72, 0.12);
+            --shadow: 0 10px 28px rgba(92, 85, 82, 0.07);
+        }
+        * { box-sizing: border-box; }
+        :focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }
+        body {
+            margin: 0;
+            font-family: "Zen Maru Gothic", "PingFang TC", "Hiragino Maru Gothic ProN", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 10% 6%, rgba(235, 242, 234, 0.85), transparent 42%),
+                        radial-gradient(circle at 90% 10%, rgba(246, 224, 178, 0.28), transparent 38%),
+                        var(--bg);
+            color: var(--ink);
+            line-height: 1.78;
+        }
+        .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+        nav {
+            position: sticky; top: 0; z-index: 20;
+            background: rgba(252, 250, 247, 0.92); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px; gap: 12px;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-weight: 900; font-size: 1rem; color: var(--primary-dark); text-decoration: none;
+        }
+        .nav-actions { display: flex; align-items: center; gap: 8px; }
+        .pill-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; border-radius: 999px; font-family: inherit;
+            font-size: 0.82rem; font-weight: 800; text-decoration: none;
+            white-space: nowrap; flex-shrink: 0;
+            border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
+            cursor: pointer; transition: transform 0.16s, border-color 0.2s, background 0.2s;
+        }
+        .pill-btn:hover { border-color: var(--primary); }
+        .pill-btn.primary { background: var(--primary-btn); border-color: var(--primary-btn); color: #FFFFFF; }
+        .pill-btn.primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+        @media (max-width: 460px) {
+            .brand { font-size: 0.9rem; gap: 6px; }
+            .pill-btn { padding: 7px 11px; font-size: 0.76rem; }
+        }
+        header.page-head {
+            padding: 40px 0 24px;
+        }
+        .kicker {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 13px; border-radius: 999px;
+            background: var(--primary-light); color: var(--primary-dark);
+            font-size: 0.78rem; font-weight: 800; margin-bottom: 12px;
+        }
+        h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3.6vw, 2.25rem); line-height: 1.28; color: var(--ink); }
+        .meta-line { margin: 0; font-size: 0.86rem; color: var(--sub); font-weight: 700; }
+        .summary-banner {
+            margin: 22px 0 26px; padding: 18px 20px; border-radius: 20px;
+            background: var(--primary-light); border: 1.5px solid rgba(78, 110, 68, 0.22);
+            color: var(--primary-dark); font-size: 0.92rem; font-weight: 700;
+        }
+        .policy-card {
+            background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+            padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow);
+        }
+        .policy-card h2 {
+            margin: 0 0 10px; font-size: 1.12rem; color: var(--primary-dark);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .policy-card p { margin: 0 0 10px; font-size: 0.92rem; color: var(--ink); }
+        .policy-card p:last-child { margin-bottom: 0; }
+        .policy-card ul { margin: 6px 0 0; padding-left: 20px; font-size: 0.9rem; color: var(--ink); }
+        .policy-card li { margin-bottom: 6px; }
+        .policy-card li:last-child { margin-bottom: 0; }
+        .policy-table {
+            width: 100%; border-collapse: collapse; margin-top: 10px;
+            font-size: 0.86rem; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+        }
+        .policy-table th, .policy-table td {
+            padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .policy-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 800; }
+        .policy-table tr:last-child td { border-bottom: none; }
+        .crisis-box {
+            margin-top: 12px; padding: 15px 18px; border-radius: 16px;
+            background: var(--warm-bg); border: 1.5px solid rgba(169, 71, 53, 0.28);
+            color: var(--warm); font-size: 0.9rem;
+        }
+        .crisis-box strong { color: var(--warm); }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.84em; padding: 2px 6px; border-radius: 6px;
+            background: var(--primary-light); color: var(--primary-dark);
+        }
+        footer {
+            margin-top: 32px; padding: 24px 0 42px; border-top: 1px solid var(--border);
+            text-align: center; font-size: 0.82rem; color: var(--sub);
+        }
+        footer a { color: var(--primary-dark); font-weight: 800; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        .en-only { display: none !important; }
+        body.lang-en .zh-only { display: none !important; }
+        body.lang-en .en-only { display: inline !important; }
+        .en-block { display: none !important; }
+        body.lang-en .zh-block { display: none !important; }
+        body.lang-en .en-block { display: block !important; }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #9BC58B;
+                --primary-btn: #9BC58B;
+                --primary-dark: #BCE0AF;
+                --primary-light: #3D3A37;
+                --bg: #2C2927;
+                --card: #383533;
+                --ink: #EDE8E4;
+                --sub: #B8B0AA;
+                --warm: #F2A799;
+                --warm-bg: #45322F;
+                --border: rgba(255, 255, 255, 0.12);
+                --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+            }
+            body {
+                background: radial-gradient(circle at 10% 6%, rgba(78, 110, 68, 0.2), transparent 42%),
+                            radial-gradient(circle at 90% 10%, rgba(201, 155, 88, 0.12), transparent 38%),
+                            var(--bg);
+            }
+            nav { background: rgba(44, 41, 39, 0.92); }
+            .pill-btn.primary { color: #20251E; }
+            .pill-btn.primary:hover { background: #BCE0AF; border-color: #BCE0AF; color: #1B2019; }
+            .summary-banner { border-color: rgba(155, 197, 139, 0.3); }
+            .crisis-box { border-color: rgba(242, 167, 153, 0.32); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="wrap nav-inner">
+            <a href="./landing.html" class="brand" id="pv-brand-link">
+                <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <path d="M50 18C31 18 13 33 13 61C13 84 27 94 50 94C73 94 87 84 87 61C87 33 69 18 50 18Z" fill="#FFFDF8" stroke="#5C5552" stroke-width="4"/>
+                    <circle cx="36" cy="56" r="4" fill="#5C5552"/><circle cx="34.6" cy="54.6" r="1.4" fill="#FFFFFF"/>
+                    <circle cx="64" cy="56" r="4" fill="#5C5552"/><circle cx="62.6" cy="54.6" r="1.4" fill="#FFFFFF"/>
+                    <ellipse cx="29" cy="64" rx="5" ry="3" fill="#F5BDB2"/><ellipse cx="71" cy="64" rx="5" ry="3" fill="#F5BDB2"/>
+                    <path d="M45 67 Q50 72 55 67" stroke="#5C5552" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span>Safe Space <span class="zh-only">平安空間</span></span>
+            </a>
+            <div class="nav-actions">
+                <button type="button" class="pill-btn" id="pv-lang-btn">English</button>
+                <a href="./index.html" class="pill-btn primary" id="pv-app-link">
+                    <span class="zh-only">回到溫室</span>
+                    <span class="en-only">Open App</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wrap">
+        <header class="page-head">
+            <div class="kicker">
+                <span class="zh-only">100% 本機優先・零追蹤・零廣告</span>
+                <span class="en-only">100% Local-First · Zero Tracking · Zero Ads</span>
+            </div>
+            <h1>
+                <span class="zh-only">隱私權政策、網路邊界與臨床聲明</span>
+                <span class="en-only">Privacy Policy, Network Boundary &amp; Clinical Notice</span>
+            </h1>
+            <p class="meta-line">
+                <span class="zh-only">適用版本：Safe Space 平安空間 v4.5.0（PWA、單檔離線版與 iOS / Android 原生封裝）｜最後更新：2026 年 12 月</span>
+                <span class="en-only">Applies to: Safe Space v4.5.0 (PWA, Standalone Offline Build &amp; iOS / Android Native Apps) · Last Updated: December 2026</span>
+            </p>
+        </header>
+
+        <div class="summary-banner">
+            <span class="zh-only">核心承諾：平安空間不需要註冊帳號、不內嵌廣告或分析追蹤器，也不蒐集你的情緒紀錄、日記、塗鴉、錄音或任何可識別個人身分的資料（PII）。你寫下的一切，預設只留在你自己的裝置中。</span>
+            <span class="en-only">Core Promise: Safe Space requires no account, contains zero ads or analytics trackers, and collects no journals, mood logs, drawings, audio recordings, or personally identifiable information (PII). By default, everything stays strictly on your own device.</span>
+        </div>
+
+        <section class="policy-card">
+            <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="zh-only">1. 本機優先資料儲存（我們不蒐集任何個資）</span>
+                <span class="en-only">1. Local-First Data Storage (Zero Personal Data Collected)</span>
+            </h2>
+            <p class="zh-block">平安空間採用 100% 本機優先（Local-First）架構設計，無須註冊登入，也沒有任何背景遙測或第三方行銷 SDK：</p>
+            <p class="en-block">Safe Space is engineered as a 100% local-first application with no mandatory registration, no background telemetry, and no third-party advertising or analytics SDKs:</p>
+            <ul>
+                <li><span class="zh-only">所有情緒氣象紀錄、DBT 技能練習筆記、煩惱寄放盒、給未來的信、情緒塗鴉、塔羅覺察日誌、微小行動花園、麵糰精靈養成進度與自錄呼吸引導語音，均僅儲存於您裝置本機的瀏覽器／App 儲存空間（<code>localStorage</code> 與 <code>IndexedDB</code>）。</span><span class="en-only">All mood weather logs, DBT skill notes, Worry Jar items, Future Letters, mood drawings, Tarot reflections, terrarium progress, Dough Nursery state, and custom breathing voice recordings are stored solely in your device's local storage (<code>localStorage</code> and <code>IndexedDB</code>).</span></li>
+                <li><span class="zh-only">「1 分鐘諮商前整理單（PDF / Markdown）」完全於您的裝置端本機即時產生，絕不經由外部伺服器轉檔。</span><span class="en-only">The 1-Minute Pre-Session Therapy Prep export (PDF / Markdown) is generated entirely on-device and is never sent to any external server for rendering.</span></li>
+                <li><span class="zh-only">心理諮商所與大專院校心輔中心之團體授權碼採本機離線校驗（FNV Base-36 結構驗證），兌換過程不會上傳學生或個案資料。</span><span class="en-only">Clinic and university counseling group codes are verified offline on-device using local checksums, ensuring zero client or student PII is transmitted.</span></li>
+            </ul>
+        </section>
+
+        <section class="policy-card">
+            <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" stroke="currentColor" stroke-width="1.7"/></svg>
+                <span class="zh-only">2. 明確的網路邊界說明（選用連線透明揭露）</span>
+                <span class="en-only">2. Explicit Network Boundary (Optional Connections Disclosed)</span>
+            </h2>
+            <p class="zh-block">本程式可在完全斷網或飛航模式下運作。僅當您主動使用以下選用功能時，裝置才會發出外部網路請求：</p>
+            <p class="en-block">Safe Space works completely offline. Outbound network requests occur only when you explicitly opt into one of the optional features below:</p>
+            <div style="overflow-x:auto;">
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th><span class="zh-only">選用功能</span><span class="en-only">Optional Feature</span></th>
+                            <th><span class="zh-only">連線對象與用途</span><span class="en-only">Destination &amp; Purpose</span></th>
+                            <th><span class="zh-only">使用者控制方式</span><span class="en-only">Your Control</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><span class="zh-only">毛孩療癒・線上實拍模式</span><span class="en-only">Pet Sanctuary Online Photos</span></strong></td>
+                            <td><span class="zh-only">僅讀取公開動物圖片／動圖 API（或您自架的毛孩 CDN），不附帶任何日記或個資。</span><span class="en-only">Fetches public animal photos/GIFs (or your custom pet CDN); sends zero journal or personal data.</span></td>
+                            <td><span class="zh-only">隨時可切換「安心精選／離線模式」以完全不連外網。</span><span class="en-only">Switch to Curated / Offline Mode anytime for zero external calls.</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong><span class="zh-only">零知識 E2EE 雲端同步</span><span class="en-only">Zero-Knowledge E2EE Cloud Sync</span></strong></td>
+                            <td><span class="zh-only">傳送至您自行填入之同步伺服器網址（例如您自架的 Cloudflare Worker）。資料離開裝置前已透過 WebCrypto <code>PBKDF2</code> + <code>AES-256-GCM</code> 端對端加密，伺服器僅存不可讀密文。</span><span class="en-only">Syncs only to a server URL you configure (such as your self-hosted Cloudflare Worker). Encrypted client-side via WebCrypto <code>PBKDF2</code> + <code>AES-256-GCM</code> before upload; servers receive opaque ciphertext only.</span></td>
+                            <td><span class="zh-only">預設關閉，完全由使用者主動設定並可隨時中斷。</span><span class="en-only">Disabled by default; strictly opt-in and removable anytime.</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong><span class="zh-only">線上圓體字型載入</span><span class="en-only">Optional Web Font Loading</span></strong></td>
+                            <td><span class="zh-only">於有網環境下非阻塞式向 Google Fonts 請求 Zen Maru Gothic 圓體，以優化排版柔和度。</span><span class="en-only">Non-blocking load of Zen Maru Gothic from Google Fonts when online for soft typography.</span></td>
+                            <td><span class="zh-only">於「設定 → 嚴格離線字型模式」一鍵開啟，即永久改用本機系統字型、零字型外連。</span><span class="en-only">Enable "Strict Offline Fonts" in Settings to use local system fonts with zero font requests.</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="policy-card">
+            <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="zh-only">3. 裝置權限用途揭露</span>
+                <span class="en-only">3. Device Permissions Disclosure</span>
+            </h2>
+            <ul>
+                <li><strong><span class="zh-only">麥克風（Microphone）</span><span class="en-only">Microphone</span></strong>：<span class="zh-only">僅在您主動點選「呼吸練習 → 語音棚 → 錄製個人引導語音」時請求。錄音檔僅寫入裝置本機 <code>IndexedDB</code>，絕不上傳。</span><span class="en-only">Requested only if you explicitly open Breathing &rarr; Voice Studio &rarr; Record Custom Voice. Audio clips stay strictly in on-device <code>IndexedDB</code>.</span></li>
+                <li><strong><span class="zh-only">生物辨識（Face ID / Touch ID / 指紋）</span><span class="en-only">Biometrics (Face ID / Touch ID)</span></strong>：<span class="zh-only">僅在您於設定中主動啟用「隱私鎖」並開啟快速解鎖時由作業系統安全晶片進行本機驗證，App 永遠不會取得您的生物特徵資料。</span><span class="en-only">Handled strictly by the OS secure enclave when you explicitly enable Privacy Lock; Safe Space never accesses raw biometric data.</span></li>
+                <li><strong><span class="zh-only">本機通知（Local Notifications）</span><span class="en-only">Local Notifications</span></strong>：<span class="zh-only">僅在您於「給未來的信」為信件設定到期日提醒時，於裝置本機排程提醒通知，無任何推播行銷通知。</span><span class="en-only">Scheduled locally on-device solely when you set a delivery reminder for a Future Letter; zero promotional push notifications.</span></li>
+                <li><strong><span class="zh-only">相簿儲存（Photo Library Write-Only）</span><span class="en-only">Photo Library Save (Write-Only)</span></strong>：<span class="zh-only">僅在您主動點擊下載療癒書籤、塗鴉明信片、玻璃瓶紀念卡或麵糰寫真時，將您生成的圖片存入相簿。</span><span class="en-only">Used only when you tap Save/Export on your own generated quote bookplate, mood drawing, terrarium postcard, or companion portrait.</span></li>
+            </ul>
+        </section>
+
+        <section class="policy-card">
+            <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="zh-only">4. 本機安全保護、加密備份與資料刪除權</span>
+                <span class="en-only">4. Local Security, Encrypted Backups &amp; Full Data Deletion</span>
+            </h2>
+            <ul>
+                <li><span class="zh-only"><strong>本機隱私鎖與生物辨識解鎖</strong>：支援 4 位數本機 PIN 碼（採 WebCrypto <code>PBKDF2-SHA256</code> 加鹽雜湊儲存，不存明文密碼）及手機指紋／臉部辨識快速解鎖（WebAuthn／系統安全晶片本機驗證），同時保持緊急 SOS 入口於鎖定狀態下免密碼可達。</span><span class="en-only"><strong>Local PIN &amp; Biometric Lock</strong>: Supports a 4-digit local PIN (salted WebCrypto <code>PBKDF2-SHA256</code> hash, never stored in plaintext) and mobile Fingerprint / Face ID unlock via local WebAuthn / OS secure enclave while keeping Crisis SOS accessible without a PIN.</span></li>
+                <li><span class="zh-only"><strong>加密時光膠囊備份（<code>.safebox</code>）</strong>：您可隨時將全部資料與多媒體透過自訂密碼進行 <code>AES-256-GCM</code> 加密匯出，並於新裝置自主還原；請妥善保管備份密碼，因零知識設計我們無法為您重設密碼。</span><span class="en-only"><strong>Encrypted Capsule Backup (<code>.safebox</code>)</strong>: Export all records and media encrypted with your own password via <code>AES-256-GCM</code> anytime. Because we never know your password, keep it safely stored.</span></li>
+                <li><span class="zh-only"><strong>完全刪除權</strong>：由於資料 100% 存於您的裝置，您隨時可於「設定 → 清除全部本機資料」或直接移除 App／清除瀏覽器網站資料，立即且不可逆地刪除所有紀錄。</span><span class="en-only"><strong>Complete Deletion</strong>: Because all data lives on your device, you can erase everything permanently anytime via Settings &rarr; Reset Local Data, or by uninstalling the app / clearing browser site data.</span></li>
+            </ul>
+        </section>
+
+        <section class="policy-card">
+            <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2L5 6.4v5.3c0 4.5 3 8.4 7 9.6 4-1.2 7-5.1 7-9.6V6.4L12 3.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span class="zh-only">5. 非醫療臨床聲明與緊急求助資源</span>
+                <span class="en-only">5. Non-Medical Clinical Disclaimer &amp; Crisis Resources</span>
+            </h2>
+            <p class="zh-block">平安空間是一款日常自我照顧、情緒覺察與心理諮商會談間輔助工具，內容參考正念、辯證行為治療（DBT）、焦點解決短期治療（SFBT）與敘事治療等心理衛教概念。本程式<strong>並非醫療器材，不提供醫療診斷、處方或臨床治療</strong>，亦無法取代精神科醫師、臨床心理師或諮商心理師之專業協助。</p>
+            <p class="en-block">Safe Space is a general wellness, emotional reflection, and between-session self-care companion inspired by mindfulness, DBT, SFBT, and Narrative psychoeducation. It is <strong>not a medical device</strong> and does not provide medical diagnosis, clinical treatment, or emergency intervention, nor does it replace licensed healthcare professionals.</p>
+            <div class="crisis-box">
+                <div class="zh-block">
+                    <strong>若您目前正處於急性情緒危機、或有傷害自己與他人的念頭，請立即尋求真人緊急協助：</strong><br>
+                    台灣衛福部 24 小時安心專線：<strong>1925</strong>（依舊愛我）｜生命線協談專線：<strong>1995</strong>｜張老師專線：<strong>1980</strong>｜緊急救護／報案：<strong>119 / 110</strong>
+                </div>
+                <div class="en-block">
+                    <strong>If you are in acute crisis or having thoughts of self-harm, please reach out to live emergency support right away:</strong><br>
+                    US &amp; Canada Suicide &amp; Crisis Lifeline: <strong>988</strong> (Call or Text) · Taiwan 24/7 Helpline: <strong>1925</strong> · Emergency Services: <strong>911 / 119 / local emergency number</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="policy-card">
+            <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="zh-only">6. 政策更新與聯絡方式</span>
+                <span class="en-only">6. Policy Updates &amp; Contact</span>
+            </h2>
+            <p class="zh-block">若未來版本因新增選用功能而需修訂本政策，我們將於此頁面標註最新生效日期，並堅持不回溯蒐集任何既有使用者的本機私密紀錄。如有隱私疑問、安全回報或心理諮商所／校園心輔中心合作洽詢，請聯繫開發維護團隊：<strong>Safe Space 平安空間團隊（Designed by 杜智平/杜皮）</strong>，或透過發佈平台與專案聯絡窗口與我們聯繫。</p>
+            <p class="en-block">If future releases introduce optional capabilities requiring updates to this notice, we will revise the date at the top of this page while preserving our strict zero-tracking, local-first commitment. For privacy questions, security disclosures, or clinic/campus partnership inquiries, please contact <strong>Safe Space Team (Designed by Chih-Ping Tu)</strong> via our official distribution page or support channel.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p style="margin:0 0 8px;">
+                <a href="./landing.html" id="pv-foot-landing"><span class="zh-only">產品介紹頁</span><span class="en-only">Product Overview</span></a>
+                &nbsp;·&nbsp;
+                <a href="./index.html" id="pv-foot-app"><span class="zh-only">進入平安空間 App</span><span class="en-only">Open Safe Space App</span></a>
+            </p>
+            <p style="margin:0;">Safe Space 平安空間 v4.5.0 · Designed by 杜智平/杜皮</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('pv-lang-btn');
+            const applyLang = (en) => {
+                document.body.classList.toggle('lang-en', en);
+                document.documentElement.lang = en ? 'en' : 'zh-TW';
+                if (btn) btn.textContent = en ? '繁體中文' : 'English';
+                document.title = en
+                    ? 'Privacy Policy & Clinical Notice — Safe Space'
+                    : '隱私權政策與臨床聲明 — Safe Space 平安空間';
+                const q = en ? '?lang=en' : '';
+                ['pv-brand-link', 'pv-foot-landing'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.setAttribute('href', './landing.html' + q);
+                });
+                ['pv-app-link', 'pv-foot-app'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.setAttribute('href', './index.html' + q);
+                });
+            };
+            const initEn = new URLSearchParams(window.location.search).get('lang') === 'en';
+            if (initEn) applyLang(true);
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    applyLang(!document.body.classList.contains('lang-en'));
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

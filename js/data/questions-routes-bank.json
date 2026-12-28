@@ -1,0 +1,784 @@
+{
+  "strengthPebbles": [
+    [
+      "忍耐力",
+      "Patience"
+    ],
+    [
+      "幽默感",
+      "Humor"
+    ],
+    [
+      "柔軟心",
+      "Gentleness"
+    ],
+    [
+      "好奇心",
+      "Curiosity"
+    ],
+    [
+      "界線感",
+      "Boundaries"
+    ],
+    [
+      "真誠",
+      "Honesty"
+    ],
+    [
+      "復原力",
+      "Resilience"
+    ],
+    [
+      "求生本能",
+      "Survival Grit"
+    ],
+    [
+      "細膩感受",
+      "Sensitivity"
+    ],
+    [
+      "願意求助",
+      "Asking Help"
+    ],
+    [
+      "創造力",
+      "Creativity"
+    ],
+    [
+      "自我覺察",
+      "Self-Awareness"
+    ]
+  ],
+  "routes": [
+    {
+      "id": "miracle",
+      "badge": "SFBT 焦點解決",
+      "badgeEn": "SFBT Focus",
+      "title": "奇蹟之晨",
+      "titleEn": "Miracle Morning",
+      "color": "#7A9F6E",
+      "soft": "rgba(122,159,110,0.15)",
+      "desc": "透過前後心湖水位量尺對比，從迷霧裡看見往上升 1 分的微光。",
+      "descEn": "Compare your before/after Mind-Lake buoy and discover one gentle +0.5 step forward.",
+      "steps": [
+        "初始水位",
+        "奇蹟問句",
+        "例外影子",
+        "往上一分",
+        "回顧水位"
+      ],
+      "stepsEn": [
+        "Start Buoy",
+        "Miracle",
+        "Exceptions",
+        "+0.5 Step",
+        "End Buoy"
+      ],
+      "closing": "你不需要一次跳到 10 分。只要比此刻多出 0.5 分的餘裕，生活就已經開始轉向你希望的風景。",
+      "closingEn": "You never need to leap straight to 10. Even +0.5 more breathing room shifts your whole direction.",
+      "layers": [
+        {
+          "kicker": "深度 10m · 初始心湖水位",
+          "kickerEn": "Depth 10m · Starting Mind-Lake Level",
+          "q": "如果 10 分是「內心非常安穩踏實」，0 分是「非常煎熬」，此刻你在幾分？是什麼讓你沒有掉到更低？",
+          "qEn": "If 10 is deeply grounded and 0 is overwhelming distress, where is your Mind-Lake right now? What has kept you from dropping even lower?",
+          "sub": "上下拖曳左側心湖水面感受刻度。",
+          "subEn": "Drag the water gauge on the left up or down to feel your current level.",
+          "widget": "buoy_pre",
+          "chips": [
+            "雖然很累，但我還沒有放棄…",
+            "還好今天至少還有…",
+            "我還撐在這個分數是因為…"
+          ],
+          "chipsEn": [
+            "Even though I am tired, I have not given up…",
+            "At least today I still have…",
+            "What held me here is…"
+          ]
+        },
+        {
+          "kicker": "深度 24m · 奇蹟之夜",
+          "kickerEn": "Depth 24m · The Miracle Question",
+          "q": "如果今晚睡著後發生了一個溫柔奇蹟，困擾悄悄鬆開了——明早睜開眼，第一個讓你發現「不一樣了」的微小細節是什麼？",
+          "qEn": "Imagine a quiet miracle happens while you sleep and this heaviness softens—what is the very first tiny detail you notice when waking up?",
+          "sub": "越貼近日常感官越好（呼吸變鬆、肩膀垂下、想泡杯熱茶）。",
+          "subEn": "Keep it sensory and small (looser shoulders, easier breath, wanting warm tea).",
+          "chips": [
+            "醒來時胸口不再那麼緊…",
+            "我會第一個想去做…",
+            "我對自己的語氣會變成…"
+          ],
+          "chipsEn": [
+            "My chest would feel looser when waking…",
+            "The first cozy thing I would do is…",
+            "My inner voice would sound like…"
+          ]
+        },
+        {
+          "kicker": "深度 38m · 隱藏的奇蹟影子",
+          "kickerEn": "Depth 38m · Hidden Glimpses",
+          "q": "回顧這幾天，有沒有哪個短短幾分鐘，其實已經出現過一點點上述那種輕鬆或安穩？",
+          "qEn": "Looking back over the past few days, were there even a few brief minutes where a tiny bit of that ease already appeared?",
+          "sub": "那代表你本來就擁有啟動它的能力。",
+          "subEn": "That proves you already hold the seeds of that feeling inside you.",
+          "chips": [
+            "前幾天有一次鬆一口氣是在…",
+            "當時我剛好在做…",
+            "那時候我沒有強迫自己…"
+          ],
+          "chipsEn": [
+            "A few days ago I exhaled softly when…",
+            "At that moment I was doing…",
+            "Back then I did not force myself to…"
+          ]
+        },
+        {
+          "kicker": "深度 50m · 往上升 0.5 分的最小步",
+          "kickerEn": "Depth 50m · One +0.5 Gentle Step",
+          "q": "今天只需要把分數輕輕往上推 0.5 分，一件最無負擔、不用咬牙勉強的小事是什麼？",
+          "qEn": "To nudge your water level up by just 0.5 today, what is one effortless, zero-pressure micro-step?",
+          "sub": "越小越容易開始，做不到也沒關係。",
+          "subEn": "The smaller the gentler—and skipping is always allowed.",
+          "chips": [
+            "等一下我想先允許自己…",
+            "我可以花三分鐘做…",
+            "我想溫柔對自己說…"
+          ],
+          "chipsEn": [
+            "Next, I will give myself permission to…",
+            "I could spend three easy minutes…",
+            "I want to gently tell myself…"
+          ]
+        },
+        {
+          "kicker": "深度 60m · 浮出水面再量一次",
+          "kickerEn": "Depth 60m · Check In Again",
+          "q": "經過剛才這趟深潛對話，再感受一次此刻的心湖水位，有沒有微妙的鬆動？",
+          "qEn": "After taking this gentle dive with yourself, how does your Mind-Lake feel right now?",
+          "sub": "即使分數沒變、甚至只多 0.5 分，願意傾聽自己就很有意義。",
+          "subEn": "Even if the number stayed the same, showing up to listen already matters.",
+          "widget": "buoy_post",
+          "chips": [
+            "講出來之後心裡好像空了一點空間…",
+            "我知道等一下可以先從哪裡開始…",
+            "雖然還累，但沒那麼慌張了…"
+          ],
+          "chipsEn": [
+            "Putting it into words opened a tiny bit of space…",
+            "Now I know one tiny place to begin…",
+            "Still tired, yet less panicked…"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "externalize",
+      "badge": "敘事治療",
+      "badgeEn": "Narrative Therapy",
+      "title": "把煩惱請出門",
+      "titleEn": "Invite Worry Out",
+      "color": "#6E8F9F",
+      "soft": "rgba(110,143,159,0.15)",
+      "desc": "「人不是問題，問題才是問題。」親手拼裝或自己畫出煩惱小怪獸、把它縮小請到對面沙發。",
+      "descEn": "\"You are not the problem—the problem is the problem.\" Build or hand-draw your worry monster and shrink it onto the sofa opposite you.",
+      "steps": [
+        "塑形／手繪",
+        "縮小推遠",
+        "觀察套路",
+        "反擊例外",
+        "主導宣言"
+      ],
+      "stepsEn": [
+        "Build/Draw",
+        "Shrink It",
+        "Spot Tactics",
+        "Exceptions",
+        "Boundary"
+      ],
+      "closing": "當煩惱被請到對面沙發上時，它就只是一位吵鬧的訪客，而你始終握著這間心靈房間的主控權。",
+      "closingEn": "Seated across the room, worry is only a noisy guest—you remain the calm host of your own mind.",
+      "layers": [
+        {
+          "kicker": "深度 10m · 捏出或畫出它的模樣",
+          "kickerEn": "Depth 10m · Sculpt or Draw Your Worry",
+          "q": "把此刻纏著你的煩惱從身體裡請出來，它長什麼樣子？你可以拼裝外型，也可以直接「自己畫」並幫它取名：",
+          "qEn": "Step the worry outside your body: what does it look like? Mix & match parts OR draw it freehand, and give it a playful name:",
+          "sub": "支援 12 種造型 × 10 色 × 10 表情 × 10 道具，也能切換「手繪小怪獸」自由創作！",
+          "subEn": "Mix 12 shapes × 10 colors × 10 faces × 10 props—or switch to Freehand Draw!",
+          "widget": "monster",
+          "chips": [
+            "它長得像一團…",
+            "它最愛在我耳邊碎念…",
+            "我決定叫它…"
+          ],
+          "chipsEn": [
+            "It looks like a fuzzy tangle of…",
+            "Its favorite phrase in my ear is…",
+            "I am naming this visitor…"
+          ]
+        },
+        {
+          "kicker": "深度 24m · 調整距離與大小",
+          "kickerEn": "Depth 24m · Shrink & Create Space",
+          "q": "現在拖動下方滑桿，把「{monster}」縮小並移到對面沙發——當它變小遠一點時，你的呼吸有什麼變化？",
+          "qEn": "Drag the slider to shrink \"{monster}\" onto the sofa across the room—notice how your breath feels as space opens between you:",
+          "sub": "敘事治療中拉開視覺與語言距離，能立刻降低被情緒淹沒的感覺。",
+          "subEn": "Creating visual & verbal distance immediately eases emotional overwhelm.",
+          "widget": "monster_shrink",
+          "chips": [
+            "當它變小之後，我突然覺得…",
+            "原來它看起來也沒那麼可怕…",
+            "我發現我和它之間其實有空間…"
+          ],
+          "chipsEn": [
+            "Once it shrank, I suddenly noticed…",
+            "It actually looks much less scary now…",
+            "There really is breathing room between us…"
+          ]
+        },
+        {
+          "kicker": "深度 38m · 拆穿它的慣用套路",
+          "kickerEn": "Depth 38m · Spot Its Favorite Script",
+          "q": "這位「{monster}」最喜歡挑你什麼時候（累的時候？深夜？被評價後？）跑來敲門？",
+          "qEn": "When does \"{monster}\" love knocking on your door (when exhausted, late at night, after criticism)?",
+          "sub": "看穿它的劇本，它就失去了突襲你的力量。",
+          "subEn": "Once you recognize its script, it loses its element of surprise.",
+          "chips": [
+            "它最愛趁我沒睡飽或孤單時來…",
+            "它每次都用同一句話嚇我：…",
+            "它其實最怕我…"
+          ],
+          "chipsEn": [
+            "It sneaks in whenever I am sleep-deprived or lonely…",
+            "It always repeats the same scary line: …",
+            "What shrinks it fastest is when I…"
+          ]
+        },
+        {
+          "kicker": "深度 50m · 曾讓它吃鱉的例外時刻",
+          "kickerEn": "Depth 50m · Times You Outsmarted It",
+          "q": "有沒有哪一次，這隻「{monster}」明明想指揮你，你卻沒有照單全收？",
+          "qEn": "Remember one time \"{monster}\" tried bossing you around and you did not fully obey it?",
+          "sub": "哪怕只是轉身去喝口水，都算你贏了一回合。",
+          "subEn": "Even walking away to sip water counts as winning a round.",
+          "chips": [
+            "有一次它一直吵，但我選擇先…",
+            "當我跟人聊天或專注做…時它就變小聲了"
+          ],
+          "chipsEn": [
+            "Once it kept shouting, yet I still chose to…",
+            "Its voice gets much quieter whenever I…"
+          ]
+        },
+        {
+          "kicker": "深度 60m · 溫柔界線宣言",
+          "kickerEn": "Depth 60m · Gentle Boundary Note",
+          "q": "對對面沙發上縮小的「{monster}」說一句今天的休戰宣言：",
+          "qEn": "Tell the tiny \"{monster}\" on the sofa your calm boundary for today:",
+          "sub": "不需要消滅它，只需堅定告訴它今天換你掌舵。",
+          "subEn": "You do not need to destroy it—just remind it who holds the steering wheel.",
+          "chips": [
+            "我看到你了，但現在請你先坐旁邊休息…",
+            "謝謝你想保護我，不過今天由我自己決定…"
+          ],
+          "chipsEn": [
+            "I hear you, please sit on the sofa for now…",
+            "Thanks for trying to warn me, I am steering today…"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exceptions",
+      "badge": "獨特結果",
+      "badgeEn": "Unique Outcomes",
+      "title": "生命亮點考古",
+      "titleEn": "Strength Archaeology",
+      "color": "#C9A24B",
+      "soft": "rgba(201,162,75,0.16)",
+      "desc": "在覺得無力的日子裡，打撈過往曾撐住你的隱形力量鵝卵石，收入隨身袋。",
+      "descEn": "On low-energy days, unearth the hidden strength pebbles that carried you through past storms.",
+      "steps": [
+        "撐過的日子",
+        "拾取力量石",
+        "跨時空回信",
+        "護身短語"
+      ],
+      "stepsEn": [
+        "Past Storm",
+        "Pebbles",
+        "Postcard",
+        "Talisman"
+      ],
+      "closing": "你並不是兩手空空走到今天的。袋子裡那幾顆鵝卵石，早就安靜地住進你的生命底色裡了。",
+      "closingEn": "You did not arrive today empty-handed—those strength pebbles already live quietly inside you.",
+      "layers": [
+        {
+          "kicker": "深度 12m · 曾經度過的風浪",
+          "kickerEn": "Depth 12m · A Storm You Survived",
+          "q": "回想過去一個曾經讓你覺得好難、差點以為過不去，但後來終究走過來的片段：",
+          "qEn": "Recall a past moment that felt impossibly hard at the time—yet somehow you made it through:",
+          "sub": "熬過失眠夜、挺過一次低潮、完成一場艱難對話都算數。",
+          "subEn": "Surviving a sleepless night, a rough week, or a hard talk all count.",
+          "chips": [
+            "那段時期我面臨…",
+            "當時我覺得好無力，因為…",
+            "有一個讓我很辛苦的日子是…"
+          ],
+          "chipsEn": [
+            "Back then I was navigating…",
+            "It felt exhausting because…",
+            "One tough stretch I got through was…"
+          ]
+        },
+        {
+          "kicker": "深度 28m · 拾取你的力量鵝卵石",
+          "kickerEn": "Depth 28m · Collect Strength Pebbles",
+          "q": "從下方挑選 1–3 顆在當時默默托住你的「隱形力量石」，並寫下它怎麼幫到你：",
+          "qEn": "Pick 1–3 hidden strength pebbles that quietly carried you back then, and jot down how they helped:",
+          "sub": "點擊鵝卵石放進力量袋。",
+          "subEn": "Tap pebbles to gather them into your pocket pouch.",
+          "widget": "pebbles",
+          "chips": [
+            "原來我一直擁有…這份特質",
+            "回頭看才發現，當時的我其實很…"
+          ],
+          "chipsEn": [
+            "I realize I have always carried…",
+            "Looking back, I was quietly…"
+          ]
+        },
+        {
+          "kicker": "深度 44m · 跨時空明信片",
+          "kickerEn": "Depth 44m · Postcard Across Time",
+          "q": "如果那個已經平安度過風浪的自己，寄來一張明信片給今天的你，上面會寫什麼？",
+          "qEn": "If that wiser you who survived the storm mailed a postcard to today's you, what would it say?",
+          "sub": "借用過去自己的沉穩與慈悲。",
+          "subEn": "Borrow your own proven steadiness and kindness.",
+          "chips": [
+            "別急，這段烏雲我也走過…",
+            "你現在擔心的事，之後會慢慢…",
+            "先好好吃飯睡覺，剩下的我們一起面對…"
+          ],
+          "chipsEn": [
+            "Take it easy—I have walked under clouds like these too…",
+            "What weighs on you now will gradually…",
+            "Eat warmly and sleep first; we will take the rest step by step…"
+          ]
+        },
+        {
+          "kicker": "深度 58m · 今日護身短語",
+          "kickerEn": "Depth 58m · Today's Pocket Talisman",
+          "q": "把這次考古找回來的力量，凝練成一句今天隨身攜帶的護身符短句：",
+          "qEn": "Distill what you unearthed into one short anchor phrase to carry today:",
+          "sub": "這句話會成為夜空星圖上的亮星名稱。",
+          "subEn": "This line becomes the star label in your night sky archive.",
+          "chips": [
+            "我度過低谷的成功率目前是 100%",
+            "我比焦慮時以為的更有韌性"
+          ],
+          "chipsEn": [
+            "My track record for surviving hard days is 100%.",
+            "I am far more resilient than anxiety claims."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "badge": "內在對話",
+      "badgeEn": "Parts Dialogue",
+      "title": "雙聲道天秤",
+      "titleEn": "Inner Balance Scale",
+      "color": "#9B6E9F",
+      "soft": "rgba(155,110,159,0.16)",
+      "desc": "當心裡一邊催自己振作、一邊只想躲起來，用黃銅天秤聽見兩邊背後的善意。",
+      "descEn": "When one inner voice pushes hard while another wants to rest, weigh both with care on the brass scale.",
+      "steps": [
+        "催促之聲",
+        "疲憊之聲",
+        "天秤比重",
+        "中道方案"
+      ],
+      "stepsEn": [
+        "Pusher",
+        "Tired Part",
+        "Balance",
+        "Middle Path"
+      ],
+      "closing": "內在拉扯不代表你矛盾脆弱，而是兩位內在守衛都想用各自的方法保護你。讓它們和解吧。",
+      "closingEn": "Inner tug-of-war is not weakness—both parts are trying to protect you in different ways.",
+      "layers": [
+        {
+          "kicker": "深度 12m · 傾聽「要求／催促聲」",
+          "kickerEn": "Depth 12m · Hear the Pushing Voice",
+          "q": "心裡那個急著鞭策你、擔心你落後或做得不夠好的聲音，此刻正在說什麼？",
+          "qEn": "What is the inner voice that pushes you or worries about falling behind saying right now?",
+          "sub": "先讓它完整說完，不用急著對抗它。",
+          "subEn": "Let it finish speaking without arguing back yet.",
+          "chips": [
+            "它一直催我應該要…",
+            "它最擔心如果我停下來就會…"
+          ],
+          "chipsEn": [
+            "It keeps insisting I should…",
+            "Its biggest fear if I pause is…"
+          ]
+        },
+        {
+          "kicker": "深度 28m · 傾聽「疲憊／保護聲」",
+          "kickerEn": "Depth 28m · Hear the Tired Voice",
+          "q": "另一邊那個想關機、想躺平、覺得快超載的聲音，其實渴望被聽見什麼？",
+          "qEn": "And what does the tired, overloaded part that wants to unplug long for you to hear?",
+          "sub": "也把麥克風遞給這個比較委屈的小聲音。",
+          "subEn": "Hand the microphone gently to this weary protector too.",
+          "chips": [
+            "它其實已經累到…",
+            "它只希望有人能說一聲…"
+          ],
+          "chipsEn": [
+            "It is honestly exhausted from…",
+            "All it wishes to hear is…"
+          ]
+        },
+        {
+          "kicker": "深度 44m · 調整雙聲道黃銅天秤",
+          "kickerEn": "Depth 44m · Weigh Both Intentions",
+          "q": "移動下方天秤滑桿感受兩股聲音的音量拉扯，寫下它們「其實都想保護你什麼」：",
+          "qEn": "Slide the brass scale to feel today's pull, then note what both voices are secretly trying to protect:",
+          "sub": "催促聲怕你受傷受挫，疲憊聲怕你徹底耗竭。",
+          "subEn": "The pusher guards against regret; the tired part guards against burnout.",
+          "widget": "scale",
+          "chips": [
+            "催促聲其實是怕我…",
+            "疲憊聲其實是在保護我不至於…",
+            "原來兩邊都是為了我好…"
+          ],
+          "chipsEn": [
+            "The pusher is actually worried that…",
+            "The tired voice is protecting me from…",
+            "Both sides are trying to look out for me…"
+          ]
+        },
+        {
+          "kicker": "深度 58m · 明智之心的中道協議",
+          "kickerEn": "Depth 58m · Wise Middle-Path Agreement",
+          "q": "由溫柔的你擔任主持人，擬定一個同時照顧兩邊的小方案：",
+          "qEn": "As the kind host in the middle, craft one tiny plan that honors BOTH parts:",
+          "sub": "例如「先安心休息 20 分鐘，再做一件 2 分鐘小事」。",
+          "subEn": "Example: \"Rest guilt-free for 20 minutes first, then do one 2-minute step.\"",
+          "chips": [
+            "我聽到你們了，今天我們先…再…",
+            "我會先給疲憊的我一點空間，同時…"
+          ],
+          "chipsEn": [
+            "I hear you both—today we will first… then…",
+            "I will give my tired self space first, while also…"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capsule",
+      "badge": "時間膠囊",
+      "badgeEn": "Time Capsule",
+      "title": "寄給未來的信",
+      "titleEn": "Letter to Future Self",
+      "color": "#D67D68",
+      "soft": "rgba(214,125,104,0.16)",
+      "desc": "自由設定解鎖時間（多久後或指定日期）、行事曆手機通知與 Email 草稿，封存一封給未來自己的信。",
+      "descEn": "Pick a future unlock date, set a phone calendar alarm & notification, and prepare an email draft to your future self.",
+      "steps": [
+        "當下快照",
+        "未來視角",
+        "排程與封存"
+      ],
+      "stepsEn": [
+        "Snapshot",
+        "Future View",
+        "Schedule & Seal"
+      ],
+      "closing": "時間會帶走許多此刻看起來巨大的焦慮，這封時光信將在約定時刻亮起，溫柔敲響你的通知。",
+      "closingEn": "Time softens many heavy moments; your sealed letter will wait patiently until the exact moment you chose.",
+      "layers": [
+        {
+          "kicker": "深度 15m · 記錄此刻的心情快照",
+          "kickerEn": "Depth 15m · Present-Moment Snapshot",
+          "q": "如果用一個天氣或季節形容你現在的生活狀態，那是什麼畫面？",
+          "qEn": "If today's chapter of life were a season or weather scene, what would it look like?",
+          "sub": "誠實記下今天的溫度，好壞都值得被保存。",
+          "subEn": "Record today honestly—every weather deserves to be remembered gently.",
+          "chips": [
+            "現在像是下著連綿細雨的傍晚…",
+            "感覺像大霧還沒散去的清晨…"
+          ],
+          "chipsEn": [
+            "Right now feels like a quiet drizzly evening…",
+            "Like an early morning still waiting for fog to lift…"
+          ]
+        },
+        {
+          "kicker": "深度 35m · 拜訪未來的自己",
+          "kickerEn": "Depth 35m · Visit Your Future Self",
+          "q": "想像到了你約定的未來那一天，陽光正好，你回頭讀這封信時，想對那時候的自己說些什麼？",
+          "qEn": "Imagine the future date you choose—warm light streaming in as you read this letter. What do you want to tell your future self?",
+          "sub": "拉長視角常能看見此刻看不到的出口。",
+          "subEn": "Zooming out in time reveals gentle exits invisible from up close.",
+          "chips": [
+            "嗨未來的我，你還記得今天的我正在經歷…",
+            "謝謝你一路走到了這一天，希望你現在…"
+          ],
+          "chipsEn": [
+            "Hey future me, remember when today I was navigating…",
+            "Thank you for walking all the way here—I hope right now you…"
+          ]
+        },
+        {
+          "kicker": "深度 55m · 設定開啟時間、Email 與手機提醒",
+          "kickerEn": "Depth 55m · Schedule Unlock, Email & Phone Alert",
+          "q": "選擇這封信何時解鎖（多久後或指定日期），可加上你的 Email 與一鍵加入手機行事曆通知：",
+          "qEn": "Choose when this letter unlocks (preset delay or exact date), add your email, and set a phone calendar/browser alert:",
+          "sub": "封存後信件將進入「時光信箱」倒數，時間一到自動彈出通知，也能匯入手機行事曆即使關掉網頁仍準時響鈴！",
+          "subEn": "Sealed letters count down inside your Vault; add the .ics calendar alarm so your phone notifies you even when the browser is closed!",
+          "widget": "future_schedule",
+          "chips": [
+            "願打開這封信的那天，你依然記得溫柔對待自己。",
+            "辛苦了，我們又一起走過一段路了！"
+          ],
+          "chipsEn": [
+            "May the day you open this find you treating yourself gently.",
+            "You made it through another chapter—so proud of us!"
+          ]
+        }
+      ]
+    }
+  ],
+  "monsterShapes": [
+    {
+      "name": "尖刺雲",
+      "nameEn": "Spiky Cloud",
+      "path": "M24 62 C12 62 10 46 20 40 C16 26 32 16 45 24 C56 12 76 18 76 34 C88 38 88 58 76 62 Z"
+    },
+    {
+      "name": "沉重石",
+      "nameEn": "Boulder",
+      "path": "M18 64 L24 28 L48 16 L76 26 L84 62 L66 76 L30 76 Z"
+    },
+    {
+      "name": "發條鐘",
+      "nameEn": "Clock",
+      "path": "M50 20 A29 29 0 1 0 50 78 A29 29 0 1 0 50 20 Z"
+    },
+    {
+      "name": "迷霧渦",
+      "nameEn": "Mist Swirl",
+      "path": "M50 18 C74 18 84 36 80 54 C76 72 58 80 40 76 C22 72 16 52 24 34 Z"
+    },
+    {
+      "name": "毛躁球",
+      "nameEn": "Fuzz Ball",
+      "path": "M50 14 L58 26 L72 22 L70 36 L84 44 L74 56 L80 70 L64 68 L56 80 L44 70 L28 74 L30 58 L16 50 L26 38 L22 24 L38 26 Z"
+    },
+    {
+      "name": "大氣球",
+      "nameEn": "Balloon",
+      "path": "M50 14 C72 14 82 32 82 50 C82 68 68 78 50 78 C32 78 18 68 18 50 C18 32 28 14 50 14 Z"
+    },
+    {
+      "name": "稜角冰",
+      "nameEn": "Ice Shard",
+      "path": "M50 12 L78 30 L84 58 L62 78 L34 76 L16 54 L24 28 Z"
+    },
+    {
+      "name": "軟史萊姆",
+      "nameEn": "Droopy Blob",
+      "path": "M50 20 C68 20 76 38 82 56 C86 68 76 78 50 78 C24 78 14 68 18 56 C24 38 32 20 50 20 Z"
+    },
+    {
+      "name": "毛線團",
+      "nameEn": "Tangled Yarn",
+      "path": "M32 24 C48 12 72 18 78 36 C86 54 74 76 52 78 C30 80 14 64 18 44 C20 32 24 28 32 24 Z"
+    },
+    {
+      "name": "小幽靈",
+      "nameEn": "Little Ghost",
+      "path": "M22 74 L22 44 C22 24 34 14 50 14 C66 14 78 24 78 44 L78 74 L68 66 L58 75 L50 66 L42 75 L32 66 Z"
+    },
+    {
+      "name": "雙耳獸",
+      "nameEn": "Horned Imp",
+      "path": "M24 22 L38 30 C44 26 56 26 62 30 L76 22 L74 44 C82 56 76 76 50 76 C24 76 18 56 26 44 Z"
+    },
+    {
+      "name": "雨滴怪",
+      "nameEn": "Raindrop",
+      "path": "M50 12 C62 30 80 46 80 60 C80 73 66 80 50 80 C34 80 20 73 20 60 C20 46 38 30 50 12 Z"
+    }
+  ],
+  "monsterColors": [
+    {
+      "name": "霧藍",
+      "nameEn": "Mist Blue",
+      "fill": "#D5E1E8",
+      "stroke": "#5C7685"
+    },
+    {
+      "name": "暮紫",
+      "nameEn": "Dusk Lilac",
+      "fill": "#E3D9EC",
+      "stroke": "#7B5C87"
+    },
+    {
+      "name": "焦橘",
+      "nameEn": "Terracotta",
+      "fill": "#F5D6CC",
+      "stroke": "#B8624D"
+    },
+    {
+      "name": "深苔",
+      "nameEn": "Deep Moss",
+      "fill": "#D4E2D0",
+      "stroke": "#58754F"
+    },
+    {
+      "name": "暖麥",
+      "nameEn": "Warm Wheat",
+      "fill": "#F4E5C8",
+      "stroke": "#9B7643"
+    },
+    {
+      "name": "煙灰",
+      "nameEn": "Smoke Gray",
+      "fill": "#E2DED9",
+      "stroke": "#6E6762"
+    },
+    {
+      "name": "櫻粉",
+      "nameEn": "Blossom Pink",
+      "fill": "#F9E0E6",
+      "stroke": "#B56E7E"
+    },
+    {
+      "name": "薄荷",
+      "nameEn": "Soft Mint",
+      "fill": "#D6EFE6",
+      "stroke": "#4A8273"
+    },
+    {
+      "name": "夜靛",
+      "nameEn": "Night Indigo",
+      "fill": "#D8DFEE",
+      "stroke": "#4D5C82"
+    },
+    {
+      "name": "奶黃",
+      "nameEn": "Butter Cream",
+      "fill": "#FBF2CF",
+      "stroke": "#A6873A"
+    }
+  ],
+  "monsterFaces": [
+    {
+      "name": "皺眉",
+      "nameEn": "Grumpy",
+      "svg": "<path d=\"M35 42 L44 46 M65 42 L56 46\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"40\" cy=\"50\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"60\" cy=\"50\" r=\"2.8\" fill=\"currentColor\"/><path d=\"M43 62 Q50 56 57 62\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\"/>"
+    },
+    {
+      "name": "轉圈",
+      "nameEn": "Dizzy",
+      "svg": "<circle cx=\"39\" cy=\"48\" r=\"5\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"61\" cy=\"48\" r=\"5\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"39\" cy=\"48\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"61\" cy=\"48\" r=\"1.8\" fill=\"currentColor\"/><path d=\"M42 61 Q46 58 50 61 T58 61\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/>"
+    },
+    {
+      "name": "鼓氣",
+      "nameEn": "Pouty",
+      "svg": "<circle cx=\"39\" cy=\"48\" r=\"3\" fill=\"currentColor\"/><circle cx=\"61\" cy=\"48\" r=\"3\" fill=\"currentColor\"/><circle cx=\"31\" cy=\"55\" r=\"4.5\" fill=\"#FFD1DC\"/><circle cx=\"69\" cy=\"55\" r=\"4.5\" fill=\"#FFD1DC\"/><line x1=\"45\" y1=\"60\" x2=\"55\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "打盹",
+      "nameEn": "Sleepy",
+      "svg": "<path d=\"M34 49 Q39 53 44 49 M56 49 Q61 53 66 49\" stroke=\"currentColor\" stroke-width=\"2.3\" fill=\"none\"/><ellipse cx=\"50\" cy=\"60\" rx=\"4\" ry=\"3\" fill=\"currentColor\" opacity=\"0.7\"/>"
+    },
+    {
+      "name": "呆萌",
+      "nameEn": "Derpy",
+      "svg": "<circle cx=\"39\" cy=\"48\" r=\"3.4\" fill=\"currentColor\"/><circle cx=\"61\" cy=\"48\" r=\"3.4\" fill=\"currentColor\"/><path d=\"M46 59 Q50 63 54 59\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\"/>"
+    },
+    {
+      "name": "委屈",
+      "nameEn": "Pleading",
+      "svg": "<path d=\"M34 46 L42 43 M66 46 L58 43\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"39\" cy=\"51\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"61\" cy=\"51\" r=\"2.8\" fill=\"currentColor\"/><path d=\"M45 62 Q50 58 55 62\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/>"
+    },
+    {
+      "name": "驚訝",
+      "nameEn": "Shocked",
+      "svg": "<circle cx=\"38\" cy=\"47\" r=\"4.4\" fill=\"#FFF\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"47\" r=\"4.4\" fill=\"#FFF\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"47\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"62\" cy=\"47\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"50\" cy=\"61\" r=\"4.2\" fill=\"currentColor\"/>"
+    },
+    {
+      "name": "斜眼",
+      "nameEn": "Side-Eye",
+      "svg": "<ellipse cx=\"38\" cy=\"48\" rx=\"5\" ry=\"3.4\" fill=\"#FFF\" stroke=\"currentColor\" stroke-width=\"1.8\"/><ellipse cx=\"62\" cy=\"48\" rx=\"5\" ry=\"3.4\" fill=\"#FFF\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"40.5\" cy=\"48\" r=\"2\" fill=\"currentColor\"/><circle cx=\"64.5\" cy=\"48\" r=\"2\" fill=\"currentColor\"/><path d=\"M43 60 L57 59\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "酷墨鏡",
+      "nameEn": "Shades",
+      "svg": "<rect x=\"30\" y=\"42\" width=\"17\" height=\"11\" rx=\"4\" fill=\"currentColor\"/><rect x=\"53\" y=\"42\" width=\"17\" height=\"11\" rx=\"4\" fill=\"currentColor\"/><line x1=\"47\" y1=\"46\" x2=\"53\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"2.2\"/><path d=\"M44 61 Q50 65 56 61\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\"/>"
+    },
+    {
+      "name": "星星眼",
+      "nameEn": "Starry",
+      "svg": "<path d=\"M38 42 L39.8 46.5 L44.5 48 L39.8 49.5 L38 54 L36.2 49.5 L31.5 48 L36.2 46.5 Z\" fill=\"currentColor\"/><path d=\"M62 42 L63.8 46.5 L68.5 48 L63.8 49.5 L62 54 L60.2 49.5 L55.5 48 L60.2 46.5 Z\" fill=\"currentColor\"/><path d=\"M45 61 Q50 66 55 61\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\"/>"
+    }
+  ],
+  "monsterProps": [
+    {
+      "name": "無道具",
+      "nameEn": "None",
+      "svg": ""
+    },
+    {
+      "name": "大聲公",
+      "nameEn": "Megaphone",
+      "svg": "<polygon points=\"72,44 92,34 92,58 72,50\" fill=\"#F5E6C8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "name": "小閃電",
+      "nameEn": "Lightning",
+      "svg": "<path d=\"M52 4 L44 16 H52 L47 26\" stroke=\"#D67D68\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "name": "雨雲帽",
+      "nameEn": "Rain Hat",
+      "svg": "<path d=\"M34 16 C34 8 44 6 50 11 C56 6 66 8 66 16 Z\" fill=\"#C7DCE0\" stroke=\"currentColor\" stroke-width=\"1.8\"/>"
+    },
+    {
+      "name": "小皇冠",
+      "nameEn": "Tiny Crown",
+      "svg": "<path d=\"M38 20 L41 10 L50 16 L59 10 L62 20 Z\" fill=\"#F2D184\" stroke=\"currentColor\" stroke-width=\"1.8\"/>"
+    },
+    {
+      "name": "小鬧鐘",
+      "nameEn": "Alarm Bell",
+      "svg": "<circle cx=\"80\" cy=\"24\" r=\"9\" fill=\"#FADAD1\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M80 19 V24 L84 26\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "放大鏡",
+      "nameEn": "Magnifier",
+      "svg": "<circle cx=\"81\" cy=\"54\" r=\"8\" fill=\"#FFFDF9\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"87\" y1=\"60\" x2=\"94\" y2=\"68\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "問號泡",
+      "nameEn": "Question",
+      "svg": "<circle cx=\"80\" cy=\"20\" r=\"10\" fill=\"#FFFDF9\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"80\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"currentColor\">?</text>"
+    },
+    {
+      "name": "OK繃",
+      "nameEn": "Band-Aid",
+      "svg": "<rect x=\"58\" y=\"23\" width=\"18\" height=\"8\" rx=\"4\" transform=\"rotate(24 67 27)\" fill=\"#F4DC9A\" stroke=\"currentColor\" stroke-width=\"1.5\"/>"
+    },
+    {
+      "name": "小茶杯",
+      "nameEn": "Warm Mug",
+      "svg": "<rect x=\"74\" y=\"54\" width=\"14\" height=\"13\" rx=\"3\" fill=\"#CFE3C8\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M88 57 C93 57 93 64 88 64\" stroke=\"currentColor\" stroke-width=\"1.8\" fill=\"none\"/>"
+    }
+  ]
+}

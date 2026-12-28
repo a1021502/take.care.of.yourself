@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="iconDoughBody" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="68%" stop-color="#F9F2E7"/>
+      <stop offset="100%" stop-color="#E8DDD0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#FCFAF7"/>
+  <circle cx="256" cy="256" r="204" fill="#EBF2EA"/>
+  <circle cx="256" cy="256" r="196" stroke="#7A9F6E" stroke-opacity="0.28" stroke-width="6"/>
+  <ellipse cx="256" cy="408" rx="124" ry="18" fill="rgba(74,58,44,0.12)"/>
+  <!-- Sprout stem firmly rooted at Dough crown y=108 -->
+  <path d="M256 116V84" stroke="#58754F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 96C268 72 296 66 308 82C296 102 272 106 256 96Z" fill="#7A9F6E" stroke="#58754F" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M256 98C244 76 220 72 212 88C224 104 242 106 256 98Z" fill="#9BC58B" stroke="#58754F" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Canonical Porcelain Dough Body -->
+  <path d="M256 108C178 108 108 164 108 276C108 368 164 404 256 404C348 404 404 368 404 276C404 164 334 108 256 108Z" fill="url(#iconDoughBody)" stroke="#5C5552" stroke-width="11" stroke-linejoin="round"/>
+  <!-- 10-o'clock Greenhouse Sun Highlight -->
+  <path d="M164 188Q204 146 258 142" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.78"/>
+  <!-- Unified Peach-Blush Cheeks -->
+  <ellipse cx="176" cy="284" rx="22" ry="14" fill="#F5BDB2" opacity="0.82"/>
+  <ellipse cx="336" cy="284" rx="22" ry="14" fill="#F5BDB2" opacity="0.82"/>
+  <!-- Eyes with Upper-Left Catchlights -->
+  <circle cx="204" cy="258" r="14" fill="#5C5552"/>
+  <circle cx="199" cy="253" r="4.8" fill="#FFFFFF"/>
+  <circle cx="308" cy="258" r="14" fill="#5C5552"/>
+  <circle cx="303" cy="253" r="4.8" fill="#FFFFFF"/>
+  <path d="M238 296Q256 312 274 296" stroke="#5C5552" stroke-width="9" stroke-linecap="round"/>
+</svg>

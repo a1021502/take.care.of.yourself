@@ -1,0 +1,2034 @@
+{
+  "defaultTasks": {
+    "5": [
+      {
+        "title": "慢慢眨三次眼，感受眼皮的重量",
+        "titleEn": "Blink slowly three times and feel your eyelids soften",
+        "sub": "不用起身，給視覺神經 5 秒休息",
+        "subEn": "No standing up—5 seconds of rest for your eyes"
+      },
+      {
+        "title": "把聳起的肩膀往下放鬆兩公分",
+        "titleEn": "Drop your tense shoulders down by two centimeters",
+        "sub": "順便把咬緊的牙關微微張開",
+        "subEn": "Let your clenched jaw unclench gently too"
+      },
+      {
+        "title": "把手掌輕輕貼在胸口三秒鐘",
+        "titleEn": "Rest your warm palm gently over your heart for 3 seconds",
+        "sub": "感受自己還在穩穩呼吸著",
+        "subEn": "Feel yourself breathing steadily right here"
+      },
+      {
+        "title": "喝一小口水或溫開水",
+        "titleEn": "Take one tiny sip of water or warm tea",
+        "sub": "一口就好，替身體補一點水氣",
+        "subEn": "Even a single sip hydrates your body"
+      },
+      {
+        "title": "調整成一個更舒服的躺姿或坐姿",
+        "titleEn": "Shift into a slightly cozier sitting or resting posture",
+        "sub": "讓枕頭或椅背幫你分擔重量",
+        "subEn": "Let the pillow or chair carry your weight"
+      },
+      {
+        "title": "把視線移開螢幕看遠方 10 秒",
+        "titleEn": "Look away from the screen at a soft far point for 10s",
+        "sub": "讓眼睛稍微喘一口氣",
+        "subEn": "Give your tired eyes a tiny exhale"
+      },
+      {
+        "title": "在心裡對自己說一句「今天辛苦了」",
+        "titleEn": "Whisper silently to yourself: \"You worked hard today\"",
+        "sub": "不需要理由，單純肯定此刻的你",
+        "subEn": "No achievement required—just kindness"
+      },
+      {
+        "title": "輕輕轉動腳踝左右各兩圈",
+        "titleEn": "Gently roll both ankles in two slow circles",
+        "sub": "坐在原地就能喚醒末梢循環",
+        "subEn": "Wake up circulation right where you rest"
+      }
+    ],
+    "20": [
+      {
+        "title": "把窗簾拉開一條縫，看看外面的光",
+        "titleEn": "Part the curtain slightly and notice daylight outside",
+        "sub": "讓自然光進來打聲招呼",
+        "subEn": "Let natural light say a gentle hello"
+      },
+      {
+        "title": "去洗手台用冷水或溫水沖沖手腕",
+        "titleEn": "Rinse your wrists under cool or warm water at the sink",
+        "sub": "透過溫度讓大腦稍微清醒",
+        "subEn": "Gentle temperature refreshes a foggy mind"
+      },
+      {
+        "title": "把身邊離你最近的一件垃圾丟掉",
+        "titleEn": "Toss just ONE wrapper or piece of clutter within reach",
+        "sub": "只處理這一件就大功告成",
+        "subEn": "One single item counts as complete"
+      },
+      {
+        "title": "把手機放遠 30 公分，發呆一分鐘",
+        "titleEn": "Set your phone aside for one quiet notification-free minute",
+        "sub": "給自己短短一分鐘免通知時光",
+        "subEn": "A 60-second pocket of quiet"
+      },
+      {
+        "title": "雙手往上伸個大大的懶腰",
+        "titleEn": "Stretch both arms overhead in a slow, cozy yawn",
+        "sub": "拉開僵硬了一整天的脊椎",
+        "subEn": "Unwind a stiff back gently"
+      },
+      {
+        "title": "塗一點護唇膏或護手霜",
+        "titleEn": "Put on a dab of lip balm or hand cream",
+        "sub": "用觸感與微香安撫自己",
+        "subEn": "Soothing touch and mild scent"
+      },
+      {
+        "title": "換上一件穿起來更軟更舒服的衣服",
+        "titleEn": "Slip into your softest, comfiest shirt or socks",
+        "sub": "讓身體先感覺被溫柔包覆",
+        "subEn": "Wrap your body in comfort first"
+      },
+      {
+        "title": "把水杯裝滿放在隨手拿得到的地方",
+        "titleEn": "Refill your water mug and keep it within arm's reach",
+        "sub": "替等一下的自己做好微小準備",
+        "subEn": "A tiny favor for future you"
+      }
+    ],
+    "50": [
+      {
+        "title": "替自己泡一杯喜歡的熱茶或飲料",
+        "titleEn": "Brew yourself a warm mug of tea or favorite drink",
+        "sub": "聞聞看熱氣飄起來的味道",
+        "subEn": "Savor the warm steam for a moment"
+      },
+      {
+        "title": "整理桌面其中一個小角落（3 分鐘）",
+        "titleEn": "Tidy one tiny corner of your desk for 3 minutes",
+        "sub": "不需要整間收，一小塊就很清爽",
+        "subEn": "Just one small square feels refreshing"
+      },
+      {
+        "title": "站起來在室內慢慢走動一分鐘",
+        "titleEn": "Stand up and stroll gently around the room for 1 minute",
+        "sub": "讓停滯的血液重新流動起來",
+        "subEn": "Let stagnant energy circulate softly"
+      },
+      {
+        "title": "刪除手機裡 5 張不需要的舊截圖",
+        "titleEn": "Delete 5 old screenshots you no longer need",
+        "sub": "幫數位空間輕輕減重",
+        "subEn": "Lighten your digital pocket"
+      },
+      {
+        "title": "放一首會讓你心情稍微鬆一點的歌",
+        "titleEn": "Play one comforting song and simply listen",
+        "sub": "不需要做事，單純聽完這一首",
+        "subEn": "No multitasking—just enjoy the track"
+      },
+      {
+        "title": "寫下一件今天其實沒那麼糟的小事",
+        "titleEn": "Note one ordinary thing that went quietly okay today",
+        "sub": "例如有喝到溫水、或是點開這裡",
+        "subEn": "Even warm water or opening this app counts"
+      },
+      {
+        "title": "洗乾淨一個杯子或摺好一件外套",
+        "titleEn": "Rinse one cup or neatly fold one jacket",
+        "sub": "照顧一個小物件，也像照顧自己",
+        "subEn": "Tending one small object calms the mind"
+      },
+      {
+        "title": "打開窗戶透氣兩分鐘",
+        "titleEn": "Crack a window open for two minutes of fresh breeze",
+        "sub": "讓室內換進一點新鮮空氣",
+        "subEn": "Invite fresh air indoors"
+      }
+    ],
+    "80": [
+      {
+        "title": "出門散步 5 分鐘，看看今天的雲",
+        "titleEn": "Step outside for a 5-minute walk and notice the sky",
+        "sub": "沒有目的地也沒關係",
+        "subEn": "No destination needed"
+      },
+      {
+        "title": "回覆一則放了一陣子的小訊息",
+        "titleEn": "Send a short, kind reply to one lingering message",
+        "sub": "簡短回一句就非常足夠",
+        "subEn": "One warm sentence is plenty"
+      },
+      {
+        "title": "把床單拉平、把枕頭拍鬆",
+        "titleEn": "Smooth your blanket and fluff up your pillow",
+        "sub": "替今晚的自己準備一個溫柔的窩",
+        "subEn": "Prepare a cozy nest for tonight"
+      },
+      {
+        "title": "認真坐下來慢慢品嚐一份點心或正餐",
+        "titleEn": "Sit down and slowly savor the first five bites of a meal",
+        "sub": "專心感受前五口的味道與溫度",
+        "subEn": "Notice flavor and warmth without rushing"
+      },
+      {
+        "title": "跟著做 2 分鐘的肩頸伸展",
+        "titleEn": "Do two gentle minutes of neck and shoulder stretches",
+        "sub": "感謝身體一整天的支撐",
+        "subEn": "Thank your body for carrying you"
+      },
+      {
+        "title": "把明天要出門帶的東西先放一起",
+        "titleEn": "Gather tomorrow's essentials in one neat spot",
+        "sub": "減輕明天早上的慌張感",
+        "subEn": "Make tomorrow morning smoother"
+      },
+      {
+        "title": "替手機或常用小物擦拭乾淨",
+        "titleEn": "Wipe down your phone screen or desk glasses",
+        "sub": "小小的光亮感會讓人安心",
+        "subEn": "A little sparkle brings calm"
+      }
+    ]
+  },
+  "families": [
+    {
+      "id": "herb",
+      "name": "草本蕨葉",
+      "nameEn": "Herbs & Ferns"
+    },
+    {
+      "id": "bloom",
+      "name": "田園花朵",
+      "nameEn": "Meadow Blooms"
+    },
+    {
+      "id": "fungi",
+      "name": "森林蕈菇",
+      "nameEn": "Woodland Fungi"
+    },
+    {
+      "id": "succulent",
+      "name": "胖肉多肉",
+      "nameEn": "Succulents"
+    },
+    {
+      "id": "bough",
+      "name": "花果小枝",
+      "nameEn": "Berry Boughs"
+    },
+    {
+      "id": "star",
+      "name": "星夜奇植",
+      "nameEn": "Starlight Flora"
+    }
+  ],
+  "species": [
+    [
+      "herb",
+      "四葉幸運草",
+      "Four-Leaf Clover",
+      "common",
+      "#8EC07C",
+      "#BFE0B4",
+      "#58754F",
+      0,
+      "微小的好運，正藏在你願意停下來的這秒裡。",
+      "Tiny quiet luck hides inside the moment you let yourself pause."
+    ],
+    [
+      "herb",
+      "抹茶初芽",
+      "Matcha Sprout",
+      "common",
+      "#A9C99E",
+      "#CFE3C8",
+      "#4F6E46",
+      1,
+      "只要肯發出一點新芽，就值得為自己鼓掌。",
+      "Even the tiniest sprout deserves quiet applause."
+    ],
+    [
+      "herb",
+      "清新薄荷",
+      "Garden Mint",
+      "common",
+      "#89C2A8",
+      "#C6E8D8",
+      "#447A63",
+      2,
+      "吸進一口涼涼清新的空氣，思緒跟著透氣。",
+      "Breathe in crisp coolness and let thoughts clear."
+    ],
+    [
+      "herb",
+      "銀圓尤加利",
+      "Silver Eucalyptus",
+      "common",
+      "#8FAEB5",
+      "#C9DFE3",
+      "#527078",
+      3,
+      "柔和的木質清香，把焦躁慢慢撫平。",
+      "Soft woody freshness gently smooths jagged nerves."
+    ],
+    [
+      "herb",
+      "山谷夜光蕨",
+      "Valley Fern",
+      "common",
+      "#7FA873",
+      "#B6D4AC",
+      "#48683F",
+      4,
+      "就算捲成小小一團，裡面也藏著展開的力量。",
+      "Even curled tight, a fern holds the quiet strength to unfurl."
+    ],
+    [
+      "herb",
+      "晨露迷迭香",
+      "Dew Rosemary",
+      "common",
+      "#769E82",
+      "#B3D1BC",
+      "#44634E",
+      5,
+      "每一片細葉都記住了你溫柔照顧自己的時刻。",
+      "Every fine needle remembers a moment you cared for yourself."
+    ],
+    [
+      "herb",
+      "金黃銀杏扇",
+      "Golden Ginkgo",
+      "rare",
+      "#F2CE7E",
+      "#FBE6B2",
+      "#9C7430",
+      6,
+      "金黃小扇子，替你扇走悶熱與煩悶。",
+      "A tiny golden fan gently brushing away heavy air."
+    ],
+    [
+      "herb",
+      "鐵線小蕨",
+      "Maidenhair Fern",
+      "common",
+      "#96BC8A",
+      "#CCE3C4",
+      "#537349",
+      4,
+      "細緻的枝葉在微風裡跳著輕巧圓舞曲。",
+      "Delicate fronds waltzing lightly in the glass breeze."
+    ],
+    [
+      "herb",
+      "翡翠竹筍",
+      "Jade Bamboo",
+      "common",
+      "#8BB87A",
+      "#C8E2BC",
+      "#4D7040",
+      7,
+      "一節一節向上扎實生長，不急不躁。",
+      "Growing steadily joint by joint without ever hurrying."
+    ],
+    [
+      "herb",
+      "白霧鼠尾草",
+      "Silver Sage",
+      "rare",
+      "#A3B5AA",
+      "#D6E2DA",
+      "#5A6E62",
+      2,
+      "柔和銀綠絨毛，替心靈房間換上清淨氣息。",
+      "Velvety silver leaves freshening your quiet inner room."
+    ],
+    [
+      "herb",
+      "香蜂草葉",
+      "Lemon Balm",
+      "common",
+      "#9DC47E",
+      "#D5EBBF",
+      "#56783C",
+      1,
+      "搓一搓葉片會飄出淡淡柑橘清香。",
+      "A soft citrus whisper rising from calm green leaves."
+    ],
+    [
+      "herb",
+      "甜羅勒簇",
+      "Sweet Basil",
+      "common",
+      "#79A868",
+      "#B4D6A6",
+      "#466B39",
+      0,
+      "廚房窗台上的日常小暖意。",
+      "Cozy windowsill warmth growing right beside you."
+    ],
+    [
+      "herb",
+      "百里香微蔓",
+      "Creeping Thyme",
+      "common",
+      "#88AA7D",
+      "#C5DBC0",
+      "#4E6B46",
+      5,
+      "沿著苔蘚慢慢鋪開的安靜勇氣。",
+      "Quiet courage creeping softly across mossy stone."
+    ],
+    [
+      "herb",
+      "圓葉嬰兒淚",
+      "Baby Tears",
+      "common",
+      "#A3CC93",
+      "#D4EBC9",
+      "#567A48",
+      3,
+      "數不清的小圓葉聚成一片軟綿地毯。",
+      "Hundreds of tiny round leaves forming a plush cushion."
+    ],
+    [
+      "herb",
+      "紫葉酢漿草",
+      "Purple Shamrock",
+      "rare",
+      "#9C7EA8",
+      "#D1BADC",
+      "#5E4669",
+      0,
+      "入夜時葉片會像蝴蝶一樣合起安睡。",
+      "Folds its butterfly wings neatly every evening to sleep."
+    ],
+    [
+      "herb",
+      "常春藤小蔓",
+      "English Ivy",
+      "common",
+      "#6F9968",
+      "#A8CCA2",
+      "#3F613A",
+      3,
+      "慢慢攀附向上，每一步都很踏實。",
+      "Climbing gently at its own unhurried pace."
+    ],
+    [
+      "herb",
+      "高山烏龍葉",
+      "Oolong Leaf",
+      "rare",
+      "#82A871",
+      "#C2DCB6",
+      "#4A693D",
+      1,
+      "經過慢火揉捻，才散出甘甜回韻。",
+      "Steeped slowly to release a soft, sweet calm."
+    ],
+    [
+      "herb",
+      "五葉雪松針",
+      "Cedar Needles",
+      "common",
+      "#6C9482",
+      "#AAC9BB",
+      "#3F5E50",
+      5,
+      "冬日依然蒼翠的沉穩小樹枝。",
+      "Evergreen steadiness standing calm through winter."
+    ],
+    [
+      "herb",
+      "青苔絲絨球",
+      "Velvet Moss",
+      "common",
+      "#85B076",
+      "#BEDBB4",
+      "#4B6E3F",
+      7,
+      "圓滾滾像枕頭一樣的森林軟墊。",
+      "Plush like a miniature forest pillow."
+    ],
+    [
+      "herb",
+      "翡翠滴水葉",
+      "Emerald Dewleaf",
+      "rare",
+      "#76B38E",
+      "#BCE2CB",
+      "#3F7053",
+      6,
+      "葉尖掛著一滴晶瑩晨露，映出微光。",
+      "Cradling a crystal morning dewdrop at its tip."
+    ],
+    [
+      "bloom",
+      "白洋甘菊",
+      "Chamomile",
+      "common",
+      "#FFFDF8",
+      "#F2C975",
+      "#5C5552",
+      0,
+      "像一杯溫溫的洋甘菊茶，輕輕安撫緊繃神經。",
+      "Warm as chamomile tea gently unwinding tight nerves."
+    ],
+    [
+      "bloom",
+      "雪滴小花",
+      "Snowdrop",
+      "common",
+      "#F7FAF8",
+      "#CFE3D6",
+      "#58754F",
+      1,
+      "冬天還沒結束，它就已悄悄探頭鼓勵你。",
+      "Peeking out softly even before winter finishes."
+    ],
+    [
+      "bloom",
+      "暖橘鬱金香",
+      "Apricot Tulip",
+      "common",
+      "#EFA88E",
+      "#FAD6C6",
+      "#A65A49",
+      2,
+      "如午後小太陽一般，不燙人卻剛剛好溫暖。",
+      "Warm as afternoon sun without ever overwhelming."
+    ],
+    [
+      "bloom",
+      "晴空勿忘我",
+      "Forget-Me-Not",
+      "common",
+      "#A3C4DE",
+      "#F4DC9A",
+      "#547A8C",
+      3,
+      "細碎的淺藍花瓣，記得你的每一分努力。",
+      "Tiny sky-blue petals remembering every small effort."
+    ],
+    [
+      "bloom",
+      "薰衣草花穗",
+      "Lavender Spike",
+      "common",
+      "#C4A5D1",
+      "#E3D1EB",
+      "#6F5B78",
+      4,
+      "把雜訊收起來，今晚可以放心好好休息。",
+      "Tuck away the noise and rest soundly tonight."
+    ],
+    [
+      "bloom",
+      "白鈴蘭吊鐘",
+      "Lily of Valley",
+      "common",
+      "#FFFDF9",
+      "#E6EFE3",
+      "#58754F",
+      1,
+      "低垂著溫柔的小鈴鐺，替你搖響安心頻率。",
+      "Tiny ivory bells chiming calm reassurance."
+    ],
+    [
+      "bloom",
+      "金盞小太陽",
+      "Marigold",
+      "common",
+      "#F2C879",
+      "#E39B54",
+      "#9E6B2F",
+      0,
+      "即使陰天裡，心裡仍有一盞金黃燈火。",
+      "Holding a pocket of golden sunlight even on gray days."
+    ],
+    [
+      "bloom",
+      "輕盈蒲公英",
+      "Dandelion Puff",
+      "common",
+      "#FFFDF8",
+      "#EBDCC5",
+      "#8E857F",
+      5,
+      "把太沉重的期待吹向遠方，留給自己輕盈。",
+      "Blow heavy expectations to the wind and keep lightness."
+    ],
+    [
+      "bloom",
+      "粉櫻秋波斯",
+      "Pink Cosmos",
+      "common",
+      "#F4C2CC",
+      "#F7DC94",
+      "#A65D6D",
+      0,
+      "纖細花莖總能隨風彎腰而不折斷。",
+      "Graceful stems that bend gently with the breeze."
+    ],
+    [
+      "bloom",
+      "琉璃風鈴草",
+      "Glass Bellflower",
+      "rare",
+      "#B8D4E8",
+      "#E3EFF7",
+      "#547A8C",
+      1,
+      "微風吹過時，替你把煩躁輕輕吹散。",
+      "Chimes softly to sweep restlessness away."
+    ],
+    [
+      "bloom",
+      "月見微黃花",
+      "Evening Primrose",
+      "rare",
+      "#FCEFA6",
+      "#F4C86A",
+      "#9E7B2E",
+      3,
+      "專門在安靜夜晚綻放，陪伴晚睡的心。",
+      "Blooming peacefully at dusk for quiet night owls."
+    ],
+    [
+      "bloom",
+      "小蒼蘭香枝",
+      "Freesia",
+      "rare",
+      "#F8E3B8",
+      "#FFF4DC",
+      "#A67C3E",
+      4,
+      "淡淡果香般的溫柔氣息。",
+      "Soft honeyed fragrance lifting the air."
+    ],
+    [
+      "bloom",
+      "金桂星簇",
+      "Osmanthus",
+      "rare",
+      "#F5CA76",
+      "#FCE5B0",
+      "#A3702C",
+      3,
+      "十月巷口飄來的熟悉秋日甜香。",
+      "Familiar autumn sweetness drifting down quiet lanes."
+    ],
+    [
+      "bloom",
+      "星辰乾花",
+      "Statice",
+      "common",
+      "#E0B8DC",
+      "#F5E4F4",
+      "#7B5C87",
+      4,
+      "永不褪色的淡紫記憶標本。",
+      "Soft lilac blossoms that keep their gentle hue forever."
+    ],
+    [
+      "bloom",
+      "奶油毛茛",
+      "Buttercup",
+      "common",
+      "#FCE08B",
+      "#F4B858",
+      "#9E722C",
+      2,
+      "映在掌心裡的一點暖黃光澤。",
+      "Reflecting a tiny drop of warm buttercup gold."
+    ],
+    [
+      "bloom",
+      "矢車菊藍星",
+      "Cornflower",
+      "common",
+      "#8FB0D6",
+      "#C8DCEF",
+      "#4C6B8E",
+      0,
+      "田埂間最清澈的一抹灰藍。",
+      "Clear meadow blue blooming beside quiet paths."
+    ],
+    [
+      "bloom",
+      "白茉莉花苞",
+      "Jasmine Bud",
+      "common",
+      "#FFFDF9",
+      "#EBF2EA",
+      "#58754F",
+      3,
+      "含苞待放的清雅晚香。",
+      "Quiet fragrance unfolding softly at dusk."
+    ],
+    [
+      "bloom",
+      "珊瑚罌粟",
+      "Coral Poppy",
+      "rare",
+      "#EB9A86",
+      "#FAD5CB",
+      "#A65442",
+      2,
+      "絲綢般薄透的溫暖珊瑚花瓣。",
+      "Paper-thin coral petals catching soft light."
+    ],
+    [
+      "bloom",
+      "蜜桃香豌豆",
+      "Sweet Pea",
+      "common",
+      "#F7C8C0",
+      "#FCE6E2",
+      "#AD685E",
+      4,
+      "捲著小鬚鬚溫柔攀向陽光。",
+      "Curled tendrils reaching playfully toward warmth."
+    ],
+    [
+      "bloom",
+      "野薔薇粉蕊",
+      "Wild Rose",
+      "rare",
+      "#F5BBC6",
+      "#F7DC88",
+      "#A65B6B",
+      0,
+      "不需修剪也自在綻放的山坡玫瑰。",
+      "Blooming freely with wild, unhurried grace."
+    ],
+    [
+      "fungi",
+      "圓頂紅傘菇",
+      "Spotted Toadstool",
+      "common",
+      "#DF9A87",
+      "#FFFDF9",
+      "#6E4B42",
+      0,
+      "安靜待在陰影角落裡，也能長出最可愛的圓頂。",
+      "Quietly growing the cutest dome right in the shade."
+    ],
+    [
+      "fungi",
+      "蜂蜜小傘菇",
+      "Honey Cap",
+      "common",
+      "#E8C27A",
+      "#FDF1D6",
+      "#8C682E",
+      1,
+      "暖黃半透明的菌傘像迷你小燈罩。",
+      "Warm honey caps glowing like miniature lampshades."
+    ],
+    [
+      "fungi",
+      "白瓷精靈菇",
+      "Porcelain Shroom",
+      "common",
+      "#FFFDF9",
+      "#EAE4DB",
+      "#7A726C",
+      2,
+      "如手工白瓷般乾淨溫潤的小傘。",
+      "Smooth ivory caps glazed like handmade porcelain."
+    ],
+    [
+      "fungi",
+      "珊瑚小菌叢",
+      "Coral Fungus",
+      "rare",
+      "#F0B69C",
+      "#FADBD0",
+      "#A6624A",
+      3,
+      "像森林裡長出的迷你珊瑚礁。",
+      "Miniature woodland coral sprouting from soft moss."
+    ],
+    [
+      "fungi",
+      "金喇叭雞油菌",
+      "Chanterelle",
+      "common",
+      "#F0C06B",
+      "#FBE2AD",
+      "#966A26",
+      4,
+      "優雅波浪邊緣的森林金喇叭。",
+      "Fluted golden trumpets singing softly in pine moss."
+    ],
+    [
+      "fungi",
+      "露珠羊肚菌",
+      "Dewdrop Morel",
+      "rare",
+      "#C7AC8E",
+      "#E8DAC8",
+      "#6B5844",
+      5,
+      "藏著細緻蜂巢紋路的珍貴林間禮物。",
+      "Intricate woodland treasure resting beside mossy roots."
+    ],
+    [
+      "fungi",
+      "蕾絲雨傘菇",
+      "Parasol Shroom",
+      "common",
+      "#E8DFD1",
+      "#C9B8A3",
+      "#6E6155",
+      1,
+      "撐開一把小雨傘幫苔蘚擋毛毛雨。",
+      "Holding up a tiny umbrella over sleeping moss."
+    ],
+    [
+      "fungi",
+      "螢光藍傘菇",
+      "Glow-Cap",
+      "star",
+      "#A6DCE6",
+      "#E4F9FC",
+      "#4A7E8A",
+      2,
+      "星夜模式裡會靜靜散發藍綠柔光。",
+      "Softly bioluminescent in the quiet midnight glass."
+    ],
+    [
+      "fungi",
+      "肉桂牛肝菌",
+      "Cinnamon Bolete",
+      "common",
+      "#C48A64",
+      "#F4E4D4",
+      "#6E472E",
+      0,
+      "胖嘟嘟像剛出爐的肉桂小餐包。",
+      "Plump as a freshly baked cinnamon dinner roll."
+    ],
+    [
+      "fungi",
+      "棉花馬勃球",
+      "Puffball",
+      "common",
+      "#F7F2E8",
+      "#E3D9C8",
+      "#7D746B",
+      6,
+      "軟呼呼圓滾滾的森林棉花糖。",
+      "Squishy woodland marshmallow nestled in clover."
+    ],
+    [
+      "fungi",
+      "雲朵平菇扇",
+      "Oyster Fan",
+      "common",
+      "#E2DDD6",
+      "#F7F5F0",
+      "#756F68",
+      3,
+      "層層疊疊如山嵐雲海。",
+      "Layered like soft morning clouds along a log."
+    ],
+    [
+      "fungi",
+      "精靈雙生菇",
+      "Twin Fairy Caps",
+      "common",
+      "#E8B8C0",
+      "#FCE8EC",
+      "#8F5863",
+      7,
+      "兩朵靠在一起說悄悄話的小香菇。",
+      "Two tiny caps leaning close to share calm whispers."
+    ],
+    [
+      "fungi",
+      "蜜桃小菇燈",
+      "Peach Mycena",
+      "rare",
+      "#F5BFA8",
+      "#FDE4D8",
+      "#A3654E",
+      2,
+      "薄如蟬翼的蜜桃色微光小傘。",
+      "Delicate peach parasols glowing softly at dawn."
+    ],
+    [
+      "fungi",
+      "苔蘚鳥巢菌",
+      "Bird-Nest Cup",
+      "rare",
+      "#C9B79C",
+      "#EFE6D5",
+      "#6E5F4B",
+      4,
+      "小小碗裡裝著三顆像鳥蛋的圓胞子。",
+      "A tiny moss cup cradling three miniature pearl pebbles."
+    ],
+    [
+      "fungi",
+      "琥珀果凍菇",
+      "Amber Jelly",
+      "rare",
+      "#E6A45C",
+      "#FAD6A5",
+      "#8C5824",
+      6,
+      "晶瑩剔透像一塊森林軟糖。",
+      "Translucent amber glistening like woodland honey."
+    ],
+    [
+      "fungi",
+      "象牙金針簇",
+      "Ivory Enoki",
+      "common",
+      "#FAF5E6",
+      "#FFFDF8",
+      "#8F8268",
+      7,
+      "細長可愛的一小把森林音符。",
+      "Slender ivory stems clustered like tiny musical notes."
+    ],
+    [
+      "fungi",
+      "暮紫絲膜菇",
+      "Violet Cort",
+      "rare",
+      "#B89EC7",
+      "#E3D6EC",
+      "#664E75",
+      0,
+      "穿起柔和薰衣草披風的森林隱士。",
+      "Wrapped in a velvety twilight-violet cloak."
+    ],
+    [
+      "fungi",
+      "珍珠小洋菇",
+      "Pearl Agaric",
+      "common",
+      "#F5F0E8",
+      "#DFD5C8",
+      "#756D65",
+      6,
+      "白胖圓潤的廚房小夥伴。",
+      "Smooth, cozy, and wonderfully round."
+    ],
+    [
+      "fungi",
+      "奶油號角菌",
+      "Cream Trumpet",
+      "common",
+      "#F2E0B6",
+      "#FDF5DF",
+      "#8F774B",
+      4,
+      "吹響溫柔起床號的迷你小喇叭。",
+      "Tiny cream horn announcing a gentle morning."
+    ],
+    [
+      "fungi",
+      "紅豆大福菇",
+      "Mochi Shroom",
+      "rare",
+      "#E8A598",
+      "#FFF7F2",
+      "#8F5246",
+      0,
+      "白白胖胖像麵團精靈的遠房表親。",
+      "Plump and squishy—a woodland cousin of the Dough Spirit."
+    ],
+    [
+      "succulent",
+      "胖多肉蓮座",
+      "Echeveria Rosette",
+      "common",
+      "#A9C99E",
+      "#CFE3C8",
+      "#527348",
+      0,
+      "把水分好好存進心裡，慢慢過完今天就好。",
+      "Storing calm reserves inside—no rush to finish today."
+    ],
+    [
+      "succulent",
+      "毛絨熊童子",
+      "Bear Paw",
+      "rare",
+      "#B3D1A8",
+      "#E09B8C",
+      "#58754F",
+      1,
+      "肥厚小葉尖染著粉紅指甲，像小熊肉球！",
+      "Plump fuzzy leaves tipped like tiny pink bear paws!"
+    ],
+    [
+      "succulent",
+      "翡翠佛珠串",
+      "String of Pearls",
+      "common",
+      "#96C288",
+      "#C8E3BE",
+      "#4D7342",
+      2,
+      "一顆顆圓滾滾的翡翠露珠垂掛而下。",
+      "Cascading beads of serene green pearls."
+    ],
+    [
+      "succulent",
+      "兔耳小仙人掌",
+      "Bunny Ear Cactus",
+      "common",
+      "#8FB87F",
+      "#C2DFB6",
+      "#4A6E3E",
+      3,
+      "舉起兩隻圓耳朵向你比耶打氣！",
+      "Holding up two velvety bunny ears to cheer you on!"
+    ],
+    [
+      "succulent",
+      "粉藍月美人",
+      "Moonstone",
+      "rare",
+      "#B6CED6",
+      "#E3C8D4",
+      "#5A7580",
+      4,
+      "披著霜白粉霧的鵝卵石小肉葉。",
+      "Powdery frosted leaves smooth as river moonstones."
+    ],
+    [
+      "succulent",
+      "玉露透窗草",
+      "Crystal Haworthia",
+      "rare",
+      "#9AC9A6",
+      "#DDF5E3",
+      "#497354",
+      0,
+      "葉尖像小小玻璃窗一樣透進陽光。",
+      "Translucent emerald tips catching sunlit sparkles."
+    ],
+    [
+      "succulent",
+      "白牡丹石蓮",
+      "Ghost Plant",
+      "common",
+      "#C9D9C8",
+      "#ECF2EB",
+      "#667A65",
+      0,
+      "淡雅如白玉雕成的迷你蓮花。",
+      "Sculpted like pale jade lotus petals."
+    ],
+    [
+      "succulent",
+      "彩虹虹之玉",
+      "Jelly Bean",
+      "common",
+      "#A3C48A",
+      "#E39A86",
+      "#5C7348",
+      4,
+      "曬完太陽葉尖會臉紅成甜甜漿果色。",
+      "Sun-kissed tips blushing rosy like candy beans."
+    ],
+    [
+      "succulent",
+      "屁股生石花",
+      "Pebble Lithops",
+      "rare",
+      "#C7BEB2",
+      "#E8DFD3",
+      "#6E665C",
+      5,
+      "偽裝成兩顆安靜小石頭的可愛多肉。",
+      "Disguised as two serene mossy pebbles."
+    ],
+    [
+      "succulent",
+      "抹茶星兜",
+      "Star Cactus",
+      "rare",
+      "#7EA374",
+      "#F5DE93",
+      "#46633E",
+      6,
+      "圓滾滾沒有尖刺，頭頂還會開小黃花。",
+      "Spineless and round, crowned with a sunny yellow star."
+    ],
+    [
+      "succulent",
+      "小玉墜長穗",
+      "Burro Tail",
+      "common",
+      "#A3C9B2",
+      "#D4EBE0",
+      "#507560",
+      2,
+      "像辮子般垂落的軟綠串珠。",
+      "Braided tails of plump pastel-mint droplets."
+    ],
+    [
+      "succulent",
+      "夕陽法師蓮",
+      "Sunset Aeonium",
+      "rare",
+      "#A8828A",
+      "#DFB69C",
+      "#664950",
+      0,
+      "中心抹茶綠、邊緣染著日落酒紅。",
+      "Matcha center edged with warm sunset rose."
+    ],
+    [
+      "succulent",
+      "愛心球蘭葉",
+      "Sweetheart Hoya",
+      "common",
+      "#8AB57C",
+      "#C4E0BA",
+      "#4B6E40",
+      7,
+      "一整片厚實飽滿的綠葉愛心。",
+      "A single plump heart-shaped leaf sending warmth."
+    ],
+    [
+      "succulent",
+      "珊瑚蘆薈",
+      "Coral Aloe",
+      "common",
+      "#91BAA0",
+      "#F0B6A6",
+      "#4C735B",
+      1,
+      "圓潤柔嫩的療癒小葉。",
+      "Gentle soothing leaves cooling warm days."
+    ],
+    [
+      "succulent",
+      "銀冠子持蓮",
+      "Silver Crown",
+      "common",
+      "#B8CCC2",
+      "#E4EFEA",
+      "#5D7368",
+      0,
+      "周圍會長出一圈陪伴的小側芽。",
+      "Surrounded by tiny companion rosettes."
+    ],
+    [
+      "succulent",
+      "毛茸月兔耳",
+      "Panda Plant",
+      "common",
+      "#C7CFC2",
+      "#9C7B63",
+      "#5E665A",
+      3,
+      "絨毛葉片鑲著焦糖色小點點。",
+      "Velvety sage ears dotted with cocoa freckles."
+    ],
+    [
+      "succulent",
+      "翡翠龍舌蘭",
+      "Mini Agave",
+      "common",
+      "#7EA894",
+      "#B8D6C8",
+      "#446B58",
+      1,
+      "整齊對稱如迷你雕花藝術品。",
+      "Crisp symmetrical leaves sculpted like jade."
+    ],
+    [
+      "succulent",
+      "蜜桃石蓮",
+      "Peach Echeveria",
+      "rare",
+      "#F0C6BC",
+      "#C7DEC0",
+      "#966358",
+      0,
+      "像剛熟的水蜜桃一樣粉嫩飽滿。",
+      "Blushing softly like a ripe summer peach."
+    ],
+    [
+      "succulent",
+      "霜降乙女心",
+      "Frost Sedum",
+      "common",
+      "#A6C7B6",
+      "#F2C2C2",
+      "#527363",
+      4,
+      "胖手指葉尖點綴一抹害羞嫣紅。",
+      "Chubby frosted tips kissed with rosy pink."
+    ],
+    [
+      "succulent",
+      "金琥小圓球",
+      "Golden Barrel",
+      "common",
+      "#8BB074",
+      "#F4DC9A",
+      "#4F6E3D",
+      6,
+      "戴著小小金光皇冠的圓圓多肉。",
+      "Round desert orb wearing a tiny golden halo."
+    ],
+    [
+      "bough",
+      "藍莓小枝",
+      "Blueberry Twig",
+      "common",
+      "#89A7C2",
+      "#B5CDE0",
+      "#4D667D",
+      0,
+      "酸酸甜甜的日常小果實，一顆一顆慢慢收集。",
+      "Gathering sweet little everyday moments one berry at a time."
+    ],
+    [
+      "bough",
+      "粉櫻微枝",
+      "Sakura Bough",
+      "rare",
+      "#FFD9E2",
+      "#FFEFF3",
+      "#B87684",
+      1,
+      "不需急著綻放，屬於你的花期會準時來到。",
+      "No need to rush—your own bloom season arrives right on time."
+    ],
+    [
+      "bough",
+      "金露琥珀枝",
+      "Golden Dewdrop",
+      "rare",
+      "#F5C77E",
+      "#FDE5B8",
+      "#A37430",
+      0,
+      "串起一顆顆琥珀色露珠，溫柔閃耀。",
+      "Stringing glowing amber dewdrops along a slender branch."
+    ],
+    [
+      "bough",
+      "野草莓小蔓",
+      "Wild Strawberry",
+      "common",
+      "#E88B80",
+      "#FAD4CE",
+      "#8F463D",
+      2,
+      "葉片下悄悄結出紅通通的小驚喜。",
+      "A bright sweet berry tucked beneath fresh leaves."
+    ],
+    [
+      "bough",
+      "溫泉小柚枝",
+      "Yuzu Branch",
+      "rare",
+      "#F5B864",
+      "#FDE2B0",
+      "#A36B24",
+      0,
+      "水豚最愛的清香黃金小柚子。",
+      "Fragrant golden yuzu loved by calm capybaras."
+    ],
+    [
+      "bough",
+      "白梅寒枝",
+      "Winter Plum",
+      "rare",
+      "#FFFDF9",
+      "#F7D6DC",
+      "#7D5E58",
+      1,
+      "在微涼空氣裡自在盛開的雅致清香。",
+      "Blooming serenely even in crisp winter air."
+    ],
+    [
+      "bough",
+      "紫藤垂穗",
+      "Wisteria Vine",
+      "rare",
+      "#C7B2DE",
+      "#E8DCF5",
+      "#6E5887",
+      3,
+      "如紫色瀑布般垂落的夢幻花串。",
+      "Cascading lilac blooms swaying like wind chimes."
+    ],
+    [
+      "bough",
+      "紅豆山茶",
+      "Camellia Bud",
+      "rare",
+      "#E6959C",
+      "#FAD6DA",
+      "#944C52",
+      1,
+      "厚實亮綠葉片托起一朵溫柔山茶。",
+      "Glossy green leaves cradling a soft winter camellia."
+    ],
+    [
+      "bough",
+      "蜜桃小花枝",
+      "Peach Blossom",
+      "common",
+      "#F7BEC4",
+      "#FCE0E3",
+      "#A6636A",
+      1,
+      "春風一吹就飄落幾片粉嫩花瓣。",
+      "Soft spring petals drifting on a warm breeze."
+    ],
+    [
+      "bough",
+      "小紅果冬青",
+      "Winter Holly",
+      "common",
+      "#D67D68",
+      "#F2B8AA",
+      "#4E6E46",
+      0,
+      "翠綠葉間點綴三顆暖紅小果。",
+      "Three warm crimson berries nestled in crisp leaves."
+    ],
+    [
+      "bough",
+      "青蘋果花枝",
+      "Apple Blossom",
+      "common",
+      "#FCE8EC",
+      "#C8E0BC",
+      "#8F636B",
+      1,
+      "果園裡帶著清甜果香的小白花。",
+      "Sweet orchard blossoms promising crisp autumn fruit."
+    ],
+    [
+      "bough",
+      "小金桔盆枝",
+      "Kumquat Twig",
+      "common",
+      "#F2A958",
+      "#FCE0B2",
+      "#9E6220",
+      0,
+      "掛著圓溜溜橘黃小果的吉祥微枝。",
+      "Laden with tiny sunny tangerines of good cheer."
+    ],
+    [
+      "bough",
+      "玫瑰果實枝",
+      "Rosehip Bough",
+      "common",
+      "#DE8676",
+      "#F7C6BC",
+      "#8C483C",
+      2,
+      "花謝後凝結成的溫暖橘紅果實。",
+      "Warm scarlet hips holding summer sunlight inside."
+    ],
+    [
+      "bough",
+      "接骨木漿果",
+      "Elderberry",
+      "common",
+      "#7B6C94",
+      "#BEB4D1",
+      "#4A3E5E",
+      0,
+      "深紫微亮的小漿果群。",
+      "Clusters of deep twilight berries."
+    ],
+    [
+      "bough",
+      "白玉蘭花苞",
+      "Magnolia Bud",
+      "rare",
+      "#FFFBF2",
+      "#F2E4CE",
+      "#7D6852",
+      1,
+      "裹著毛絨外衣準備優雅綻放。",
+      "Tucked in a fuzzy velvet bud ready to open gracefully."
+    ],
+    [
+      "bough",
+      "紅醋栗串",
+      "Red Currant",
+      "common",
+      "#E87F78",
+      "#FAD2CE",
+      "#94433E",
+      3,
+      "晶瑩透紅像迷你寶石串。",
+      "Translucent ruby berries glowing like tiny lanterns."
+    ],
+    [
+      "bough",
+      "無花果新枝",
+      "Fig Sprout",
+      "common",
+      "#96B586",
+      "#C9A8B8",
+      "#526B46",
+      2,
+      "把甜蜜安靜藏在果實裡層。",
+      "Holding quiet sweetness hidden safely inside."
+    ],
+    [
+      "bough",
+      "蔓越莓小葉",
+      "Cranberry",
+      "common",
+      "#D97B82",
+      "#F5C4C8",
+      "#874348",
+      2,
+      "低矮匍匐卻結滿透亮紅果。",
+      "Growing low and steady with bright jewel berries."
+    ],
+    [
+      "bough",
+      "杏花微雨枝",
+      "Apricot Twig",
+      "common",
+      "#FAD2C8",
+      "#FFF0EC",
+      "#A3685B",
+      1,
+      "沾著細雨微光的淡粉杏花。",
+      "Pale apricot petals kissed by gentle spring rain."
+    ],
+    [
+      "bough",
+      "柿子小金果",
+      "Baby Persimmon",
+      "rare",
+      "#EB965E",
+      "#FCD5B5",
+      "#965226",
+      0,
+      "圓滾滾寓意「事事平安」的小柿子。",
+      "A plump little persimmon wishing gentle peace."
+    ],
+    [
+      "star",
+      "幽谷水晶蘭",
+      "Crystal Ghost Pipe",
+      "star",
+      "#E8F7FA",
+      "#F5DE93",
+      "#5D8494",
+      0,
+      "晶瑩剔透的森林精靈，見證你最溫柔的勇氣。",
+      "Translucent woodland spirit honoring your quiet courage."
+    ],
+    [
+      "star",
+      "星芒夜合花",
+      "Starlight Nightbloom",
+      "star",
+      "#EFE2FA",
+      "#F5DE93",
+      "#7A6B96",
+      1,
+      "白晝合攏保護自己，夜晚安心敞開微光。",
+      "Closes to protect itself by day, opens peacefully by night."
+    ],
+    [
+      "star",
+      "極光發光苔球",
+      "Aurora Moss Orb",
+      "star",
+      "#89B898",
+      "#F5DE93",
+      "#4D785B",
+      2,
+      "圓滾滾的自發光小宇宙，只要存在就很棒。",
+      "A glowing pocket cosmos—existing is already enough."
+    ],
+    [
+      "star",
+      "螢火提燈花",
+      "Firefly Lantern",
+      "rare",
+      "#F7E3A8",
+      "#FFFDF4",
+      "#A87E35",
+      3,
+      "提著一盞暖光，替疲憊的你照亮腳下。",
+      "Holding up a warm amber lantern to light your path."
+    ],
+    [
+      "star",
+      "星砂琉璃花",
+      "Stardust Bloom",
+      "rare",
+      "#D5E5F2",
+      "#F4DC9A",
+      "#547A8C",
+      1,
+      "把今天細碎的努力，串成透藍微光。",
+      "Weaving today's tiny steps into soft azure starlight."
+    ],
+    [
+      "star",
+      "彎月鳶尾",
+      "Crescent Iris",
+      "star",
+      "#D6D4F2",
+      "#F6E09B",
+      "#5E5B8C",
+      0,
+      "花瓣彎成一輪新月，盛滿溫柔夜風。",
+      "Petals curved like a silver crescent catching cool breeze."
+    ],
+    [
+      "star",
+      "星雲蝴蝶蘭",
+      "Nebula Orchid",
+      "star",
+      "#E6C8EB",
+      "#A8D2EB",
+      "#6E5278",
+      4,
+      "雙翼映著柔和星雲漸層的夢幻蘭花。",
+      "Orchid wings painted with soft pastel nebula mist."
+    ],
+    [
+      "star",
+      "彗星蒲公英",
+      "Comet Dandelion",
+      "rare",
+      "#FFF7DC",
+      "#E8C478",
+      "#8F7035",
+      5,
+      "每一粒飛散的絨毛都拖著金色微光。",
+      "Every floating seed trails a thread of golden stardust."
+    ],
+    [
+      "star",
+      "蛋白石蕨",
+      "Opal Fern",
+      "rare",
+      "#C4E6DC",
+      "#F5D6E0",
+      "#507D70",
+      3,
+      "葉片轉動角度時會閃爍虹彩珠光。",
+      "Shimmering with gentle mother-of-pearl iridescence."
+    ],
+    [
+      "star",
+      "彩虹露珠草",
+      "Prism Dewgrass",
+      "rare",
+      "#D6EDE0",
+      "#F7D2C8",
+      "#587A68",
+      5,
+      "清晨光線穿過露珠，折出一道迷你彩虹。",
+      "Splitting morning light into a pocket rainbow."
+    ],
+    [
+      "star",
+      "月光睡蓮",
+      "Moonlit Lotus",
+      "star",
+      "#FBF4FA",
+      "#F4DC9A",
+      "#7A6885",
+      4,
+      "靜靜浮在微光水面，不染一絲塵囂。",
+      "Floating serenely above still waters untouched by rush."
+    ],
+    [
+      "star",
+      "霜晶雪絨花",
+      "Frost Edelweiss",
+      "star",
+      "#F0F6FA",
+      "#C7DCE8",
+      "#5D7A8C",
+      1,
+      "高山雪線上的純淨星形毛絨花。",
+      "Pure velvety alpine star blooming above the clouds."
+    ],
+    [
+      "star",
+      "銀河鈴鐺蔓",
+      "Milky Way Vine",
+      "star",
+      "#C8DCF0",
+      "#F5DE93",
+      "#526B8A",
+      3,
+      "掛滿發光迷你星星的柔順花藤。",
+      "Trailing slender vines hung with miniature glowing stars."
+    ],
+    [
+      "star",
+      "暖陽向日微花",
+      "Solar Mini-Sun",
+      "rare",
+      "#FAD67A",
+      "#E89B54",
+      "#945F24",
+      2,
+      "永遠朝向希望與暖光轉頭的小向日葵。",
+      "Always turning gently toward warmth and light."
+    ],
+    [
+      "star",
+      "織夢藤蘿",
+      "Dreamweaver Vine",
+      "rare",
+      "#D8C7EB",
+      "#B8E0D2",
+      "#645478",
+      3,
+      "在床頭替你篩掉噩夢、留下軟綿好夢。",
+      "Filtering restless worries into cozy gentle dreams."
+    ],
+    [
+      "star",
+      "琥珀流星葉",
+      "Meteor Leaf",
+      "rare",
+      "#F5D194",
+      "#EBA695",
+      "#966530",
+      0,
+      "滑過夜空留下一抹溫暖橘金軌跡。",
+      "Leaving a warm amber trail across quiet twilight."
+    ],
+    [
+      "star",
+      "銀月柳絲",
+      "Silver Willow",
+      "rare",
+      "#DCE8EB",
+      "#B8D0D6",
+      "#567078",
+      5,
+      "細軟銀枝輕輕垂落，撫慰疲憊眉頭。",
+      "Silvery fronds brushing away tired frowns."
+    ],
+    [
+      "star",
+      "心葉微光草",
+      "Sanctuary Heartleaf",
+      "star",
+      "#C8E6C0",
+      "#F7D1DC",
+      "#4F7546",
+      4,
+      "長出雙心形葉片，守護平安空間的秘密植物。",
+      "Twin heart-shaped leaves guarding your Safe Space."
+    ],
+    [
+      "star",
+      "晨曦極光花",
+      "Dawn Aurora",
+      "star",
+      "#C6EBDC",
+      "#FAD2E0",
+      "#507D6B",
+      1,
+      "將第一道黎明粉與薄荷綠收進花瓣。",
+      "Capturing dawn rose and morning mint inside one bloom."
+    ],
+    [
+      "star",
+      "麵糰星願樹",
+      "Dough Wish-Tree",
+      "star",
+      "#FFFDF8",
+      "#F6DC93",
+      "#58754F",
+      2,
+      "傳說中由千百次溫柔自我照顧匯聚而成的奇蹟微樹。",
+      "A mythic little tree grown from gentle self-care moments."
+    ]
+  ],
+  "decors": [
+    [
+      "pebbles",
+      "溫潤河卵石",
+      "River Pebbles",
+      0,
+      86,
+      174,
+      "<ellipse cx=\"0\" cy=\"0\" rx=\"11\" ry=\"6\" fill=\"#C9BEB3\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><ellipse cx=\"12\" cy=\"3\" rx=\"7\" ry=\"4\" fill=\"#DFD5CA\" stroke=\"#5C5552\" stroke-width=\"1.3\"/>"
+    ],
+    [
+      "teacup",
+      "白瓷小茶杯",
+      "Porcelain Cup",
+      0,
+      222,
+      168,
+      "<path d=\"M-8 -8 H8 V0 A8 8 0 0 1 -8 0 Z\" fill=\"#FFFDF9\" stroke=\"#5C5552\" stroke-width=\"1.5\"/><path d=\"M8 -6 C13 -6 13 -1 8 -1\" fill=\"none\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><path d=\"M-3 -12 Q-1 -16 -3 -19 M3 -12 Q5 -16 3 -19\" stroke=\"#9BC58B\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>"
+    ],
+    [
+      "bench",
+      "原木小長椅",
+      "Timber Bench",
+      1,
+      108,
+      166,
+      "<rect x=\"-14\" y=\"-8\" width=\"28\" height=\"5\" rx=\"1.5\" fill=\"#D4A373\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><rect x=\"-12\" y=\"-14\" width=\"24\" height=\"4\" rx=\"1\" fill=\"#C29060\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><line x1=\"-10\" y1=\"-3\" x2=\"-10\" y2=\"4\" stroke=\"#5C5552\" stroke-width=\"1.8\"/><line x1=\"10\" y1=\"-3\" x2=\"10\" y2=\"4\" stroke=\"#5C5552\" stroke-width=\"1.8\"/>"
+    ],
+    [
+      "cabin",
+      "苔蘚小木屋",
+      "Moss Cabin",
+      2,
+      232,
+      158,
+      "<rect x=\"-13\" y=\"-12\" width=\"26\" height=\"16\" rx=\"2\" fill=\"#F2E4D0\" stroke=\"#5C5552\" stroke-width=\"1.5\"/><path d=\"M-17 -11 L0 -26 L17 -11 Z\" fill=\"#8AB07E\" stroke=\"#58754F\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"-4\" y=\"-5\" width=\"8\" height=\"9\" rx=\"3\" fill=\"#B5855A\" stroke=\"#5C5552\" stroke-width=\"1.2\"/><circle cx=\"7\" cy=\"-6\" r=\"2.6\" fill=\"#F7E3A8\" stroke=\"#5C5552\" stroke-width=\"1\"/>"
+    ],
+    [
+      "bridge",
+      "迷你石拱橋",
+      "Stone Bridge",
+      3,
+      160,
+      177,
+      "<path d=\"M-24 4 Q0 -12 24 4 L22 9 Q0 -4 -22 9 Z\" fill=\"#D6CEC5\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><path d=\"M-18 -1 Q0 -13 18 -1\" fill=\"none\" stroke=\"#8E857F\" stroke-width=\"1.2\"/>"
+    ],
+    [
+      "lantern",
+      "微光小燈籠",
+      "Glow Lantern",
+      4,
+      78,
+      154,
+      "<path d=\"M0 10 V-18 H10\" fill=\"none\" stroke=\"#5C5552\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"-15\" width=\"8\" height=\"10\" rx=\"3\" fill=\"#F7E3A8\" stroke=\"#A87E35\" stroke-width=\"1.3\"/><circle cx=\"10\" cy=\"-10\" r=\"6.5\" fill=\"#F5DE93\" opacity=\"0.32\"/>"
+    ],
+    [
+      "boat",
+      "摺紙小船",
+      "Origami Boat",
+      5,
+      192,
+      175,
+      "<path d=\"M-14 -2 L14 -2 L9 5 L-9 5 Z\" fill=\"#FFFDF9\" stroke=\"#5C5552\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M-7 -2 L0 -12 L7 -2 Z\" fill=\"#EBF2EA\" stroke=\"#5C5552\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>"
+    ],
+    [
+      "cat_fig",
+      "白瓷招財貓",
+      "Ceramic Cat",
+      6,
+      134,
+      166,
+      "<path d=\"M-8 4 C-8 -5 -6 -10 -4 -14 L-1 -9 H1 L4 -14 C6 -10 8 -5 8 4 Z\" fill=\"#FFFDF9\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><circle cx=\"-2.5\" cy=\"-5\" r=\"1\" fill=\"#5C5552\"/><circle cx=\"2.5\" cy=\"-5\" r=\"1\" fill=\"#5C5552\"/><circle cx=\"0\" cy=\"0\" r=\"2.2\" fill=\"#F4DC9A\"/>"
+    ],
+    [
+      "stool",
+      "紅傘香菇凳",
+      "Shroom Stool",
+      7,
+      178,
+      167,
+      "<rect x=\"-3\" y=\"-6\" width=\"6\" height=\"10\" fill=\"#F5EDE0\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><ellipse cx=\"0\" cy=\"-7\" rx=\"10\" ry=\"5\" fill=\"#DF9A87\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><circle cx=\"-4\" cy=\"-8\" r=\"1.4\" fill=\"#FFF\"/><circle cx=\"4\" cy=\"-7\" r=\"1.2\" fill=\"#FFF\"/>"
+    ],
+    [
+      "books",
+      "袖珍精裝書堆",
+      "Mini Bookstack",
+      8,
+      96,
+      169,
+      "<rect x=\"-11\" y=\"-3\" width=\"22\" height=\"5\" rx=\"1.2\" fill=\"#9BC58B\" stroke=\"#58754F\" stroke-width=\"1.2\"/><rect x=\"-9\" y=\"-8\" width=\"18\" height=\"5\" rx=\"1.2\" fill=\"#EBA695\" stroke=\"#A65A49\" stroke-width=\"1.2\"/><rect x=\"-7\" y=\"-12\" width=\"15\" height=\"4\" rx=\"1\" fill=\"#F4DC9A\" stroke=\"#8C6D32\" stroke-width=\"1.2\"/>"
+    ],
+    [
+      "chime",
+      "玻璃風鈴",
+      "Glass Chime",
+      9,
+      146,
+      62,
+      "<line x1=\"0\" y1=\"-16\" x2=\"0\" y2=\"-6\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#D5EBF5\" stroke=\"#547A8C\" stroke-width=\"1.4\"/><rect x=\"-2.5\" y=\"7\" width=\"5\" height=\"12\" rx=\"1\" fill=\"#FADADD\" stroke=\"#B87A84\" stroke-width=\"1\"/>"
+    ],
+    [
+      "sundial",
+      "黃銅日晷",
+      "Brass Sundial",
+      10,
+      206,
+      167,
+      "<ellipse cx=\"0\" cy=\"2\" rx=\"11\" ry=\"4.5\" fill=\"#F4DC9A\" stroke=\"#8C6D32\" stroke-width=\"1.4\"/><polygon points=\"0,2 0,-11 8,1\" fill=\"#C9A24B\" stroke=\"#8C6D32\" stroke-width=\"1.2\"/>"
+    ],
+    [
+      "mini_can",
+      "袖珍灑水壺",
+      "Mini Watercan",
+      11,
+      118,
+      173,
+      "<rect x=\"-6\" y=\"-8\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#B8D8E6\" stroke=\"#547A8C\" stroke-width=\"1.4\"/><path d=\"M6 -5 L13 -10 M-6 -6 C-10 -6 -10 0 -6 0\" stroke=\"#547A8C\" stroke-width=\"1.4\" fill=\"none\"/>"
+    ],
+    [
+      "pond",
+      "鏡面小水窪",
+      "Mirror Pond",
+      12,
+      162,
+      186,
+      "<ellipse cx=\"0\" cy=\"0\" rx=\"22\" ry=\"7\" fill=\"#C7E3EC\" stroke=\"#6E8F9F\" stroke-width=\"1.3\"/><path d=\"M-10 -1 Q-4 -3 2 -1 M6 2 Q12 0 16 2\" stroke=\"#FFFFFF\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>"
+    ],
+    [
+      "steps",
+      "苔蘚踏腳石",
+      "Stepping Stones",
+      13,
+      146,
+      180,
+      "<ellipse cx=\"-14\" cy=\"2\" rx=\"7\" ry=\"3.5\" fill=\"#CFC7BE\" stroke=\"#5C5552\" stroke-width=\"1.2\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"4\" fill=\"#DCD5CC\" stroke=\"#5C5552\" stroke-width=\"1.2\"/><ellipse cx=\"14\" cy=\"2\" rx=\"6.5\" ry=\"3\" fill=\"#CFC7BE\" stroke=\"#5C5552\" stroke-width=\"1.2\"/>"
+    ],
+    [
+      "swing",
+      "木枝小鞦韆",
+      "Branch Swing",
+      14,
+      198,
+      72,
+      "<line x1=\"-8\" y1=\"-16\" x2=\"-8\" y2=\"8\" stroke=\"#8C6D46\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"-16\" x2=\"8\" y2=\"8\" stroke=\"#8C6D46\" stroke-width=\"1.2\"/><rect x=\"-12\" y=\"7\" width=\"24\" height=\"4\" rx=\"1.5\" fill=\"#D4A373\" stroke=\"#5C5552\" stroke-width=\"1.3\"/>"
+    ],
+    [
+      "telescope",
+      "觀星望遠鏡",
+      "Star Telescope",
+      15,
+      242,
+      166,
+      "<line x1=\"0\" y1=\"-6\" x2=\"-6\" y2=\"6\" stroke=\"#5C5552\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"-6\" x2=\"6\" y2=\"6\" stroke=\"#5C5552\" stroke-width=\"1.5\"/><rect x=\"-10\" y=\"-12\" width=\"20\" height=\"5\" rx=\"2\" transform=\"rotate(-24 0 -10)\" fill=\"#F4DC9A\" stroke=\"#8C6D32\" stroke-width=\"1.3\"/>"
+    ],
+    [
+      "fence",
+      "白色小木柵",
+      "Garden Fence",
+      16,
+      84,
+      164,
+      "<rect x=\"-12\" y=\"-12\" width=\"4\" height=\"16\" rx=\"1\" fill=\"#FFFDF9\" stroke=\"#8E857F\" stroke-width=\"1.2\"/><rect x=\"-2\" y=\"-12\" width=\"4\" height=\"16\" rx=\"1\" fill=\"#FFFDF9\" stroke=\"#8E857F\" stroke-width=\"1.2\"/><rect x=\"8\" y=\"-12\" width=\"4\" height=\"16\" rx=\"1\" fill=\"#FFFDF9\" stroke=\"#8E857F\" stroke-width=\"1.2\"/><line x1=\"-14\" y1=\"-5\" x2=\"14\" y2=\"-5\" stroke=\"#8E857F\" stroke-width=\"1.5\"/>"
+    ],
+    [
+      "campfire",
+      "暖呼呼小營火",
+      "Mini Campfire",
+      17,
+      174,
+      174,
+      "<line x1=\"-9\" y1=\"3\" x2=\"9\" y2=\"-1\" stroke=\"#8C6342\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"-9\" y1=\"-1\" x2=\"9\" y2=\"3\" stroke=\"#7A5234\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M0 -14 C5 -9 6 -2 0 1 C-6 -2 -5 -9 0 -14 Z\" fill=\"#F29E5E\" stroke=\"#B85A34\" stroke-width=\"1.2\"/><path d=\"M0 -8 C2.5 -5 3 -1 0 0 C-3 -1 -2.5 -5 0 -8 Z\" fill=\"#FBE28A\"/>"
+    ],
+    [
+      "crystal",
+      "紫水晶礦簇",
+      "Amethyst Cluster",
+      18,
+      250,
+      172,
+      "<polygon points=\"-9,4 -6,-11 -1,-7 0,4\" fill=\"#D7BFE0\" stroke=\"#6E5278\" stroke-width=\"1.2\"/><polygon points=\"-2,4 2,-16 7,-10 6,4\" fill=\"#C29FD1\" stroke=\"#6E5278\" stroke-width=\"1.2\"/><polygon points=\"5,4 9,-8 12,-4 10,4\" fill=\"#E3D1EB\" stroke=\"#6E5278\" stroke-width=\"1.2\"/>"
+    ],
+    [
+      "birdhouse",
+      "原木小鳥屋",
+      "Birdhouse",
+      19,
+      102,
+      152,
+      "<line x1=\"0\" y1=\"14\" x2=\"0\" y2=\"-6\" stroke=\"#8C6D46\" stroke-width=\"2\"/><rect x=\"-8\" y=\"-16\" width=\"16\" height=\"12\" rx=\"2\" fill=\"#F4E2C6\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><path d=\"M-11 -15 L0 -24 L11 -15 Z\" fill=\"#D67D68\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><circle cx=\"0\" cy=\"-10\" r=\"2.6\" fill=\"#5C5552\"/>"
+    ],
+    [
+      "bonsai",
+      "袖珍抹茶盆栽",
+      "Mini Bonsai",
+      20,
+      214,
+      172,
+      "<path d=\"M-9 -2 H9 L7 4 H-7 Z\" fill=\"#C48F68\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><path d=\"M0 -2 C-2 -9 4 -12 2 -16\" stroke=\"#7A583E\" stroke-width=\"2.2\" fill=\"none\"/><circle cx=\"-4\" cy=\"-14\" r=\"5\" fill=\"#9BC58B\" stroke=\"#58754F\" stroke-width=\"1.2\"/><circle cx=\"4\" cy=\"-17\" r=\"5.5\" fill=\"#7A9F6E\" stroke=\"#58754F\" stroke-width=\"1.2\"/>"
+    ],
+    [
+      "marble",
+      "玻璃彈珠",
+      "Glass Marble",
+      21,
+      130,
+      178,
+      "<circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#B8DDF0\" stroke=\"#547A8C\" stroke-width=\"1.3\"/><path d=\"M-3 -3 Q0 -5 3 -1 Q1 3 -3 2 Z\" fill=\"#9BC58B\" opacity=\"0.75\"/><circle cx=\"-2.2\" cy=\"-2.2\" r=\"1.4\" fill=\"#FFFFFF\"/>"
+    ],
+    [
+      "crane",
+      "千紙鶴",
+      "Paper Crane",
+      22,
+      172,
+      82,
+      "<polygon points=\"-11,0 0,-6 11,0 0,5\" fill=\"#FFFDF9\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><polygon points=\"0,-6 -4,-14 4,-4\" fill=\"#FADADD\" stroke=\"#B87A84\" stroke-width=\"1.1\"/>"
+    ],
+    [
+      "compass",
+      "古銅羅盤",
+      "Brass Compass",
+      23,
+      186,
+      182,
+      "<circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#F4DC9A\" stroke=\"#8C6D32\" stroke-width=\"1.4\"/><polygon points=\"0,-6 2.2,0 0,6 -2.2,0\" fill=\"#D67D68\"/>"
+    ],
+    [
+      "cushion",
+      "針織小坐墊",
+      "Knit Cushion",
+      24,
+      124,
+      172,
+      "<ellipse cx=\"0\" cy=\"0\" rx=\"12\" ry=\"5.5\" fill=\"#F4C7BC\" stroke=\"#A65A49\" stroke-width=\"1.4\"/><circle cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFFDF9\"/>"
+    ],
+    [
+      "frog",
+      "瓷釉小青蛙",
+      "Ceramic Frog",
+      25,
+      166,
+      176,
+      "<ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"6\" fill=\"#A9C99E\" stroke=\"#58754F\" stroke-width=\"1.4\"/><circle cx=\"-4\" cy=\"-5\" r=\"2.5\" fill=\"#A9C99E\" stroke=\"#58754F\" stroke-width=\"1.2\"/><circle cx=\"4\" cy=\"-5\" r=\"2.5\" fill=\"#A9C99E\" stroke=\"#58754F\" stroke-width=\"1.2\"/><circle cx=\"-4\" cy=\"-5\" r=\"0.9\" fill=\"#5C5552\"/><circle cx=\"4\" cy=\"-5\" r=\"0.9\" fill=\"#5C5552\"/>"
+    ],
+    [
+      "windmill",
+      "荷蘭小風車",
+      "Mini Windmill",
+      26,
+      238,
+      146,
+      "<path d=\"M-6 8 L-3 -10 H3 L6 8 Z\" fill=\"#F2E4D0\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><path d=\"M-12 -14 L12 2 M12 -14 L-12 2\" stroke=\"#C9A24B\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-6\" r=\"2.2\" fill=\"#D67D68\"/>"
+    ],
+    [
+      "cairn",
+      "平衡疊石塔",
+      "Zen Cairn",
+      27,
+      94,
+      162,
+      "<ellipse cx=\"0\" cy=\"4\" rx=\"10\" ry=\"4\" fill=\"#B8AEA4\" stroke=\"#5C5552\" stroke-width=\"1.2\"/><ellipse cx=\"0\" cy=\"-2\" rx=\"7.5\" ry=\"3.4\" fill=\"#CFC7BE\" stroke=\"#5C5552\" stroke-width=\"1.2\"/><ellipse cx=\"0\" cy=\"-7\" rx=\"5\" ry=\"2.6\" fill=\"#E3DDD5\" stroke=\"#5C5552\" stroke-width=\"1.2\"/>"
+    ],
+    [
+      "mailbox",
+      "森林小郵筒",
+      "Forest Mailbox",
+      28,
+      112,
+      160,
+      "<line x1=\"0\" y1=\"12\" x2=\"0\" y2=\"-4\" stroke=\"#7A5E48\" stroke-width=\"2\"/><path d=\"M-8 -4 V-12 A8 6 0 0 1 8 -12 V-4 Z\" fill=\"#D67D68\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><rect x=\"-4\" y=\"-10\" width=\"8\" height=\"2\" fill=\"#FFFDF9\"/>"
+    ],
+    [
+      "ladder",
+      "苔蘚小木梯",
+      "Moss Ladder",
+      29,
+      224,
+      152,
+      "<line x1=\"-5\" y1=\"-16\" x2=\"-3\" y2=\"8\" stroke=\"#9E764E\" stroke-width=\"2\"/><line x1=\"5\" y1=\"-16\" x2=\"7\" y2=\"8\" stroke=\"#9E764E\" stroke-width=\"2\"/><line x1=\"-4.5\" y1=\"-10\" x2=\"5.5\" y2=\"-10\" stroke=\"#9E764E\" stroke-width=\"1.6\"/><line x1=\"-4\" y1=\"-3\" x2=\"6\" y2=\"-3\" stroke=\"#9E764E\" stroke-width=\"1.6\"/><line x1=\"-3.5\" y1=\"3\" x2=\"6.5\" y2=\"3\" stroke=\"#9E764E\" stroke-width=\"1.6\"/>"
+    ],
+    [
+      "moon_lamp",
+      "彎月小夜燈",
+      "Crescent Lamp",
+      30,
+      128,
+      70,
+      "<path d=\"M4 -8 A9 9 0 1 0 4 8 A7 7 0 1 1 4 -8 Z\" fill=\"#F6DC93\" stroke=\"#B88E38\" stroke-width=\"1.3\"/><circle cx=\"0\" cy=\"0\" r=\"12\" fill=\"#F6DC93\" opacity=\"0.22\"/>"
+    ],
+    [
+      "tent",
+      "三角露營帳篷",
+      "Cozy Tent",
+      31,
+      194,
+      162,
+      "<polygon points=\"-15,6 0,-15 15,6\" fill=\"#F4E2C6\" stroke=\"#8C6D46\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"-4,6 0,-6 4,6\" fill=\"#7A9F6E\" stroke=\"#58754F\" stroke-width=\"1.1\"/>"
+    ],
+    [
+      "owl_statue",
+      "石雕貓頭鷹",
+      "Owl Figurine",
+      32,
+      82,
+      170,
+      "<ellipse cx=\"0\" cy=\"-4\" rx=\"7\" ry=\"9\" fill=\"#D5CEC5\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><circle cx=\"-2.6\" cy=\"-7\" r=\"2.2\" fill=\"#FFF\" stroke=\"#5C5552\" stroke-width=\"1\"/><circle cx=\"2.6\" cy=\"-7\" r=\"2.2\" fill=\"#FFF\" stroke=\"#5C5552\" stroke-width=\"1\"/><polygon points=\"-1.5,-4 1.5,-4 0,-2\" fill=\"#D4A373\"/>"
+    ],
+    [
+      "honey",
+      "小蜂蜜罐",
+      "Honey Jar",
+      34,
+      210,
+      174,
+      "<rect x=\"-6\" y=\"-8\" width=\"12\" height=\"12\" rx=\"4\" fill=\"#F4C86A\" stroke=\"#8C6226\" stroke-width=\"1.4\"/><rect x=\"-7\" y=\"-11\" width=\"14\" height=\"4\" rx=\"1.5\" fill=\"#FFFDF9\" stroke=\"#8C6226\" stroke-width=\"1.2\"/>"
+    ],
+    [
+      "cart",
+      "迷你花車",
+      "Flower Cart",
+      36,
+      148,
+      168,
+      "<rect x=\"-12\" y=\"-10\" width=\"20\" height=\"9\" rx=\"2\" fill=\"#D4A373\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><circle cx=\"-7\" cy=\"2\" r=\"4\" fill=\"#FFFDF9\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><circle cx=\"4\" cy=\"2\" r=\"4\" fill=\"#FFFDF9\" stroke=\"#5C5552\" stroke-width=\"1.4\"/><circle cx=\"-5\" cy=\"-12\" r=\"3\" fill=\"#FADADD\"/><circle cx=\"2\" cy=\"-13\" r=\"3\" fill=\"#CFE3C8\"/>"
+    ],
+    [
+      "harp",
+      "精靈豎琴",
+      "Fairy Harp",
+      38,
+      184,
+      160,
+      "<path d=\"M-6 6 V-14 C2 -14 10 -6 8 6 Z\" fill=\"none\" stroke=\"#C9A24B\" stroke-width=\"2.2\"/><line x1=\"-2\" y1=\"-11\" x2=\"-2\" y2=\"5\" stroke=\"#F4DC9A\" stroke-width=\"1\"/><line x1=\"2\" y1=\"-8\" x2=\"2\" y2=\"5\" stroke=\"#F4DC9A\" stroke-width=\"1\"/><line x1=\"5\" y1=\"-4\" x2=\"5\" y2=\"5\" stroke=\"#F4DC9A\" stroke-width=\"1\"/>"
+    ],
+    [
+      "rainbow_arch",
+      "彩虹玻璃門",
+      "Rainbow Arch",
+      40,
+      168,
+      152,
+      "<path d=\"M-20 10 A20 20 0 0 1 20 10\" stroke=\"#EBA695\" stroke-width=\"2.8\" fill=\"none\"/><path d=\"M-16 10 A16 16 0 0 1 16 10\" stroke=\"#F4DC9A\" stroke-width=\"2.8\" fill=\"none\"/><path d=\"M-12 10 A12 12 0 0 1 12 10\" stroke=\"#9BC58B\" stroke-width=\"2.8\" fill=\"none\"/>"
+    ],
+    [
+      "star_jar",
+      "瓶中星星瓶",
+      "Mini Star Jar",
+      44,
+      138,
+      174,
+      "<rect x=\"-5\" y=\"-10\" width=\"10\" height=\"14\" rx=\"3\" fill=\"rgba(244,220,154,0.45)\" stroke=\"#8C6D32\" stroke-width=\"1.3\"/><rect x=\"-4\" y=\"-13\" width=\"8\" height=\"3\" rx=\"1\" fill=\"#C9A24B\"/><circle cx=\"0\" cy=\"-3\" r=\"2.2\" fill=\"#FFFDF4\"/>"
+    ],
+    [
+      "dough_statue",
+      "麵糰守護像",
+      "Dough Statue",
+      50,
+      168,
+      162,
+      "<path d=\"M0 -18 C-9 -18 -14 -10 -14 0 C-14 8 -8 11 0 11 C8 11 14 8 14 0 C14 -10 9 -18 0 -18 Z\" fill=\"#FBF2D8\" stroke=\"#A87E35\" stroke-width=\"1.6\"/><circle cx=\"-4\" cy=\"-3\" r=\"1.4\" fill=\"#5C5552\"/><circle cx=\"4\" cy=\"-3\" r=\"1.4\" fill=\"#5C5552\"/><path d=\"M-2.5 2 Q0 5 2.5 2\" stroke=\"#5C5552\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>"
+    ]
+  ]
+}

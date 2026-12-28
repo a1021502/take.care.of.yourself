@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Space — Studio Voice Pack Recorder &amp; Exporter (v4.4)</title>
+    <style>
+        :root {
+            --primary: #4E6E44; --primary-dark: #3E5A36; --primary-light: #EBF2EA;
+            --bg: #FCFAF7; --card: #FFFFFF; --ink: #524B48; --sub: #66605C;
+            --warm: #A94735; --border: rgba(82, 75, 72, 0.12);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 24px 16px 60px;
+            font-family: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+            background: var(--bg); color: var(--ink); line-height: 1.6;
+        }
+        .wrap { max-width: 800px; margin: 0 auto; }
+        h1 { margin: 0 0 6px; color: var(--primary-dark); font-size: 1.5rem; }
+        .sub { margin: 0 0 14px; color: var(--sub); font-size: 0.9rem; }
+        .note-box {
+            margin-bottom: 14px; padding: 11px 14px; border-radius: 14px;
+            background: var(--primary-light); color: var(--primary-dark);
+            font-size: 0.8rem; line-height: 1.55;
+        }
+        .bar {
+            display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+            margin-bottom: 14px; padding: 14px; border-radius: 18px;
+            background: var(--card); border: 1.5px solid var(--border);
+        }
+        .vu-wrap {
+            display: flex; align-items: center; gap: 8px; width: 100%;
+            font-size: 0.76rem; color: var(--sub); font-weight: 700;
+        }
+        .vu-track {
+            flex: 1; height: 8px; border-radius: 999px; background: rgba(82,75,72,0.1); overflow: hidden;
+        }
+        .vu-fill {
+            height: 100%; width: 0%; background: linear-gradient(90deg, #7A9F6E, #D4A373, #A94735);
+            transition: width 0.06s linear;
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+            background: var(--card); color: var(--ink); font-family: inherit;
+            font-size: 0.82rem; font-weight: 800; cursor: pointer;
+        }
+        .btn.active, .btn.primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+        .btn.rec { border-color: var(--warm); color: var(--warm); }
+        .btn.rec.recording { background: var(--warm); color: #FFFFFF; }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .list { display: flex; flex-direction: column; gap: 10px; }
+        .row {
+            background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+            padding: 13px 15px; display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; gap: 10px;
+        }
+        .row.done { border-color: rgba(78, 110, 68, 0.55); background: #FAFDF9; }
+        .meta { display: flex; flex-direction: column; gap: 2px; min-width: 220px; flex: 1; }
+        .cue-key { font-size: 0.72rem; font-weight: 800; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.8px; }
+        .script-line { font-size: 1rem; font-weight: 800; color: var(--ink); }
+        .tip { font-size: 0.76rem; color: var(--sub); }
+        .acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+        .status {
+            margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+            background: var(--primary-light); color: var(--primary-dark);
+            font-size: 0.84rem; font-weight: 700; display: none;
+        }
+        .status.show { display: block; }
+        pre {
+            background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+            padding: 12px; font-size: 0.78rem; overflow-x: auto; margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>Safe Space 溫室真人語音包錄音棚工具 (v4.4)</h1>
+        <p class="sub">完整支援 18 個呼吸引導與倒數句（中英合計 36 軌，含生理嘆息第二段吸氣 <code>inhale2</code> 與長吐氣倒數 <code>n9–n12</code>）。完成後下載音檔放入 <code>assets/audio/voice/zh-TW/</code> 與 <code>assets/audio/voice/en/</code>，並覆蓋 <code>js/data/voice-pack-manifest.json</code> 即可零改碼啟用。</p>
+
+        <div class="note-box">
+            <strong>跨平台音訊相容建議：</strong>本工具會優先選用 <code>audio/mp4 (.m4a)</code>（iOS Safari / Android / 桌面全相容）。若你的桌面瀏覽器匯出為 <code>.webm</code>，上架前建議以 ffmpeg 轉成 <code>.m4a</code> 以確保 iPhone 播放順暢：<code>ffmpeg -i inhale.webm -c:a aac -b:a 96k inhale.m4a</code>
+        </div>
+
+        <div class="bar">
+            <button type="button" class="btn active" id="tab-zh">繁體中文 (18 句)</button>
+            <button type="button" class="btn" id="tab-en">English (18 cues)</button>
+            <span style="flex:1;"></span>
+            <span id="prog-text" style="font-size:0.82rem;font-weight:800;color:var(--primary-dark);">已完成 0 / 36</span>
+            <button type="button" class="btn primary" id="export-manifest-btn">下載 voice-pack-manifest.json</button>
+            <div class="vu-wrap">
+                <span>即時麥克風音量：</span>
+                <div class="vu-track"><div class="vu-fill" id="vu-fill"></div></div>
+            </div>
+        </div>
+
+        <div class="list" id="cue-list"></div>
+        <div class="status" id="status-box"></div>
+        <pre id="manifest-preview"></pre>
+    </div>
+
+    <script>
+        const CUES = [
+            { key: 'inhale', zh: '輕輕地……吸氣', en: 'Gently… breathe in.', sec: 2.2 },
+            { key: 'inhale2', zh: '再輕輕補吸一口', en: 'One more gentle top-up breath.', sec: 1.8 },
+            { key: 'hold', zh: '柔和地停留一下', en: 'Hold softly.', sec: 2.0 },
+            { key: 'exhale', zh: '慢慢地……長長吐氣', en: 'Slowly… let it all out.', sec: 2.6 },
+            { key: 'rest', zh: '微微放鬆', en: 'Soft pause.', sec: 1.8 },
+            { key: 'done', zh: '這輪呼吸完成了，謝謝你好好照顧自己。', en: 'Well done. Thank you for taking this gentle pause.', sec: 4.0 },
+            { key: 'n1', zh: '一', en: 'One.', sec: 1.0 },
+            { key: 'n2', zh: '二', en: 'Two.', sec: 1.0 },
+            { key: 'n3', zh: '三', en: 'Three.', sec: 1.0 },
+            { key: 'n4', zh: '四', en: 'Four.', sec: 1.0 },
+            { key: 'n5', zh: '五', en: 'Five.', sec: 1.0 },
+            { key: 'n6', zh: '六', en: 'Six.', sec: 1.0 },
+            { key: 'n7', zh: '七', en: 'Seven.', sec: 1.0 },
+            { key: 'n8', zh: '八', en: 'Eight.', sec: 1.0 },
+            { key: 'n9', zh: '九', en: 'Nine.', sec: 1.0 },
+            { key: 'n10', zh: '十', en: 'Ten.', sec: 1.1 },
+            { key: 'n11', zh: '十一', en: 'Eleven.', sec: 1.2 },
+            { key: 'n12', zh: '十二', en: 'Twelve.', sec: 1.2 }
+        ];
+
+        let activeLang = 'zh-TW';
+        const recorded = { 'zh-TW': {}, en: {} };
+        let activeRec = null;
+        let autoStopTimer = null;
+        let vuRaf = null;
+        let vuCtx = null;
+
+        const stopVuMeter = () => {
+            if (vuRaf) { cancelAnimationFrame(vuRaf); vuRaf = null; }
+            if (vuCtx) { try { vuCtx.close(); } catch (e) {} vuCtx = null; }
+            const fill = document.getElementById('vu-fill');
+            if (fill) fill.style.width = '0%';
+        };
+
+        const startVuMeter = (stream) => {
+            stopVuMeter();
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                vuCtx = new AC();
+                const src = vuCtx.createMediaStreamSource(stream);
+                const analyser = vuCtx.createAnalyser();
+                analyser.fftSize = 256;
+                src.connect(analyser);
+                const data = new Uint8Array(analyser.frequencyBinCount);
+                const fill = document.getElementById('vu-fill');
+                const tick = () => {
+                    if (!vuCtx) return;
+                    analyser.getByteTimeDomainData(data);
+                    let peak = 0;
+                    for (let i = 0; i < data.length; i++) peak = Math.max(peak, Math.abs(data[i] - 128));
+                    const pct = Math.min(100, Math.round((peak / 96) * 100));
+                    if (fill) fill.style.width = pct + '%';
+                    vuRaf = requestAnimationFrame(tick);
+                };
+                vuRaf = requestAnimationFrame(tick);
+            } catch (e) {}
+        };
+
+        const buildManifestObj = () => {
+            const out = {
+                schemaVersion: 1,
+                packName: 'Safe Space Warm Studio Voice Pack',
+                packNameZh: '平安空間・溫室真人柔和語音包',
+                baseUrl: './assets/audio/voice',
+                clips: { 'zh-TW': {}, en: {} },
+                cueKeys: CUES.map((c) => c.key)
+            };
+            ['zh-TW', 'en'].forEach((lg) => {
+                Object.entries(recorded[lg]).forEach(([k, info]) => {
+                    out.clips[lg][k] = info.filename;
+                });
+            });
+            return out;
+        };
+
+        const setStatus = (msg) => {
+            const box = document.getElementById('status-box');
+            box.textContent = msg;
+            box.classList.add('show');
+        };
+
+        const render = () => {
+            const list = document.getElementById('cue-list');
+            const totalDone = Object.keys(recorded['zh-TW']).length + Object.keys(recorded.en).length;
+            document.getElementById('prog-text').textContent = `已完成 ${totalDone} / ${CUES.length * 2}`;
+            document.getElementById('tab-zh').classList.toggle('active', activeLang === 'zh-TW');
+            document.getElementById('tab-en').classList.toggle('active', activeLang === 'en');
+            document.getElementById('manifest-preview').textContent = JSON.stringify(buildManifestObj(), null, 2);
+
+            list.innerHTML = CUES.map((c) => {
+                const rec = recorded[activeLang][c.key];
+                const script = activeLang === 'en' ? c.en : c.zh;
+                return `<div class="row ${rec ? 'done' : ''}">
+                    <div class="meta">
+                        <span class="cue-key">${activeLang} / ${c.key} · 建議 ${c.sec}s</span>
+                        <span class="script-line">「${script}」</span>
+                        <span class="tip">${rec ? `已錄製：${rec.filename}（${(rec.size / 1024).toFixed(1)} KB）` : '尚未錄製'}</span>
+                    </div>
+                    <div class="acts">
+                        <button type="button" class="btn rec" data-rec="${c.key}">${rec ? '重錄' : '開始錄音'}</button>
+                        ${rec ? `<button type="button" class="btn" data-play="${c.key}">試聽</button>` : ''}
+                        ${rec ? `<button type="button" class="btn primary" data-dl="${c.key}">下載音檔</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+
+            list.querySelectorAll('[data-play]').forEach((b) => {
+                b.onclick = () => {
+                    const info = recorded[activeLang][b.dataset.play];
+                    if (info) new Audio(info.url).play();
+                };
+            });
+            list.querySelectorAll('[data-dl]').forEach((b) => {
+                b.onclick = () => {
+                    const info = recorded[activeLang][b.dataset.dl];
+                    if (!info) return;
+                    const a = document.createElement('a');
+                    a.href = info.url;
+                    a.download = info.filename;
+                    a.click();
+                    setStatus(`已下載 ${info.filename}，請放入 assets/audio/voice/${activeLang}/ 資料夾。`);
+                };
+            });
+            list.querySelectorAll('[data-rec]').forEach((b) => {
+                b.onclick = async () => {
+                    const key = b.dataset.rec;
+                    const cue = CUES.find((x) => x.key === key);
+                    if (activeRec) {
+                        clearTimeout(autoStopTimer);
+                        activeRec.stop();
+                        return;
+                    }
+                    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                        setStatus('目前環境無法存取麥克風（請透過 localhost 或 HTTPS 開啟此頁）。');
+                        return;
+                    }
+                    const recLang = activeLang;
+                    let stream = null;
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        startVuMeter(stream);
+                        const preferredMimes = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+                        const mime = (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function')
+                            ? (preferredMimes.find((m) => MediaRecorder.isTypeSupported(m)) || '')
+                            : '';
+                        const mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+                        const actualMime = mr.mimeType || mime || 'audio/webm';
+                        const ext = actualMime.includes('mp4') ? 'm4a' : actualMime.includes('ogg') ? 'ogg' : 'webm';
+                        const chunks = [];
+                        activeRec = mr;
+                        b.classList.add('recording');
+                        b.textContent = '錄音中… (再按停止)';
+                        setStatus(`正在錄製 [${recLang}/${key}]：「${recLang === 'en' ? cue.en : cue.zh}」…`);
+                        mr.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+                        mr.onstop = () => {
+                            clearTimeout(autoStopTimer);
+                            stopVuMeter();
+                            if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+                            activeRec = null;
+                            const blob = new Blob(chunks, { type: actualMime });
+                            if (recorded[recLang][key]?.url) URL.revokeObjectURL(recorded[recLang][key].url);
+                            recorded[recLang][key] = {
+                                filename: `${key}.${ext}`,
+                                url: URL.createObjectURL(blob),
+                                size: blob.size
+                            };
+                            setStatus(`已完成 [${recLang}/${key}] 錄製（.${ext}）！試聽滿意後可點「下載音檔」。`);
+                            render();
+                        };
+                        mr.start();
+                        autoStopTimer = setTimeout(() => { if (mr.state === 'recording') mr.stop(); }, Math.round((cue.sec + 2.5) * 1000));
+                    } catch (err) {
+                        clearTimeout(autoStopTimer);
+                        stopVuMeter();
+                        if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+                        activeRec = null;
+                        setStatus('麥克風權限未授權或瀏覽器不支援錄音，請允許權限後重試。');
+                    }
+                };
+            });
+        };
+
+        document.getElementById('tab-zh').onclick = () => { activeLang = 'zh-TW'; render(); };
+        document.getElementById('tab-en').onclick = () => { activeLang = 'en'; render(); };
+        document.getElementById('export-manifest-btn').onclick = () => {
+            const blob = new Blob([JSON.stringify(buildManifestObj(), null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
+            const u = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = 'voice-pack-manifest.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(u), 1000);
+            setStatus('已匯出 voice-pack-manifest.json，請覆蓋至 js/data/voice-pack-manifest.json！');
+        };
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && activeRec && activeRec.state === 'recording') {
+                clearTimeout(autoStopTimer);
+                try { activeRec.stop(); } catch (e) {}
+                setStatus('偵測到切換分頁，已自動安全停止錄音以保護麥克風隱私。');
+            }
+        });
+
+        render();
+    </script>
+</body>
+</html>

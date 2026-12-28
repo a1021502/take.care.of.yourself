@@ -2,106 +2,269 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Safe Space</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4E6E44">
+    <meta name="description" content="Safe Space 平安空間 — 屬於你的溫柔自我照顧與心靈避風港">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="平安空間">
+    <title>Safe Space 平安空間</title>
+    <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 15C30 15 10 30 10 60C10 85 25 95 50 95C75 95 90 85 90 60C90 30 70 15 50 15Z' fill='%23FFFFFF' stroke='%23E0E0E0' stroke-width='3'/%3E%3Ccircle cx='35' cy='55' r='4' fill='%235C5552'/%3E%3Ccircle cx='65' cy='55' r='4' fill='%235C5552'/%3E%3Ccircle cx='28' cy='62' r='3' fill='%23FFD1DC' opacity='0.8'/%3E%3Ccircle cx='72' cy='62' r='3' fill='%23FFD1DC' opacity='0.8'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="./images/icon-192.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-
-    <!-- Stage 3: CSS split into core / shared / feature stylesheets. Keep order to preserve cascade. -->
+    <!-- Fonts are loaded non-blockingly in js/app.js when online (100% offline/intranet safe) -->
+    <!-- Core stylesheets split cleanly by concern; 14 feature CSS/JS bundles are lazy-loaded on demand by router.js -->
     <link rel="stylesheet" href="./css/core.css">
-    <link rel="stylesheet" href="./css/components.css">
-    <link rel="stylesheet" href="./css/features/dbt-cards.css">
-    <link rel="stylesheet" href="./css/features/answer-book.css">
-    <link rel="stylesheet" href="./css/features/tarot.css">
-    <link rel="stylesheet" href="./css/features/jokes.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/overlays.css">
+    <link rel="stylesheet" href="./css/print.css">
 </head>
 <body>
     <div id="splash-screen">
         <div class="splash-content">
             <div class="splash-logo-container">
-                <svg viewBox="0 0 100 100" fill="none" class="zen-dough">
-                    <path d="M50 15C30 15 10 30 10 60C10 85 25 95 50 95C75 95 90 85 90 60C90 30 70 15 50 15Z" fill="#FFFFFF" stroke="#5C5552" stroke-width="2.5"/>
-                    <circle cx="28" cy="62" r="3.5" fill="#FFD1DC" opacity="0.8"/>
-                    <circle cx="72" cy="62" r="3.5" fill="#FFD1DC" opacity="0.8"/>
-                    <path d="M28 55 Q35 58 42 55" stroke="#5C5552" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                    <path d="M58 55 Q65 58 72 55" stroke="#5C5552" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                    <path d="M45 68 Q50 71 55 68" stroke="#5C5552" stroke-width="2" fill="none" opacity="0.8"/>
+                <svg viewBox="0 0 110 110" fill="none" class="zen-dough">
+                    <defs>
+                        <radialGradient id="splashAura" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#F6DC93" stop-opacity="0.45"/>
+                            <stop offset="65%" stop-color="#A9C99E" stop-opacity="0.16"/>
+                            <stop offset="100%" stop-color="#A9C99E" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="splashBody" cx="38%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="70%" stop-color="#FFFDF8"/>
+                            <stop offset="100%" stop-color="#EFE7DB"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="55" cy="58" r="50" fill="url(#splashAura)"/>
+                    <circle cx="55" cy="58" r="44" stroke="#7A9F6E" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.45"/>
+                    <ellipse cx="55" cy="98" rx="34" ry="5" fill="rgba(92,85,82,0.12)"/>
+                    <path d="M55 20 C51 10 61 7 65 16 C61 20 57 20 55 20 Z" fill="#9BC58B" stroke="#58754F" stroke-width="1.8"/>
+                    <path d="M55 20 C52 13 43 13 43 19 C48 21 52 21 55 20 Z" fill="#CFE3C8" stroke="#58754F" stroke-width="1.6"/>
+                    <path d="M55 20C34 20 15 35 15 65C15 89 30 98 55 98C80 98 95 89 95 65C95 35 76 20 55 20Z" fill="url(#splashBody)" stroke="#5C5552" stroke-width="2.5"/>
+                    <path d="M31 39 Q41 28 56 27" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                    <ellipse cx="32" cy="67" rx="5.5" ry="3.4" fill="#F8BFC8" opacity="0.82"/>
+                    <ellipse cx="78" cy="67" rx="5.5" ry="3.4" fill="#F8BFC8" opacity="0.82"/>
+                    <path d="M33 59 Q40 63 47 59" stroke="#5C5552" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    <path d="M63 59 Q70 63 77 59" stroke="#5C5552" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    <path d="M49 72 Q55 76 61 72" stroke="#5C5552" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.88"/>
+                    <path d="M22 26 l1.8 4 4 .6-2.8 2.6.6 4-3.6-2-3.6 2 .6-4-2.8-2.6 4-.6Z" fill="#F4DC9A"/>
+                    <circle cx="88" cy="30" r="2.4" fill="#A9C99E" opacity="0.8"/>
                 </svg>
             </div>
             <div class="splash-title">Safe Space</div>
-            <div class="splash-subtitle">屬於你的心靈避風港</div>
-            <button class="start-btn" id="splash-start-btn">進入空間</button>
+            <div class="splash-subtitle" data-i18n="splash.subtitle">屬於你的心靈避風港</div>
+            <div class="splash-actions">
+                <button class="start-btn" id="splash-start-btn" type="button" data-i18n="splash.enter">進入空間</button>
+                <button class="splash-sos-btn" id="splash-sos-btn" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2L5 6.4v5.3c0 4.5 3 8.4 7 9.6 4-1.2 7-5.1 7-9.6V6.4L12 3.2Z" fill="rgba(214,125,104,0.16)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 15.2s-3.3-2.1-3.9-4.1c-.5-1.5.6-2.9 2.1-2.9.8 0 1.4.4 1.8 1.1.4-.7 1-1.1 1.8-1.1 1.5 0 2.6 1.4 2.1 2.9-.6 2-3.9 4.1-3.9 4.1Z" fill="currentColor"/></svg>
+                    <span data-i18n="splash.sos">急需安撫？直接進入安心 SOS</span>
+                </button>
+                <label class="splash-skip-label">
+                    <input type="checkbox" id="splash-skip-check">
+                    <span data-i18n="splash.skip">下次直接進入，略過啟動頁</span>
+                </label>
+            </div>
         </div>
     </div>
 
-    <div class="settings-fab" onclick="openSettings()">
+    <div class="settings-fab" id="home-settings-fab" role="button" tabindex="0" data-i18n-aria="aria.openSettings" aria-label="開啟個人設定">
         <svg class="gear-icon" viewBox="0 0 24 24">
             <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L3.16 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.04.64.09.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
         </svg>
     </div>
 
-    <div id="settings-modal" onclick="closeSettings(event)">
+    <button type="button" class="quick-sos-fab" id="quick-sos-btn" data-i18n-aria="aria.quickSos" aria-label="快速開啟安全網 SOS 急救工具">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3.2L5 6.4v5.3c0 4.5 3 8.4 7 9.6 4-1.2 7-5.1 7-9.6V6.4L12 3.2Z" fill="rgba(214,125,104,0.18)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M12 15.2s-3.3-2.1-3.9-4.1c-.5-1.5.6-2.9 2.1-2.9.8 0 1.4.4 1.8 1.1.4-.7 1-1.1 1.8-1.1 1.5 0 2.6 1.4 2.1 2.9-.6 2-3.9 4.1-3.9 4.1Z" fill="currentColor"/>
+        </svg>
+        <span data-i18n="home.quickSos">安心 SOS</span>
+    </button>
+
+    <div id="settings-modal" role="dialog" aria-modal="true" data-i18n-aria="settings.title" aria-label="個人設定">
         <div class="settings-content">
             <div class="settings-header">
-                <div class="settings-title">個人設定</div>
-                <button class="close-btn" style="padding: 5px 12px; font-size: 0.8rem;" onclick="toggleSettings()">✕</button>
+                <div class="settings-title" data-i18n="settings.title">個人設定</div>
+                <button type="button" class="close-btn" id="settings-close-btn" style="padding: 6px 12px; font-size: 0.8rem; display:inline-flex; align-items:center;" data-i18n-aria="aria.closeSettings" aria-label="關閉設定">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                </button>
             </div>
 
-            <div class="setting-section-title">我的檔案</div>
+            <div class="setting-section-title" data-i18n="settings.profileSection">我的檔案</div>
             <div class="setting-item">
-                <div class="st-label"><span class="st-icon">✏️</span> 你的稱呼</div>
-                <input type="text" id="nickname-input" class="setting-input" placeholder="旅人" maxlength="8">
+                <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" fill="#EBF2EA" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 5.5l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> <span data-i18n="settings.nickname">你的稱呼</span></div>
+                <input type="text" id="nickname-input" class="setting-input" data-i18n-placeholder="settings.nicknamePlaceholder" placeholder="旅人" maxlength="24">
             </div>
 
-            <div class="setting-section-title">環境體驗</div>
+            <div class="setting-section-title" data-i18n="settings.envSection">環境體驗</div>
             
             <div class="setting-item">
-                <div class="st-label"><span class="st-icon">🌙</span> 溫暖深色模式</div>
-                <div class="toggle-switch" id="setting-dark-toggle"></div>
-            </div>
-
-            <div class="setting-item">
-                <div class="st-label"><span class="st-icon">🎵</span> 背景音樂</div>
-                <div class="toggle-switch" id="setting-music-toggle"></div>
-            </div>
-
-            <div class="setting-item">
-                <div class="st-label"><span class="st-icon">🔊</span> 互動音效 (SFX)</div>
-                <div class="toggle-switch" id="setting-sfx-toggle"></div>
+                <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.6 7.6 0 1 0 9.7 9.7Z" fill="#F5E6C8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.8" cy="6.5" r="1" fill="#D4A373"/></svg></span> <span data-i18n="settings.darkMode">溫暖深色模式</span></div>
+                <div class="toggle-switch" id="setting-dark-toggle" role="switch" tabindex="0" aria-checked="false" data-i18n-aria="aria.darkToggle" aria-label="切換溫暖深色模式"></div>
             </div>
 
             <div class="setting-item">
                 <div class="st-label">
-                    <span class="st-icon">
-                        <svg viewBox="0 0 100 100" fill="none" style="width:22px;height:22px;vertical-align:middle;">
-                            <path d="M50 15C30 15 10 30 10 60C10 85 25 95 50 95C75 95 90 85 90 60C90 30 70 15 50 15Z" fill="#FFFFFF" stroke="#5C5552" stroke-width="3"/>
-                            <circle cx="35" cy="55" r="4" fill="#5C5552"/>
-                            <circle cx="65" cy="55" r="4" fill="#5C5552"/>
-                            <circle cx="28" cy="62" r="3" fill="#FFD1DC" opacity="0.8"/>
-                            <circle cx="72" cy="62" r="3" fill="#FFD1DC" opacity="0.8"/>
-                        </svg>
-                    </span> 
-                    麵團精靈
+                    <span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M19.5 4.5C12.5 4.8 6.5 8.5 5.2 16.5c6.5 1.2 12.2-1.8 14.3-12Z" fill="#EBF2EA" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
+                    <span class="st-label-stack">
+                        <span data-i18n="settings.calmMode">低焦慮簡約介面</span>
+                        <span class="st-sub-desc" data-i18n="settings.calmDesc">隱藏漂浮精靈、動態粒子、卡片副標與厚重陰影</span>
+                    </span>
                 </div>
-                <div class="toggle-switch" id="setting-pet-toggle"></div>
+                <div class="toggle-switch" id="setting-calm-toggle" role="switch" tabindex="0" aria-checked="false" data-i18n-aria="aria.calmToggle" aria-label="切換低焦慮簡約介面"></div>
             </div>
 
             <div class="setting-item">
-                <div class="st-label"><span class="st-icon">🌐</span> 語言 / Language</div>
-                <div style="font-size:0.8rem; font-weight:700; color:var(--primary);">繁體中文</div>
+                <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 18L8.5 6h2L15 18M5.8 14h7.4M16.5 11.5h4M18.5 9.5v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-i18n="settings.fontScale">文字舒閱大小</span></div>
+                <select id="setting-fontscale-select" class="setting-select" data-i18n-aria="aria.fontScaleSelect" aria-label="選擇文字大小">
+                    <option value="100" data-i18n="settings.fontNormal">標準 100%</option>
+                    <option value="112" data-i18n="settings.fontComfort">舒閱 112%</option>
+                    <option value="122" data-i18n="settings.fontLarge">大字 122%</option>
+                </select>
             </div>
 
-            <div class="setting-section-title">系統</div>
-            <button class="btn-action danger-btn" style="font-size:0.8rem;" onclick="resetAppData()">🗑️ 重置所有資料</button>
+            <div class="setting-item">
+                <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M9 17.5V6.8l10-2.3v10.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="#EBF2EA" stroke="currentColor" stroke-width="1.9"/><circle cx="16.5" cy="15.2" r="2.5" fill="#EBF2EA" stroke="currentColor" stroke-width="1.9"/></svg></span> <span data-i18n="settings.bgm">背景音樂</span></div>
+                <div class="toggle-switch" id="setting-music-toggle" role="switch" tabindex="0" aria-checked="true" data-i18n-aria="aria.musicToggle" aria-label="切換背景音樂"></div>
+            </div>
+
+            <div class="setting-item">
+                <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 10.5c2.2-2.2 4.2-2.2 6.4 0s4.2 2.2 6.4 0 3.2-1.8 5.2 0M3 15.5c2.2-2.2 4.2-2.2 6.4 0s4.2 2.2 6.4 0 3.2-1.8 5.2 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span> <span data-i18n="settings.ambienceTrack">療癒音景頻道</span></div>
+                <select id="setting-ambience-select" class="setting-select" data-i18n-aria="aria.ambienceSelect" aria-label="選擇背景療癒音景">
+                    <option value="piano" data-i18n="settings.ambPiano">柔光五聲音階</option>
+                    <option value="rain" data-i18n="settings.ambRain">溫室玻璃細雨</option>
+                    <option value="hearth" data-i18n="settings.ambHearth">暖爐微光潮汐</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M11 5.5L6.5 9.2H3.5v5.6h3L11 18.5Z" fill="#EBF2EA" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14.8 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.2 7.2 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span> <span data-i18n="settings.sfx">互動音效 (SFX)</span></div>
+                <div class="toggle-switch" id="setting-sfx-toggle" role="switch" tabindex="0" aria-checked="true" data-i18n-aria="aria.sfxToggle" aria-label="切換互動音效"></div>
+            </div>
+
+            <div class="setting-item">
+                <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" fill="var(--ico-tint-sage)" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.5h16M4 14.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span> <span data-i18n="settings.language">語言 / Language</span></div>
+                <select id="setting-lang-select" class="setting-select" data-i18n-aria="aria.langSelect" aria-label="介面語言選擇">
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+
+            <details class="settings-advanced" id="settings-advanced-details">
+                <summary class="settings-adv-summary" id="settings-advanced-summary">
+                    <span class="settings-adv-left">
+                        <span class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="var(--ico-tint-sage)" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="var(--ico-tint-sage)" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="2" fill="var(--ico-tint-sage)" stroke="currentColor" stroke-width="1.8"/></svg></span>
+                        <span class="settings-adv-titles">
+                            <span class="settings-adv-title" data-i18n="settings.advancedToggle">進階功能・隱私與備份</span>
+                            <span class="settings-adv-hint" data-i18n="settings.advancedHint">精靈開關、隱私生物鎖、房間管理、備份同步與系統</span>
+                        </span>
+                    </span>
+                    <svg class="settings-adv-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </summary>
+                <div class="settings-adv-body">
+                    <div class="setting-section-title" style="margin-top:4px;" data-i18n="settings.interfaceSub">介面細節</div>
+                    <div class="setting-item">
+                        <div class="st-label">
+                            <span class="st-icon">
+                                <svg viewBox="0 0 100 100" fill="none" style="width:22px;height:22px;vertical-align:middle;">
+                                    <path d="M50 15C30 15 10 30 10 60C10 85 25 95 50 95C75 95 90 85 90 60C90 30 70 15 50 15Z" fill="var(--dough-hi, #FFFDF8)" stroke="var(--dough-stroke, #5C5552)" stroke-width="3.2"/>
+                                    <circle cx="35" cy="55" r="4.2" fill="var(--dough-stroke, #5C5552)"/><circle cx="33.6" cy="53.6" r="1.4" fill="#FFFFFF"/>
+                                    <circle cx="65" cy="55" r="4.2" fill="var(--dough-stroke, #5C5552)"/><circle cx="63.6" cy="53.6" r="1.4" fill="#FFFFFF"/>
+                                    <ellipse cx="27" cy="63" rx="4.5" ry="2.8" fill="var(--dough-blush, #F5BDB2)" opacity="0.85"/>
+                                    <ellipse cx="73" cy="63" rx="4.5" ry="2.8" fill="var(--dough-blush, #F5BDB2)" opacity="0.85"/>
+                                </svg>
+                            </span> 
+                            <span data-i18n="settings.pet">麵糰精靈</span>
+                        </div>
+                        <div class="toggle-switch" id="setting-pet-toggle" role="switch" tabindex="0" aria-checked="true" data-i18n-aria="aria.petToggle" aria-label="顯示或隱藏麵糰精靈"></div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 7l5 5-5 5M19 6v12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-i18n="settings.skipSplash">略過啟動畫面</span></div>
+                        <div class="toggle-switch" id="setting-skip-splash-toggle" role="switch" tabindex="0" aria-checked="false" data-i18n-aria="aria.skipSplashToggle" aria-label="下次開啟時略過啟動畫面"></div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="st-label"><span class="st-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4.5 5.5h15M12 5.5v13M8 18.5h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span> <span data-i18n="settings.offlineFonts">嚴格離線字型（零雲端字體請求）</span></div>
+                        <div class="toggle-switch" id="setting-offline-fonts-toggle" role="switch" tabindex="0" aria-checked="false" data-i18n-aria="aria.offlineFontsToggle" aria-label="切換嚴格離線字型模式"></div>
+                    </div>
+
+                    <div class="setting-section-title" data-i18n="settings.privacySection">隱私守護與安心聲明</div>
+                    <button type="button" class="btn-action" id="pin-lock-btn" style="margin-bottom:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10.5V7.8a3.5 3.5 0 1 1 7 0v2.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                        <span id="pin-lock-label" data-i18n="settings.pinLock">隱私鎖（4 位數＋指紋／臉部）</span>
+                    </button>
+                    <button type="button" class="btn-action" id="open-room-safety-btn" style="margin-bottom:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.8"/></svg>
+                        <span data-i18n="settings.roomSafety">情緒安全：自訂隱藏／顯示空間</span>
+                    </button>
+                    <button type="button" class="btn-action" id="open-charter-btn" style="margin-bottom:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l7 3v5.5c0 4.3-2.9 7.6-7 8.8-4.1-1.2-7-4.5-7-8.8V6.5l7-3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                        <span data-i18n="settings.charter">隱私承諾與臨床免責聲明</span>
+                    </button>
+                    <button type="button" class="btn-action" id="open-membership-btn" style="margin-bottom:10px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5L5.5 8l4.5 4 2-5.5 2 5.5 4.5-4 2 9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        <span data-i18n="settings.membership">溫室通行證與諮商機構授權</span>
+                    </button>
+
+                    <div class="setting-section-title" data-i18n="settings.dataSection">資料與離線 App</div>
+                    <div class="backup-meta-note" id="backup-meta-note">所有紀錄僅保存在你的裝置，支援離線 JSON / 端對端加密 (.safebox) 備份與換機還原。</div>
+                    <div class="btn-action-row" style="margin-bottom:8px;">
+                        <button type="button" class="btn-action" id="export-backup-btn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 18.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span data-i18n="settings.export">匯出 JSON</span>
+                        </button>
+                        <button type="button" class="btn-action" id="export-encrypted-btn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10.5V7.8a3.5 3.5 0 1 1 7 0v2.7" stroke="currentColor" stroke-width="1.9"/></svg>
+                            <span data-i18n="settings.exportEncrypted">加密備份 (.safebox)</span>
+                        </button>
+                    </div>
+                    <button type="button" class="btn-action" id="import-backup-btn" style="margin-bottom:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4M5 18.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span data-i18n="settings.import">還原備份（JSON / 加密）</span>
+                    </button>
+                    <button type="button" class="btn-action" id="cloud-sync-btn" style="margin-bottom:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 9.5h16M4 14.5h16" stroke="currentColor" stroke-width="1.4"/></svg>
+                        <span data-i18n="settings.cloudSync">零知識加密雲端同步 (E2EE)</span>
+                    </button>
+                    <input type="file" id="import-backup-file" accept=".json,.safebox,application/json" style="display:none;">
+                    <button type="button" class="btn-action" id="precache-tarot-btn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M12 8.5v5m0 0l-2-2m2 2l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span data-i18n="settings.precacheTarot">預先快取 78 張塔羅離線圖庫</span>
+                    </button>
+                    <button type="button" class="btn-action install-app-btn" id="pwa-install-btn" style="display:none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M12 8v5m0 0l-2.5-2.5M12 13l2.5-2.5M10 17.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span data-i18n="settings.installApp">安裝到主畫面（離線 App）</span>
+                    </button>
+
+                    <div class="setting-section-title" data-i18n="settings.systemSection">系統</div>
+                    <div class="btn-action-row" style="margin-bottom:8px;">
+                        <button type="button" class="btn-action" id="replay-home-tour-btn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3 5.3-2.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                            <span data-i18n="settings.replayHomeTour">首頁互動教學</span>
+                        </button>
+                        <button type="button" class="btn-action" id="reset-all-tours-btn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span data-i18n="settings.resetTours">重設全部教學</span>
+                        </button>
+                    </div>
+                    <button type="button" class="btn-action danger-btn" id="reset-app-data-btn" style="font-size:0.8rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4.5 7h15M9.5 4h5M7 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h5a1.5 1.5 0 0 0 1.5-1.5L17 7M10 10.5v6M14 10.5v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="settings.reset">重置所有資料</span></button>
+                </div>
+            </details>
+
+            <button type="button" class="btn-action" id="open-bug-report-btn" style="margin-top:12px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 7l7.5 6 7.5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="settings.bugReport">問題回報與建議</span>
+            </button>
+
+            <div class="settings-feedback" id="settings-feedback" role="status" aria-live="polite"></div>
 
             <div style="margin-top:20px; padding-top:15px; border-top:1px solid var(--border-color);">
                 <div style="font-size:0.7rem; color:var(--text-sub); text-align:center;">
                     Designed by 杜智平/杜皮<br>
-                    Safe Space v1.3
+                    Safe Space v4.5.0 · <span id="pwa-status-note" data-i18n="settings.pwaReady">按需載入就緒</span>
                 </div>
             </div>
         </div>
@@ -110,84 +273,176 @@
     <div id="spirit-pet">
         <div class="pet-speech-bubble" id="pet-speech">嘿咻！<span class="kaomoji">( >ω&lt;)</span></div>
         <div class="pet-svg-body">
-            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 15C30 15 10 30 10 60C10 85 25 95 50 95C75 95 90 85 90 60C90 30 70 15 50 15Z" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="3"/>
-                <circle cx="35" cy="55" r="4" fill="#5C5552">
-                    <animate attributeName="ry" values="4;0.5;4" dur="3s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="65" cy="55" r="4" fill="#5C5552">
-                    <animate attributeName="ry" values="4;0.5;4" dur="3s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="28" cy="62" r="3" fill="#FFD1DC" opacity="0.6"/>
-                <circle cx="72" cy="62" r="3" fill="#FFD1DC" opacity="0.6"/>
+            <svg viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="petPorcelain" cx="34%" cy="28%" r="72%">
+                        <stop offset="0%" style="stop-color:var(--dough-hi, #FFFDF9)"/>
+                        <stop offset="68%" style="stop-color:var(--dough-mid, #F9F2E7)"/>
+                        <stop offset="100%" style="stop-color:var(--dough-shade, #E8DDD0)"/>
+                    </radialGradient>
+                </defs>
+                <path d="M52 20 C49 10 59 7 62 16 C58 20 54 20 52 20 Z" fill="#9BC58B" stroke="#58754F" stroke-width="1.8" style="animation: sway 3s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center;"/>
+                <path d="M52 18C32 18 12 33 12 63C12 87 27 97 52 97C77 97 92 87 92 63C92 33 72 18 52 18Z" fill="url(#petPorcelain)" stroke="var(--dough-stroke, #5C5552)" stroke-width="2.6"/>
+                <path d="M29 37 Q39 27 52 26" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" opacity="0.74"/>
+                <ellipse cx="37" cy="57" rx="4.2" ry="4.2" fill="#5C5552">
+                    <animate attributeName="ry" values="4.2;4.2;0.5;4.2" keyTimes="0;0.9;0.95;1" dur="3.6s" repeatCount="indefinite" />
+                </ellipse>
+                <circle cx="35.6" cy="55.4" r="1.4" fill="#FFFFFF"/>
+                <ellipse cx="67" cy="57" rx="4.2" ry="4.2" fill="#5C5552">
+                    <animate attributeName="ry" values="4.2;4.2;0.5;4.2" keyTimes="0;0.9;0.95;1" dur="3.6s" repeatCount="indefinite" />
+                </ellipse>
+                <circle cx="65.6" cy="55.4" r="1.4" fill="#FFFFFF"/>
+                <ellipse cx="29" cy="65" rx="5.4" ry="3.2" fill="var(--dough-blush, #F5BDB2)" opacity="0.82"/>
+                <ellipse cx="75" cy="65" rx="5.4" ry="3.2" fill="var(--dough-blush, #F5BDB2)" opacity="0.82"/>
+                <path d="M47 68 Q52 73 57 68" stroke="#5C5552" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
         </div>
     </div>
 
+    <main class="home-main">
     <header>
         <h1 id="greeting-title">Safe Space</h1>
-        <p class="subtitle">在這裡，你不需要勉強自己。</p>
+        <p class="subtitle" data-i18n="home.subtitle">在這裡，你不需要勉強自己。</p>
     </header>
 
+    <div class="calm-mode-banner" id="calm-mode-banner" role="status">
+        <span class="calm-banner-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 4.5C12.5 4.8 6.5 8.5 5.2 16.5c6.5 1.2 12.2-1.8 14.3-12Z" fill="var(--ico-tint-sage)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            <span data-i18n="home.calmBanner">低焦慮簡約模式已開啟 · 已暫停漂浮動畫與次要雜訊</span>
+        </span>
+        <button type="button" class="calm-banner-exit" id="calm-mode-exit-btn" data-i18n="home.calmExit">切回標準模式</button>
+    </div>
+
+    <button type="button" class="home-letter-banner" id="home-letter-banner" data-i18n-aria="aria.letterBanner" aria-label="開啟已到期的未來時光信">
+        <span style="display:inline-flex;align-items:center;gap:9px;min-width:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.6" fill="#FFFDF8" stroke="#C9A24B" stroke-width="1.9"/><path d="M4 7l8 6 8-6" stroke="#C9A24B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="home-letter-text" style="font-size:0.84rem;font-weight:800;line-height:1.35;"></span>
+        </span>
+        <span class="home-letter-badge" id="home-letter-badge"></span>
+    </button>
+
+    <section class="home-sanctuary-card" id="home-sanctuary-card" data-i18n-aria="aria.sanctuaryCard" aria-label="今日心靈溫室狀態">
+        <div class="sp-top-row">
+            <div class="sp-metrics">
+                <span class="sp-dew-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.4C12 3.4 6.2 10.2 6.2 14.3a5.8 5.8 0 0 0 11.6 0C17.8 10.2 12 3.4 12 3.4Z" fill="#D9EFF8" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                    <span data-i18n="home.dewdrops">暖光露水</span>
+                    <strong id="sp-dew-count">0</strong>
+                </span>
+                <span id="sp-today-weather"></span>
+            </div>
+            <div class="sp-actions">
+                <button type="button" class="sp-act-pill primary" id="home-open-insights-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    <span data-i18n="home.insights">情緒洞察</span>
+                </button>
+                <button type="button" class="sp-act-pill" id="home-open-therapy-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v16.5H7a2.5 2.5 0 0 0-2.5 2.5V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    <span data-i18n="home.therapyPrep">諮商回顧</span>
+                </button>
+            </div>
+        </div>
+        <p class="sp-memory-line" id="sp-memory-line">每次呼吸、抽卡或微小行動，都會化作暖光露水滋養你的麵糰夥伴。</p>
+        <div class="sp-triage-strip" id="sp-quick-triage" data-i18n-aria="aria.quickTriage" aria-label="此刻狀態一鍵直達">
+            <button type="button" class="sp-triage-chip" data-triage-go="breathing">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 2-1.5 3-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 16.5c2.5-2 5-2 7.5 0s5 2 7.5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span data-i18n="home.triageTight">胸口緊・先呼吸</span>
+            </button>
+            <button type="button" class="sp-triage-chip" data-triage-go="conveyor">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="home.triageRacing">思緒忙・輸送帶</span>
+            </button>
+            <button type="button" class="sp-triage-chip" data-triage-go="worry_jar">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="7" width="12" height="13" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 4.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span data-i18n="home.triageRelease">放一邊・煩惱罐</span>
+            </button>
+            <button type="button" class="sp-triage-chip" data-triage-go="animals" data-triage-branch="raise">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5C7.5 5 4 8.2 4 13.4c0 4 2.8 5.6 8 5.6s8-1.6 8-5.6C20 8.2 16.5 5 12 5Z" stroke="currentColor" stroke-width="1.9"/><circle cx="9.2" cy="12.6" r="1" fill="currentColor"/><circle cx="14.8" cy="12.6" r="1" fill="currentColor"/></svg>
+                <span data-i18n="home.triageCompany">想被陪・找麵糰</span>
+            </button>
+        </div>
+        <div class="sp-personal-top" id="sp-personal-top"></div>
+    </section>
+
     <div class="search-container">
-        <input type="text" id="search-input" placeholder="🔍 搜尋：塔羅、呼吸、迷惘...">
+        <span class="search-icon-wrap" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.8 15.8L20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <input type="text" id="search-input" data-i18n-aria="aria.searchTools" aria-label="搜尋自我照顧功能" data-i18n-placeholder="home.searchPlaceholder" placeholder="搜尋：塔羅、呼吸、毛孩、迷惘...">
     </div>
 
     <section class="triage-section">
-        <div class="triage-title">現在的心情像什麼天氣？</div>
+        <div class="triage-title" data-i18n="home.triageTitle">現在的心情像什麼天氣？</div>
         <div class="mood-grid" id="mood-grid-container">
             </div>
-        <div style="text-align:center; margin-top:15px; font-size:0.9rem; color:var(--text-sub); cursor:pointer; text-decoration:underline;" onclick="resetAllFilters()">
+        <div id="reset-filters-btn" class="reset-filters-btn" role="button" tabindex="0" data-i18n="home.showAll">
             顯示全部功能
         </div>
         
-        <div class="fav-fab-container" onclick="toggleFavFilter()">
-            <div class="fav-fab" id="fav-fab-btn">
-                <div class="fav-icon">❤</div>
-                <div class="fav-text">收藏</div>
+        <div class="fav-fab-container" id="fav-fab-wrap">
+            <div class="fav-fab" id="fav-fab-btn" role="button" tabindex="0" aria-pressed="false" data-i18n-aria="aria.favFilter" aria-label="只顯示收藏的功能">
+                <div class="fav-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 20.2s-7.2-4.6-8.7-8.7C2.1 8.1 4.4 5 7.5 5c1.8 0 3.4 1 4.5 2.6C13.1 6 14.7 5 16.5 5c3.1 0 5.4 3.1 4.2 6.5-1.5 4.1-8.7 8.7-8.7 8.7Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="fav-text" data-i18n="home.fav">收藏</div>
             </div>
         </div>
     </section>
 
     <section class="toolbox-grid" id="toolbox">
         </section>
+    </main>
 
-    <div id="active-feature-container">
+    <div id="active-feature-container" role="dialog" aria-modal="true" aria-labelledby="feature-title-display">
         <div class="modal-header">
-            <button class="close-btn" id="feature-close-btn">關閉 ✕</button>
+            <div class="modal-header-left">
+                <button type="button" class="modal-util-btn" id="feature-tutorial-btn" data-i18n-aria="aria.featureGuide" aria-label="查看功能教學">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.3 1-1.3 1.9v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg>
+                    <span data-i18n="home.guide">教學</span>
+                </button>
+                <button type="button" class="modal-util-btn" id="feature-settings-btn" data-i18n-aria="aria.openSettings" aria-label="開啟個人設定">
+                    <svg class="modal-gear-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L3.16 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.04.64.09.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                    </svg>
+                </button>
+            </div>
+            <button type="button" class="close-btn" id="feature-close-btn" style="display:inline-flex; align-items:center; gap:6px;">
+                <span data-i18n="home.close">關閉</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </button>
         </div>
         <div class="feature-body">
             <h2 id="feature-title-display">功能名稱</h2>
             <div id="feature-content-area">
-                <p style="font-size: 1.1rem; color: var(--text-sub);">✨ 輕輕地吸氣，慢慢地吐氣 ✨</p>
-                <p style="font-size: 0.9rem; color: #CCC; margin-top:10px;">(功能建置中)</p>
+                <p style="font-size: 1.1rem; color: var(--text-sub);">輕輕地吸氣，慢慢地吐氣</p>
             </div>
         </div>
     </div>
 
     <!--
-      Stage 1-3 JavaScript split.
-      Classic scripts are intentionally kept in dependency order so existing
-      inline onclick handlers and the current global renderer architecture keep working.
+      Core boot scripts only.
+      All 14 feature CSS/JS bundles and 8 JSON content banks are lazy-loaded on demand via router.js
+      and precached offline by sw.js.
     -->
     <script src="./js/core/storage.js"></script>
+    <script src="./js/core/data-loader.js"></script>
+    <script src="./js/core/i18n.js"></script>
     <script src="./js/data/icons.js"></script>
     <script src="./js/data/features.js"></script>
     <script src="./js/data/moods.js"></script>
     <script src="./js/core/state.js"></script>
     <script src="./js/core/feature-registry.js"></script>
-
-    <!-- Stage 1: three completed feature modules -->
-    <script src="./js/features/dbt-cards.js"></script>
-    <script src="./js/features/answer-book.js"></script>
-    <script src="./js/features/tarot.js"></script>
-    <script src="./js/features/jokes-data.js"></script>
-    <script src="./js/features/jokes.js"></script>
-
-    <!-- Stage 2: shared services -->
+    <script src="./js/core/native-bridge.js"></script>
     <script src="./js/core/audio.js"></script>
+    <script src="./js/core/motion-fx.js"></script>
+    <script src="./js/core/canvas-export.js"></script>
+    <script src="./js/core/onboarding.js"></script>
     <script src="./js/core/pet.js"></script>
     <script src="./js/core/router.js"></script>
+    <script src="./js/core/sanctuary-hub.js"></script>
+    <script src="./js/core/privacy-lock.js"></script>
+    <script src="./js/core/cloud-sync.js"></script>
+    <script src="./js/core/membership.js"></script>
     <script src="./js/app.js"></script>
 </body>
 </html>

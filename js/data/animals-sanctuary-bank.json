@@ -1,0 +1,752 @@
+{
+  "spIcons": {
+    "all": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5Z\" fill=\"#F5E6C8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/></svg>",
+    "cat": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M5 10L6 4l4.5 3.5h3L18 4l1 6a7 7 0 1 1-14 0Z\" fill=\"#FBE8D3\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"12.5\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"12.5\" r=\"1\" fill=\"currentColor\"/></svg>",
+    "dog": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 9c-2 0-3 2.5-2 5 1 1.5 2 1 2.5 0M18 9c2 0 3 2.5 2 5-1 1.5-2 1-2.5 0\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"12.5\" r=\"6.2\" fill=\"#F3E2CE\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"10\" cy=\"11.5\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14\" cy=\"11.5\" r=\"1\" fill=\"currentColor\"/><ellipse cx=\"12\" cy=\"14\" rx=\"1.6\" ry=\"1.1\" fill=\"currentColor\"/></svg>",
+    "capybara": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><rect x=\"4\" y=\"8\" width=\"16\" height=\"11\" rx=\"5\" fill=\"#E6D2B8\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"12\" cy=\"5.5\" r=\"2.2\" fill=\"#E89A58\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"8.5\" y1=\"12.5\" x2=\"10.5\" y2=\"12.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"13.5\" y1=\"12.5\" x2=\"15.5\" y2=\"12.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/></svg>",
+    "fox": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M4.5 5l5 4h5l5-4-1.5 9-6 5.5-6-5.5Z\" fill=\"#F5CCB0\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"17.5\" r=\"1.3\" fill=\"currentColor\"/></svg>",
+    "rabbit": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><ellipse cx=\"9\" cy=\"6.5\" rx=\"2\" ry=\"4.5\" fill=\"#FFFDF9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><ellipse cx=\"15\" cy=\"6.5\" rx=\"2\" ry=\"4.5\" fill=\"#FFFDF9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"12\" cy=\"15\" r=\"5.5\" fill=\"#FFFDF9\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"10\" cy=\"14.5\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14\" cy=\"14.5\" r=\"1\" fill=\"currentColor\"/></svg>",
+    "rodent": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"7\" cy=\"8.5\" r=\"2.6\" fill=\"#F5DFC6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"17\" cy=\"8.5\" r=\"2.6\" fill=\"#F5DFC6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><ellipse cx=\"12\" cy=\"14\" rx=\"6.8\" ry=\"5.5\" fill=\"#FDF3E7\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"9.8\" cy=\"13\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14.2\" cy=\"13\" r=\"1\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"15\" r=\"1\" fill=\"#D67D68\"/></svg>",
+    "bird": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M5 14c0-5 3.5-8.5 7.5-8.5S19 9 19 14c0 3.5-3 5.5-7 5.5S5 17.5 5 14Z\" fill=\"#EBF2EA\" stroke=\"currentColor\" stroke-width=\"1.7\"/><polygon points=\"19,12 22,13.5 19,15\" fill=\"#E8A96B\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.1\" fill=\"currentColor\"/></svg>",
+    "red_panda": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"6.5\" cy=\"8\" r=\"2.5\" fill=\"#E5A27B\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"17.5\" cy=\"8\" r=\"2.5\" fill=\"#E5A27B\" stroke=\"currentColor\" stroke-width=\"1.6\"/><ellipse cx=\"12\" cy=\"13.5\" rx=\"6.8\" ry=\"5.5\" fill=\"#E5A27B\" stroke=\"currentColor\" stroke-width=\"1.7\"/><ellipse cx=\"12\" cy=\"15.5\" rx=\"3.2\" ry=\"2.2\" fill=\"#FFFDF9\"/><circle cx=\"9.5\" cy=\"12.5\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"12.5\" r=\"1\" fill=\"currentColor\"/></svg>",
+    "duck": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"11\" cy=\"11.5\" r=\"5.5\" fill=\"#F9ECC7\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M16 12h4.2a1.8 1.8 0 0 1 0 3.4H16\" fill=\"#E8A45C\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"12.5\" cy=\"10.5\" r=\"1\" fill=\"currentColor\"/></svg>",
+    "koala": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"6\" cy=\"10\" r=\"3.2\" fill=\"#D5D8DC\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"18\" cy=\"10\" r=\"3.2\" fill=\"#D5D8DC\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"12\" cy=\"13\" r=\"5.8\" fill=\"#E5E8EC\" stroke=\"currentColor\" stroke-width=\"1.7\"/><ellipse cx=\"12\" cy=\"14\" rx=\"1.6\" ry=\"2.4\" fill=\"currentColor\"/></svg>",
+    "otter": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"6.8\" cy=\"9.5\" r=\"1.8\" fill=\"#D5C3B0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"17.2\" cy=\"9.5\" r=\"1.8\" fill=\"#D5C3B0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><ellipse cx=\"12\" cy=\"13.5\" rx=\"6.8\" ry=\"5.3\" fill=\"#E6D7C5\" stroke=\"currentColor\" stroke-width=\"1.7\"/><polygon points=\"10.5,14 13.5,14 12,15.8\" fill=\"currentColor\"/></svg>",
+    "hedgehog": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M4 15c0-5 4-8.5 8.5-8.5S20 10 20 15c0 2.5-2 3.5-8 3.5S4 17.5 4 15Z\" fill=\"#DFCBB8\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M7 7l1-2M12 6V4M17 7l-1-2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"15.5\" cy=\"14\" r=\"1\" fill=\"currentColor\"/></svg>"
+  },
+  "snackSvgs": {
+    "fish": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M4 12c3-4 8-5 12-2l4-3v10l-4-3c-4 3-9 2-12-2Z\" fill=\"#D6E6EE\" stroke=\"#5C5552\" stroke-width=\"1.7\"/><circle cx=\"8\" cy=\"11.5\" r=\"1\" fill=\"#5C5552\"/></svg>",
+    "bone": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6.5 9.5a2 2 0 1 1 1-3.7A2 2 0 1 1 10 8l4 4a2 2 0 1 1 2.5 2.2 2 2 0 1 1-3.7 1L8.8 11.2a2 2 0 0 1-2.3-1.7Z\" fill=\"#F5E6CE\" stroke=\"#5C5552\" stroke-width=\"1.6\"/></svg>",
+    "orange": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"13.5\" r=\"6.5\" fill=\"#F2B16D\" stroke=\"#5C5552\" stroke-width=\"1.7\"/><path d=\"M12 7c1.5-2.2 3.5-2.5 5-2-1 2-2.5 3-5 2Z\" fill=\"#89B37B\" stroke=\"#5C5552\" stroke-width=\"1.4\"/></svg>",
+    "berry": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"9.5\" cy=\"14\" r=\"4.2\" fill=\"#9BB5D6\" stroke=\"#5C5552\" stroke-width=\"1.6\"/><circle cx=\"15\" cy=\"12\" r=\"4.2\" fill=\"#7D9BC2\" stroke=\"#5C5552\" stroke-width=\"1.6\"/><path d=\"M12 7.5l2-3\" stroke=\"#58754F\" stroke-width=\"1.7\"/></svg>",
+    "carrot": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M15.5 8.5L5.5 18.5l2-7 5-5Z\" fill=\"#EA9B68\" stroke=\"#5C5552\" stroke-width=\"1.7\"/><path d=\"M14.5 9.5l3-4.5M15.5 9.5l4-1.5\" stroke=\"#7A9F6E\" stroke-width=\"1.8\"/></svg>",
+    "seed": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 4c4.2 3 5.5 8.2 3.5 13-1.2 2.2-5.8 2.2-7 0C6.5 12.2 7.8 7 12 4Z\" fill=\"#DDD2C2\" stroke=\"#5C5552\" stroke-width=\"1.7\"/><path d=\"M12 6v12\" stroke=\"#5C5552\" stroke-width=\"1.4\"/></svg>",
+    "millet": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 19L17 7\" stroke=\"#A68754\" stroke-width=\"1.8\"/><circle cx=\"14\" cy=\"9\" r=\"2.2\" fill=\"#F2D98A\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><circle cx=\"11\" cy=\"12\" r=\"2.2\" fill=\"#F2D98A\" stroke=\"#5C5552\" stroke-width=\"1.3\"/><circle cx=\"16.5\" cy=\"11.5\" r=\"2.2\" fill=\"#F2D98A\" stroke=\"#5C5552\" stroke-width=\"1.3\"/></svg>",
+    "apple": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 8c-3.5-1.2-6.5 1.5-6.2 5.5.3 3.8 2.6 6.5 5 6.5 1 0 1.2-.5 1.2-.5s.2.5 1.2.5c2.4 0 4.7-2.7 5-6.5.3-4-2.7-6.7-6.2-5.5Z\" fill=\"#E89A8A\" stroke=\"#5C5552\" stroke-width=\"1.7\"/></svg>",
+    "bread": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 10a3.5 3.5 0 0 1 1-6.8h10a3.5 3.5 0 0 1 1 6.8v7.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z\" fill=\"#F4DCAC\" stroke=\"#5C5552\" stroke-width=\"1.7\"/></svg>",
+    "leaf": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M19 5c-7 .4-12.5 4-13.8 12 6.5 1 12-2 13.8-12Z\" fill=\"#CFE3C8\" stroke=\"#5C5552\" stroke-width=\"1.7\"/></svg>",
+    "shell": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M4.5 14.5C4.5 9 8 5.5 12 5.5s7.5 3.5 7.5 9c0 2.5-3 4-7.5 4s-7.5-1.5-7.5-4Z\" fill=\"#F2DDD4\" stroke=\"#5C5552\" stroke-width=\"1.7\"/></svg>"
+  },
+  "dogBreedsZh": {
+    "shiba": "柴犬",
+    "corgi": "柯基",
+    "pembroke": "威爾斯柯基",
+    "retriever": "黃金獵犬",
+    "golden": "黃金獵犬",
+    "labrador": "拉布拉多",
+    "samoyed": "薩摩耶",
+    "pomeranian": "博美犬",
+    "husky": "哈士奇",
+    "pug": "巴哥犬",
+    "beagle": "米格魯",
+    "poodle": "貴賓犬",
+    "maltese": "瑪爾濟斯",
+    "chihuahua": "吉娃娃",
+    "dachshund": "臘腸犬",
+    "bulldog": "鬥牛犬",
+    "akita": "秋田犬",
+    "chow": "鬆獅犬",
+    "collie": "牧羊犬",
+    "papillon": "蝴蝶犬",
+    "schnauzer": "雪納瑞"
+  },
+  "species": [
+    {
+      "id": "all",
+      "name": "隨機盲盒",
+      "nameEn": "Random Mix",
+      "snack": "fish",
+      "snackName": "專屬點心",
+      "snackNameEn": "Treat",
+      "sfx": "purr",
+      "names": [
+        "小太陽"
+      ],
+      "namesEn": [
+        "Sunny"
+      ],
+      "facts": [
+        "12 大物種隨機邂逅，支援實拍與線上 GIF 動圖！"
+      ],
+      "factsEn": [
+        "Meet all 12 gentle species—supports live photos and animated GIFs!"
+      ],
+      "whispers": [
+        "遇見你真好。"
+      ],
+      "whispersEn": [
+        "So glad to meet you!"
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "貓咪",
+      "nameEn": "Cats",
+      "snack": "fish",
+      "snackName": "小魚乾",
+      "snackNameEn": "Fish",
+      "sfx": "purr",
+      "wikiCats": [
+        "incategory:\"Felis_catus\" portrait",
+        "incategory:\"Kittens\""
+      ],
+      "names": [
+        "小捲",
+        "柚花",
+        "麻糬",
+        "奶油酥",
+        "呼嚕米"
+      ],
+      "namesEn": [
+        "Mochi",
+        "Yuzu",
+        "Butter",
+        "Purr",
+        "Biscuit"
+      ],
+      "facts": [
+        "貓咪 25–50Hz 的呼嚕頻率能自然安撫神經、降低壓力荷爾蒙。",
+        "貓咪對你慢慢眨眼，是在說「我在你身邊非常安心」。"
+      ],
+      "factsEn": [
+        "A cat's 25–50Hz purr naturally soothes nerves and eases tension.",
+        "When a cat blinks slowly at you, it means \"I feel totally safe with you.\""
+      ],
+      "whispers": [
+        "呼嚕呼嚕……慢慢摸就好，不用急著趕路。"
+      ],
+      "whispersEn": [
+        "Purrrr… pet slowly, no need to rush today."
+      ]
+    },
+    {
+      "id": "dog",
+      "name": "狗狗",
+      "nameEn": "Dogs",
+      "snack": "bone",
+      "snackName": "骨頭餅乾",
+      "snackNameEn": "Biscuit",
+      "sfx": "dog",
+      "wikiCats": [
+        "incategory:\"Shiba_Inu\"",
+        "incategory:\"Golden_Retriever\""
+      ],
+      "names": [
+        "阿柴",
+        "棉花糖",
+        "奶油",
+        "豆漿",
+        "波波"
+      ],
+      "namesEn": [
+        "Shiba",
+        "Marshmallow",
+        "Cream",
+        "Boba",
+        "Peanut"
+      ],
+      "facts": [
+        "與狗狗對視時，雙方大腦會同時分泌幸福荷爾蒙催產素。",
+        "狗狗歪頭看著你，是在用盡全力專心傾聽你。"
+      ],
+      "factsEn": [
+        "Eye contact with a friendly dog boosts oxytocin in both of you.",
+        "A puppy head-tilt means they are listening with full devotion."
+      ],
+      "whispers": [
+        "只要你回來，我都會全力搖尾巴迎接你！"
+      ],
+      "whispersEn": [
+        "Tail wagging at full speed just because you are here!"
+      ]
+    },
+    {
+      "id": "capybara",
+      "name": "水豚",
+      "nameEn": "Capybara",
+      "snack": "orange",
+      "snackName": "溫泉橘子",
+      "snackNameEn": "Yuzu",
+      "sfx": "spring",
+      "wikiCats": [
+        "incategory:\"Hydrochoerus_hydrochaeris\"",
+        "\"Hydrochoerus hydrochaeris\" photo"
+      ],
+      "names": [
+        "溫泉豆皮",
+        "柚子頭",
+        "卡皮君",
+        "湯圓"
+      ],
+      "namesEn": [
+        "Yuzu",
+        "Capy",
+        "Dumpling",
+        "Tofu"
+      ],
+      "facts": [
+        "水豚是極度佛系的和平外交官，連小鳥與烏龜都愛停在牠背上發呆。"
+      ],
+      "factsEn": [
+        "Capybaras are nature's zen ambassadors—even birds and turtles nap on their backs."
+      ],
+      "whispers": [
+        "水好暖、橘子好香，今天的事我們慢慢來。"
+      ],
+      "whispersEn": [
+        "Water is warm, yuzu smells sweet—let tomorrow wait."
+      ]
+    },
+    {
+      "id": "fox",
+      "name": "狐狸",
+      "nameEn": "Fox",
+      "snack": "berry",
+      "snackName": "森林藍莓",
+      "snackNameEn": "Berries",
+      "sfx": "soft",
+      "wikiCats": [
+        "incategory:\"Vulpes_vulpes\"",
+        "incategory:\"Vulpes_zerda\""
+      ],
+      "names": [
+        "秋葉",
+        "小赤",
+        "雪鈴",
+        "琥珀"
+      ],
+      "namesEn": [
+        "Maple",
+        "Amber",
+        "Bell",
+        "Rusty"
+      ],
+      "facts": [
+        "狐狸睡覺時會用蓬鬆大尾巴蓋住鼻子當天然小暖爐。"
+      ],
+      "factsEn": [
+        "Foxes curl their fluffy tails right over their noses as a built-in blanket."
+      ],
+      "whispers": [
+        "躲進我的大尾巴後面取暖吧，外面的風我擋著。"
+      ],
+      "whispersEn": [
+        "Tuck behind my fluffy tail—I will block the chilly wind."
+      ]
+    },
+    {
+      "id": "rabbit",
+      "name": "兔兔",
+      "nameEn": "Rabbits",
+      "snack": "carrot",
+      "snackName": "胡蘿蔔",
+      "snackNameEn": "Carrot",
+      "sfx": "soft",
+      "wikiCats": [
+        "incategory:\"Oryctolagus_cuniculus\"",
+        "incategory:\"Domestic_rabbits\""
+      ],
+      "names": [
+        "白玉",
+        "糰子",
+        "絨絨",
+        "牛奶糖"
+      ],
+      "namesEn": [
+        "Snowdrop",
+        "Clover",
+        "Fluff",
+        "Caramel"
+      ],
+      "facts": [
+        "兔子極度開心時會原地彈跳扭腰跳「兔兔舞（Binky）」。"
+      ],
+      "factsEn": [
+        "Overjoyed rabbits leap and twist mid-air in a dance called a \"binky.\""
+      ],
+      "whispers": [
+        "給你一顆軟呼呼的毛尾球，摸一下煩惱減半喔。"
+      ],
+      "whispersEn": [
+        "Boop my fluffy cotton tail—instant stress reducer!"
+      ]
+    },
+    {
+      "id": "rodent",
+      "name": "寵物鼠",
+      "nameEn": "Hamsters",
+      "snack": "seed",
+      "snackName": "葵花籽",
+      "snackNameEn": "Seeds",
+      "sfx": "squeak",
+      "wikiCats": [
+        "incategory:\"Mesocricetus_auratus\"",
+        "incategory:\"Phodopus_sungorus\"",
+        "incategory:\"Cavia_porcellus\""
+      ],
+      "names": [
+        "瓜子球",
+        "花生米",
+        "布丁鼠",
+        "天竺麻糬"
+      ],
+      "namesEn": [
+        "Pudding",
+        "Walnut",
+        "Nibbles",
+        "Pip"
+      ],
+      "facts": [
+        "倉鼠的頰囊可以裝下相當於自己體重一半的小點心！"
+      ],
+      "factsEn": [
+        "Hamsters can tuck up to half their body weight in snacks inside their cheeks!"
+      ],
+      "whispers": [
+        "這兩顆最飽滿的葵花籽分你一顆，補補元氣！"
+      ],
+      "whispersEn": [
+        "Saving my plumpiest sunflower seed right for you!"
+      ]
+    },
+    {
+      "id": "bird",
+      "name": "鳥類",
+      "nameEn": "Birds",
+      "snack": "millet",
+      "snackName": "小米穗",
+      "snackNameEn": "Millet",
+      "sfx": "chirp",
+      "wikiCats": [
+        "incategory:\"Nymphicus_hollandicus\"",
+        "incategory:\"Melopsittacus_undulatus\"",
+        "incategory:\"Aegithalos_caudatus\""
+      ],
+      "names": [
+        "雪糰鳥",
+        "小玄鳳",
+        "檸檬啾",
+        "文鳥麻糬"
+      ],
+      "namesEn": [
+        "Pip",
+        "Lemon",
+        "Cloud",
+        "Tweety"
+      ],
+      "facts": [
+        "銀喉長尾山雀圓滾滾得像長了翅膀的白色小麵團！"
+      ],
+      "factsEn": [
+        "Long-tailed tits puff up into round little flying rice-balls when cozy!"
+      ],
+      "whispers": [
+        "啾啾！把羽毛蓬起來休息一下吧，飛累了就停在枝頭。"
+      ],
+      "whispersEn": [
+        "Chirp! Puff up your feathers and rest on a cozy branch."
+      ]
+    },
+    {
+      "id": "red_panda",
+      "name": "小熊貓",
+      "nameEn": "Red Panda",
+      "snack": "apple",
+      "snackName": "竹葉蘋果",
+      "snackNameEn": "Apple",
+      "sfx": "soft",
+      "wikiCats": [
+        "incategory:\"Ailurus_fulgens\""
+      ],
+      "names": [
+        "焦糖尾",
+        "小蘋果",
+        "楓糖",
+        "紅豆酥"
+      ],
+      "namesEn": [
+        "Cinnamon",
+        "Apple",
+        "Maple",
+        "Rusty"
+      ],
+      "facts": [
+        "小熊貓會用毛茸茸的大環紋尾巴當棉被蓋在身上禦寒。"
+      ],
+      "factsEn": [
+        "Red pandas wrap their striped bushy tails around themselves like a quilt."
+      ],
+      "whispers": [
+        "舉起雙手給你大擁抱！壞情緒通通退散！"
+      ],
+      "whispersEn": [
+        "Paws up for a giant fluffy hug!"
+      ]
+    },
+    {
+      "id": "duck",
+      "name": "鴨鴨",
+      "nameEn": "Ducks",
+      "snack": "bread",
+      "snackName": "小麵包丁",
+      "snackNameEn": "Crumbs",
+      "sfx": "duck",
+      "wikiCats": [
+        "incategory:\"Call_ducks\"",
+        "incategory:\"Anas_platyrhynchos_domesticus\""
+      ],
+      "names": [
+        "柯爾小白",
+        "呱呱",
+        "蛋黃酥",
+        "漂漂鴨"
+      ],
+      "namesEn": [
+        "Quack",
+        "Puddle",
+        "Yolk",
+        "Pebble"
+      ],
+      "facts": [
+        "白色柯爾鴨圓潤得像手工瓷偶，在水面上優雅漂浮發呆。"
+      ],
+      "factsEn": [
+        "Call ducks are round like porcelain tea-cups gliding effortlessly on calm ponds."
+      ],
+      "whispers": [
+        "呱～別管水底划多快，先在水面上漂浮發呆一下吧！"
+      ],
+      "whispersEn": [
+        "Quack~ Pause paddling and just float peacefully for a minute!"
+      ]
+    },
+    {
+      "id": "koala",
+      "name": "無尾熊",
+      "nameEn": "Koala",
+      "snack": "leaf",
+      "snackName": "尤加利葉",
+      "snackNameEn": "Leaf",
+      "sfx": "soft",
+      "wikiCats": [
+        "incategory:\"Phascolarctos_cinereus\""
+      ],
+      "names": [
+        "尤加利",
+        "午睡熊",
+        "灰灰",
+        "抱樹君"
+      ],
+      "namesEn": [
+        "Euca",
+        "Snooze",
+        "Pebble",
+        "Napper"
+      ],
+      "facts": [
+        "無尾熊一天睡 18–20 小時，是自然界頭號慢活專家。"
+      ],
+      "factsEn": [
+        "Koalas sleep 18–20 hours a day—nature's undefeated champions of rest."
+      ],
+      "whispers": [
+        "一天睡 18 小時都是合理的，今天想躺平就放心躺吧。"
+      ],
+      "whispersEn": [
+        "18 hours of rest is science-approved—take your nap guilt-free!"
+      ]
+    },
+    {
+      "id": "otter",
+      "name": "水獺",
+      "nameEn": "Otter",
+      "snack": "shell",
+      "snackName": "小貝殼",
+      "snackNameEn": "Shell",
+      "sfx": "spring",
+      "wikiCats": [
+        "incategory:\"Enhydra_lutris\"",
+        "incategory:\"Aonyx_cinereus\""
+      ],
+      "names": [
+        "小貝殼",
+        "牽手獺",
+        "波光",
+        "暖石"
+      ],
+      "namesEn": [
+        "Pebble",
+        "Clam",
+        "Ripple",
+        "Cove"
+      ],
+      "facts": [
+        "海獺在海上睡覺會互相牽手，腋下還有珍藏幸運石的小口袋！"
+      ],
+      "factsEn": [
+        "Sea otters hold paws while napping and keep a favorite pebble in a fur pocket!"
+      ],
+      "whispers": [
+        "牽好你的手，不管浪多大都不會把你沖走喔。"
+      ],
+      "whispersEn": [
+        "Holding your paw tight—no wave will drift us apart."
+      ]
+    },
+    {
+      "id": "hedgehog",
+      "name": "刺蝟",
+      "nameEn": "Hedgehog",
+      "snack": "apple",
+      "snackName": "蘋果片",
+      "snackNameEn": "Apple",
+      "sfx": "squeak",
+      "wikiCats": [
+        "incategory:\"Erinaceus_europaeus\"",
+        "incategory:\"Atelerix_albiventris\""
+      ],
+      "names": [
+        "栗子球",
+        "小尖尖",
+        "豆丁",
+        "暖刺"
+      ],
+      "namesEn": [
+        "Chestnut",
+        "Spiky",
+        "Bramble",
+        "Bean"
+      ],
+      "facts": [
+        "小刺蝟對信任的人會把背刺全部放平，摸起來其實滑順又柔軟！"
+      ],
+      "factsEn": [
+        "When hedgehogs trust you, they flatten their quills smooth and soft!"
+      ],
+      "whispers": [
+        "外殼有點刺沒關係，我知道你裡面其實是最柔軟的肚皮。"
+      ],
+      "whispersEn": [
+        "A prickly shell is okay—I know your tummy inside is super soft."
+      ]
+    }
+  ],
+  "localResidents": [
+    {
+      "species": "cat",
+      "url": "./images/animals/cat-1.jpg",
+      "breed": "駐店店長 · 毛衣橘貓",
+      "breedEn": "Resident · Ginger Tabby",
+      "name": "小捲",
+      "nameEn": "Mochi"
+    },
+    {
+      "species": "cat",
+      "url": "./images/animals/cat-2.jpg",
+      "breed": "駐店店長 · 窗台三花",
+      "breedEn": "Resident · Calico",
+      "name": "柚花",
+      "nameEn": "Yuzu"
+    },
+    {
+      "species": "cat",
+      "url": "./images/animals/cat-3.jpg",
+      "breed": "駐店店長 · 亞麻布偶",
+      "breedEn": "Resident · Ragdoll",
+      "name": "麻糬",
+      "nameEn": "Fluff"
+    },
+    {
+      "species": "dog",
+      "url": "./images/animals/dog-1.jpg",
+      "breed": "駐店店長 · 微笑赤柴",
+      "breedEn": "Resident · Shiba Inu",
+      "name": "阿柴",
+      "nameEn": "Shiba"
+    },
+    {
+      "species": "dog",
+      "url": "./images/animals/dog-2.jpg",
+      "breed": "駐店店長 · 薩摩耶幼犬",
+      "breedEn": "Resident · Samoyed Pup",
+      "name": "棉花糖",
+      "nameEn": "Marshmallow"
+    },
+    {
+      "species": "dog",
+      "url": "./images/animals/dog-3.jpg",
+      "breed": "駐店店長 · 黃金獵犬寶寶",
+      "breedEn": "Resident · Golden Pup",
+      "name": "奶油",
+      "nameEn": "Butter"
+    }
+  ],
+  "filters": [
+    {
+      "id": "warm",
+      "name": "晨間暖陽",
+      "nameEn": "Morning Sun"
+    },
+    {
+      "id": "film",
+      "name": "底片膠捲",
+      "nameEn": "Warm Film"
+    },
+    {
+      "id": "pastel",
+      "name": "粉彩柔霧",
+      "nameEn": "Soft Pastel"
+    },
+    {
+      "id": "lamp",
+      "name": "深夜檯燈",
+      "nameEn": "Night Lamp"
+    }
+  ],
+  "evoForms": [
+    {
+      "id": "cat",
+      "name": "橘貓麵糰",
+      "nameEn": "Marmalade Cat",
+      "snack": "fish",
+      "snackZh": "小魚乾",
+      "snackEn": "Fish",
+      "color": "#F6C794",
+      "color2": "#E49F62",
+      "stroke": "#8E552A",
+      "bio": "喜歡曬窗台暖陽，發出 25Hz 療癒呼嚕聲。",
+      "bioEn": "Loves sunny windowsills and soothing 25Hz purrs.",
+      "line": "呼嚕嚕～經過這麼多天陪伴，長成愛撒嬌的橘貓了！",
+      "lineEn": "Purrr~ All our days together helped me bloom into a cuddly marmalade cat!"
+    },
+    {
+      "id": "shiba",
+      "name": "赤柴麵糰",
+      "nameEn": "Shiba Inu",
+      "snack": "bone",
+      "snackZh": "骨頭餅",
+      "snackEn": "Biscuit",
+      "color": "#ECC086",
+      "color2": "#D49452",
+      "stroke": "#7D4E22",
+      "bio": "戴著紅領巾與金鈴鐺，永遠在門口搖尾迎接你。",
+      "bioEn": "Wears a terracotta scarf and golden bell, forever wagging for you.",
+      "line": "汪嗚！尾巴捲成一朵金黃小麵包捲，最愛散步了！",
+      "lineEn": "Woof! My tail curled into a golden croissant—ready for walks!"
+    },
+    {
+      "id": "capybara",
+      "name": "溫泉水豚糰",
+      "nameEn": "Onsen Capybara",
+      "snack": "orange",
+      "snackZh": "溫泉橘",
+      "snackEn": "Yuzu",
+      "color": "#DCC1A3",
+      "color2": "#B89572",
+      "stroke": "#6E5238",
+      "bio": "頭頂穩穩平衡一顆溫泉小橘子，世界再忙也淡定。",
+      "bioEn": "Balances a sweet yuzu effortlessly—tranquil in any storm.",
+      "line": "頭頂長出一顆香甜小橘子，進入滿分佛系境界！",
+      "lineEn": "A sweet yuzu appeared on top—ultimate hot-spring zen achieved!"
+    },
+    {
+      "id": "bunny",
+      "name": "垂耳兔糰",
+      "nameEn": "Lop Bunny",
+      "snack": "carrot",
+      "snackZh": "胡蘿蔔",
+      "snackEn": "Carrot",
+      "color": "#FFF8F4",
+      "color2": "#F2DDD6",
+      "stroke": "#996A72",
+      "bio": "軟呼呼的長垂耳與小花冠，開心會原地跳兔兔舞。",
+      "bioEn": "Velvety lop ears and a tiny clover crown—hops with pure joy.",
+      "line": "長出軟綿綿的長垂耳，開心跳起兔兔舞給你看好嗎！",
+      "lineEn": "Fluffy lop ears sprouted—doing a happy binky dance for you!"
+    },
+    {
+      "id": "hamster",
+      "name": "布丁倉鼠糰",
+      "nameEn": "Pudding Hamster",
+      "snack": "seed",
+      "snackZh": "葵花籽",
+      "snackEn": "Seeds",
+      "color": "#FAE8C0",
+      "color2": "#E3BF78",
+      "stroke": "#8C6736",
+      "bio": "鼓鼓的腮幫子永遠幫你留著最飽滿的幸運瓜子。",
+      "bioEn": "Chubby cheeks always saving the plumpiest sunflower seed for you.",
+      "line": "腮幫子圓鼓鼓的，裝滿了要分給你的幸運瓜子！",
+      "lineEn": "Chubby cheeks packed with lucky sunflower seeds to share!"
+    },
+    {
+      "id": "owl",
+      "name": "雪梟毛糰",
+      "nameEn": "Snowy Owl",
+      "snack": "millet",
+      "snackZh": "小米穗",
+      "snackEn": "Millet",
+      "color": "#F6F2FA",
+      "color2": "#D8CBE6",
+      "stroke": "#634E73",
+      "bio": "靜音蓬鬆小羽翼，深夜會輕輕守護你的好夢。",
+      "bioEn": "Silently glides with snowy plumes, guarding your midnight rest.",
+      "line": "長出蓬鬆雪白羽翼，每個夜晚都會輕輕守護你的好夢！",
+      "lineEn": "Fluffy snowy wings grew—guarding your peaceful dreams every night!"
+    },
+    {
+      "id": "fox",
+      "name": "秋葉狐狸糰",
+      "nameEn": "Autumn Fox",
+      "snack": "berry",
+      "snackZh": "森林莓",
+      "snackEn": "Berries",
+      "color": "#F3B48A",
+      "color2": "#D67F52",
+      "stroke": "#8F4528",
+      "bio": "像暖爐般蓬鬆的白尖大尾巴，冷的時候靠過來剛剛好。",
+      "bioEn": "A frosty-tipped bushy tail built to warm chilly hands.",
+      "line": "蓬鬆大尾巴像暖爐一樣，天氣冷靠過來剛剛好！",
+      "lineEn": "A fluffy tail blossomed—your cozy built-in hand warmer!"
+    },
+    {
+      "id": "otter",
+      "name": "牽手海獺糰",
+      "nameEn": "Sea Otter",
+      "snack": "shell",
+      "snackZh": "小貝殼",
+      "snackEn": "Shell",
+      "color": "#E3D2BF",
+      "color2": "#BEA68E",
+      "stroke": "#635040",
+      "bio": "肚皮捧著珍藏多年的粉貝殼，睡覺一定要牽著你的手。",
+      "bioEn": "Cradles a treasured pink clam shell and always holds your paw.",
+      "line": "肚子上捧著最珍愛的貝殼，無論起浪都牽著你的手！",
+      "lineEn": "Cradling my lucky clam shell—holding your paw through every wave!"
+    }
+  ],
+  "roomThemes": [
+    {
+      "id": "greenhouse",
+      "zh": "抹茶溫室",
+      "en": "Sunroom"
+    },
+    {
+      "id": "tatami",
+      "zh": "和風茶室",
+      "en": "Tea Room"
+    },
+    {
+      "id": "attic",
+      "zh": "星光閣樓",
+      "en": "Star Attic"
+    }
+  ],
+  "stageXp": [
+    0,
+    180,
+    550,
+    1200,
+    2200
+  ]
+}

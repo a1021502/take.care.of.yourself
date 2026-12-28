@@ -1,116 +1,69 @@
-# Safe Space — Stage 1–3 modularized build
+# Safe Space 平安空間（v4.5.0 模組化離線 PWA + 跨平台原生封裝版）
 
-這個資料夾是從你原本的 `index(2).html` 直接重構出的第一～第三階段版本。
+零前端打包依賴（Zero-Build）、純原生 HTML / CSS / JavaScript 打造的本機優先自我照顧溫室，支援 GitHub Pages / Cloudflare Pages 靜態部署、手機離線 PWA 安裝、Capacitor 原生封裝（`www/`）、Cloudflare Workers 零知識 AES-256-GCM 雲端同步與 GitHub Actions 全自動品質驗證。
 
-## 這次做了什麼
+## 核心特色
 
-### Stage 1 — 三個已完成的大功能獨立化
+- **14 間零雷同自我照顧角落**：涵蓋正統 DBT 39 技自我照顧卡（含完整 `FAST-F` 保持公平）、78 張雙語塔羅指引、解答之書、療癒八音盒金句、5 條敘事心靈深潛問句、24+ 位笑友茶樓配對聊天室、12 物種毛孩療癒館與麵糰養成館、120 種微行動生態瓶、潮汐呼吸與語音棚、6 合 1 紓壓機關箱、情緒藝術白板、ACT 念頭輸送帶、三層煩惱託管罐與 1 秒直達安全網 SOS。
+- **本機隱私與安全架構**：100% 本機 `localStorage` 優先、零第三方分析追蹤、PBKDF2-SHA256 隱私密碼鎖（含失敗指數退避鎖定與安全隔離的無密碼 SOS 沙盒）、零知識 AES-256-GCM 跨裝置加密同步（含 per-vault 持有權金鑰與樂觀併發控制 `409 Conflict`）。
+- **個人化洞見與諮商前整理**：跨週「心情 × 活動 × 舒緩度」配對洞察、週節奏變化、1 分鐘諮商前重點 Markdown / 列印 PDF 整理單，以及「情緒安全房間管理」（可隱藏不想看到的單一房間，急難 SOS 永不隱藏）。
+- **無障礙與多語系品質**：完整繁體中文／英文雙語介面（`zh-TW.json` / `en.json`）、WCAG 2.2 AA 明暗對比度、焦點堆疊鎖定（Focus Trap Stack）、`prefers-reduced-motion` 省電降動效，以及全倉零彩色 Emoji（全手繪 SVG）。
 
-- `js/features/dbt-cards.js`
-- `js/features/answer-book.js`
-- `js/features/tarot.js`
-
-三個功能仍透過共同的 `renderers` registry 注冊，因此首頁的 `openFeature()` 不需要知道每個功能的內部實作。
-
-### Stage 2 — 共用核心與資料拆出
-
-- `js/core/storage.js` — localStorage 服務
-- `js/core/state.js` — 全域狀態與 DOM references
-- `js/core/feature-registry.js` — 功能註冊中心
-- `js/core/audio.js` — 全站音效 / 背景音樂
-- `js/core/pet.js` — 麵團精靈
-- `js/core/router.js` — Modal / history / 返回鍵
-- `js/data/icons.js` — SVG 圖示
-- `js/data/features.js` — 功能資料
-- `js/data/moods.js` — 情緒選項
-- `js/app.js` — 首頁、設定、篩選與啟動流程
-
-這一階段刻意使用「傳統 script 分檔」而不是 ES Modules，原因是目前首頁還有 inline `onclick="..."` 與大量既有全域函式。這可以在不引入 build tool 的前提下降低第一次重構的風險。
-
-### Stage 3 — CSS 拆分
-
-- `css/core.css`
-- `css/components.css`
-- `css/features/dbt-cards.css`
-- `css/features/answer-book.css`
-- `css/features/tarot.css`
-
-CSS `<link>` 順序已按照原本單一 `<style>` 中的出現順序安排，以盡量保留原本 cascade 行為。
-
-## GitHub Pages 檔案結構
+## 專案目錄結構
 
 ```text
 safe-space/
-├─ index.html
+├─ .github/workflows/ci.yml      # GitHub Actions CI（驗證、Worker 測試、www 建置、行動裝置視覺 QA）
+├─ index.html                    # 主應用程式（嚴格零 inline style / script / onclick）
+├─ landing.html                  # 雙語產品介紹頁（支援明暗自動切換）
+├─ privacy.html                  # 隱私權政策、網路邊界與非醫療聲明
+├─ manifest.webmanifest / sw.js  # PWA 清單與離線 Service Worker（支援 iOS Range 206 音訊）
+├─ capacitor.config.json         # Capacitor 原生 App 組態（指向 ./www）
 ├─ css/
-│  ├─ core.css
-│  ├─ components.css
-│  └─ features/
-│     ├─ dbt-cards.css
-│     ├─ answer-book.css
-│     └─ tarot.css
+│  ├─ core.css / layout.css / overlays.css / print.css
+│  └─ features/                  # 14 支嚴格作用域隔離功能樣式表（按需懶載入）
 ├─ js/
-│  ├─ app.js
-│  ├─ core/
-│  │  ├─ storage.js
-│  │  ├─ state.js
-│  │  ├─ feature-registry.js
-│  │  ├─ audio.js
-│  │  ├─ pet.js
-│  │  └─ router.js
-│  ├─ data/
-│  │  ├─ icons.js
-│  │  ├─ features.js
-│  │  └─ moods.js
-│  └─ features/
-│     ├─ dbt-cards.js
-│     ├─ answer-book.js
-│     └─ tarot.js
-└─ tools/
-   └─ validate.mjs
+│  ├─ app.js                     # 首頁導流、搜尋、隱藏房間過濾、設定與 PWA 註冊
+│  ├─ core/                      # storage / data-loader / i18n / state / feature-registry /
+│  │                             # native-bridge / audio / motion-fx / canvas-export / onboarding /
+│  │                             # pet / router / sanctuary-hub / privacy-lock / cloud-sync / membership
+│  ├─ data/                      # 11 份外部化 JSON 題庫 + locales/zh-TW.json & en.json
+│  └─ features/                  # 14 支主功能模組 + jokes / clicker / animals 子模組
+├─ server/
+│  ├─ package.json               # 宣告 ESM 模組模式以消除 Node 警告
+│  ├─ e2ee-sync-worker.js        # Cloudflare Workers + KV 零知識密文同步伺服器（強制 X-Vault-Key 驗證與密鑰輪替）
+│  ├─ test_worker.mjs            # 15 項 Worker 安全、金鑰輪替與併發整合測試
+│  └─ deploy.ps1                 # Windows 一鍵部署腳本
+├─ tools/
+│  ├─ validate.mjs               # 語法、JSON Schema、CSS 隔離、零 Emoji 與資產完整性檢查
+│  ├─ visual_qa.mjs              # 無頭行動裝置視覺回歸 QA（390px/360px、122% 字級、塔羅洗牌 E2E、privacy.html 明暗）
+│  ├─ build_native_www.mjs       # 產生乾淨的 Capacitor ./www 執行包
+│  ├─ build_standalone.mjs       # 產生單檔離線整合版 safe-space-standalone.html
+│  ├─ build_pet_cdn_manifest.mjs # 毛孩圖庫清單產生器
+│  ├─ gen_license_code.mjs       # 團體授權碼工具
+│  └─ voice-pack-recorder.html   # 瀏覽器真人呼吸引導語音錄音棚
+└─ docs/                         # 上架手冊、語音錄製腳本與診所合作簡介
 ```
 
-## UI Layout 修正版（本次更新）
+## 本地開發與完整測試
 
-本次針對桌面與手機的實際使用問題追加了版面修正：
-
-- 功能標題改為固定在功能視窗上方的短標題區，不再佔用過多垂直空間。
-- Tarot 的「主題 → 牌陣 → 洗牌 → 結果」主流程不再讓整個頁面上下捲動。
-- Tarot 的「塔羅圖書館」保留自己的內部垂直捲動區域。
-- Tarot 的開始洗牌按鈕與今日運勢日記區改為跟著固定舞台排列，避免必須先往下捲才能找到。
-- Answer Book 改為固定舞台置中，不再讓外層捲動容器裁切 3D 書本。
-- Answer Book 的「點擊書本翻頁」提示緊跟書本，不再需要捲動。
-- 修正 3D 書本與外層滿版容器之間可能造成的裁切／破圖問題。
-
-## 本地驗證
-
-如果電腦有 Node.js：
-
-```bash
-node tools/validate.mjs
-node --check js/core/storage.js
-node --check js/core/state.js
-node --check js/core/feature-registry.js
-node --check js/core/audio.js
-node --check js/core/pet.js
-node --check js/core/router.js
-node --check js/data/icons.js
-node --check js/data/features.js
-node --check js/data/moods.js
-node --check js/features/dbt-cards.js
-node --check js/features/answer-book.js
-node --check js/features/tarot.js
-node --check js/app.js
-```
-
-不要用 `file://` 直接雙擊 `index.html` 當作 GitHub Pages 的最終測試；建議使用本機 HTTP server，例如：
-
-```bash
+```powershell
+# 啟動本地靜態伺服器
 python -m http.server 8000
+
+# 1. 靜態結構、語法、JSON Schema 與零 Emoji 驗證
+node tools/validate.mjs
+
+# 2. Cloudflare Worker 零知識同步安全測試
+node server/test_worker.mjs
+
+# 3. 建置乾淨的 Capacitor ./www 執行包
+node tools/build_native_www.mjs
+
+# 4. 真實無頭行動裝置視覺回歸 QA（390px / 360px / 122% 字級 / 雙語明暗 / 塔羅洗牌）
+node tools/visual_qa.mjs
 ```
 
-然後開啟 `http://localhost:8000/`。
+## 靜態部署
 
-## GitHub Pages
-
-保持 `index.html` 在 GitHub Pages 選定的發布來源最上層，其他 CSS / JS / images 用相對路徑連接。此版本已使用 `./css/...`、`./js/...`，適合 GitHub project site。
+保留 `index.html`、`landing.html`、`privacy.html`、`manifest.webmanifest`、`sw.js`、`css/`、`js/`、`images/` 於發佈根目錄，所有資源均使用 `./` 相對路徑，可直接部署至 GitHub Pages 或 Cloudflare Pages。詳細上架步驟請見 [GITHUB_SETUP.md](./GITHUB_SETUP.md) 與 [docs/LAUNCH_PLAYBOOK.md](./docs/LAUNCH_PLAYBOOK.md)。

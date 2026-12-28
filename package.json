@@ -1,0 +1,32 @@
+{
+  "name": "safe-space-sanctuary",
+  "version": "4.5.0",
+  "private": true,
+  "description": "Safe Space (平安空間) — Local-First Bilingual Self-Care Sanctuary PWA & Capacitor Native App",
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "test:worker": "node server/test_worker.mjs",
+    "qa:visual": "node tools/visual_qa.mjs",
+    "build:www": "node tools/build_native_www.mjs",
+    "build:local-fallback": "node tools/build_local_fallback.mjs",
+    "build:standalone": "node tools/build_standalone.mjs",
+    "build:all": "node tools/build_local_fallback.mjs && node tools/build_native_www.mjs && node tools/build_standalone.mjs",
+    "build:pet-cdn": "node tools/build_pet_cdn_manifest.mjs",
+    "mint:clinic": "node tools/gen_license_code.mjs CLINIC 5",
+    "mint:clinic:csv": "node tools/gen_license_code.mjs CLINIC 20 --csv",
+    "cap:sync": "node tools/build_native_www.mjs && npx cap sync",
+    "cap:ios": "node tools/build_native_www.mjs && npx cap sync ios && npx cap open ios",
+    "cap:android": "node tools/build_native_www.mjs && npx cap sync android && npx cap open android"
+  },
+  "optionalDependencies": {
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0",
+    "@capacitor/preferences": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0",
+    "@capgo/capacitor-native-biometric": "^6.0.0"
+  }
+}

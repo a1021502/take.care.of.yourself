@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "packName": "Safe Space Warm Studio Voice Pack",
+  "packNameZh": "平安空間・溫室真人柔和語音包",
+  "baseUrl": "./assets/audio/voice",
+  "clips": {
+    "zh-TW": {},
+    "en": {}
+  },
+  "cueKeys": ["inhale", "inhale2", "hold", "exhale", "rest", "done", "n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12"],
+  "instructions": "Drop studio-recorded .m4a/.mp3/.ogg files into assets/audio/voice/zh-TW/ and assets/audio/voice/en/ and map each key (e.g. \"inhale\": \"inhale.m4a\") inside clips. SafeAudio.playVoiceClip plays them automatically with 35% audio ducking and zero code edits."
+}

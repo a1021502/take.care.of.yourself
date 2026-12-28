@@ -1,0 +1,40 @@
+/*
+ * Safe Space - Boutique Print & PDF Therapy Prep Sheet Styles (v4.3)
+ */
+        /* Dedicated Boutique Print / PDF Therapy Prep Sheet */
+        .safe-print-sheet { display: none; }
+        @page { margin: 16mm 15mm; }
+        @media print {
+            html.printing-therapy-report,
+            body.printing-therapy-report {
+                background: #FFFFFF !important; color: #2E2A28 !important;
+                overflow: visible !important; position: static !important;
+                margin: 0 !important; padding: 0 !important; display: block !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            body.printing-therapy-report > *:not(#safe-print-sheet) { display: none !important; }
+            body.printing-therapy-report #safe-print-sheet {
+                display: block !important; position: static !important;
+                background: #FFFFFF !important; color: #2E2A28 !important;
+                padding: 0 !important; width: 100% !important;
+            }
+            .sps-frame {
+                border: 2px solid #4E6E44;
+                border-radius: 14px; padding: 20px 22px;
+                font-family: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            .sps-head { border-bottom: 1.5px dashed #B8CCB0; padding-bottom: 12px; margin-bottom: 14px; }
+            .sps-kicker { font-size: 8.5pt; letter-spacing: 1.4px; font-weight: 800; color: #3E5A36; margin-bottom: 4px; }
+            .sps-head h1 { margin: 0 0 4px 0; font-size: 16pt; color: #2E2A28; }
+            .sps-meta { font-size: 9.5pt; color: #5C5552; }
+            .sps-sec { break-inside: avoid; margin-bottom: 13px; padding: 9px 12px; background: #FAFBF9; border-left: 3px solid #4E6E44; border-radius: 6px; }
+            .sps-sec h2 { margin: 0 0 6px 0; font-size: 11.5pt; color: #3E5A36; }
+            .sps-sec p { margin: 2px 0; font-size: 10pt; line-height: 1.65; white-space: pre-wrap; }
+            .sps-foot {
+                margin-top: 16px; padding-top: 10px; border-top: 1px solid #D5DED2;
+                font-size: 8.5pt; color: #5C5552; text-align: center;
+            }
+        }

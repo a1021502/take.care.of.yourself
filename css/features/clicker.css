@@ -1,0 +1,561 @@
+/*
+ * Safe Space - Feature: Stress Relief Clicker (v3.0 Artisanal 6-in-1 Tactile Studio)
+ * Scoped strictly under .cl-app. Zero color emoji.
+ */
+
+.cl-app {
+    --cl-ink: #5C5552;
+    --cl-sub: #66605C;
+    --cl-surface: #FFFFFF;
+    --cl-surface-soft: #F7F3EC;
+    --cl-wood: #EFE7DA;
+    --cl-border: rgba(92, 85, 82, 0.14);
+    --cl-accent: #4E6E44;
+    --cl-accent-soft: rgba(78, 110, 68, 0.14);
+    --cl-warm: #A94735;
+    --cl-gold: #8F6A22;
+    --cl-mist: #4C6B7A;
+
+    width: 100%;
+    max-width: 580px;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    color: var(--cl-ink);
+    box-sizing: border-box;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body.dark-mode .cl-app {
+    --cl-ink: #EDE8E4;
+    --cl-sub: #B8B0A8;
+    --cl-surface: #383533;
+    --cl-surface-soft: #2E2B29;
+    --cl-wood: #3A332C;
+    --cl-border: rgba(255, 255, 255, 0.12);
+    --cl-accent: #9BC58B;
+    --cl-accent-soft: rgba(155, 197, 139, 0.18);
+    --cl-warm: #F2A799;
+    --cl-gold: #E8C987;
+    --cl-mist: #9AC6DC;
+}
+
+/* Counter Header */
+.cl-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 6px;
+    gap: 8px;
+}
+.cl-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 11px;
+    border-radius: 99px;
+    background: var(--cl-surface);
+    border: 1.5px solid var(--cl-border);
+    font-size: 0.74rem;
+    font-weight: 700;
+    transition: opacity 0.25s;
+}
+.cl-stat-num { color: var(--cl-accent); font-size: 0.9rem; font-weight: 900; }
+.cl-title-tag {
+    font-size: 0.67rem;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--cl-accent-soft);
+    color: var(--cl-accent);
+}
+.cl-mini-btn {
+    padding: 4px 9px;
+    border-radius: 99px;
+    border: 1.5px solid var(--cl-border);
+    background: var(--cl-surface);
+    color: var(--cl-sub);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.16s;
+    white-space: nowrap;
+}
+.cl-mini-btn.active {
+    border-color: var(--cl-accent);
+    color: var(--cl-accent);
+    background: var(--cl-accent-soft);
+}
+.cl-mini-btn.warm-active {
+    border-color: var(--cl-warm);
+    color: var(--cl-warm);
+    background: rgba(214, 125, 104, 0.14);
+}
+
+/* Main Toy Stage */
+.cl-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: var(--cl-surface);
+    border: 1.5px solid var(--cl-border);
+    border-radius: 22px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.cl-sub-controls {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+
+.cl-stage-tip {
+    flex: 0 0 auto;
+    font-size: 0.71rem;
+    color: var(--cl-sub);
+    margin-top: 4px;
+    text-align: center;
+    line-height: 1.35;
+}
+
+/* Toy 1: Cohesive Botanical Bubble Wrap 3.0 */
+.cl-challenge-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--cl-warm);
+    background: rgba(214, 125, 104, 0.12);
+    border: 1px solid rgba(214, 125, 104, 0.35);
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 4px;
+}
+
+.cl-bubble-tray {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 370px;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(255, 253, 249, 0.85), rgba(236, 243, 232, 0.65) 55%, rgba(226, 234, 220, 0.72) 100%);
+    border: 1.5px dashed rgba(122, 159, 110, 0.36);
+    box-shadow: inset 0 2px 12px rgba(92, 85, 82, 0.06), 0 6px 18px rgba(92, 85, 82, 0.05);
+    position: relative;
+}
+body.dark-mode .cl-bubble-tray {
+    background: radial-gradient(circle at 20% 15%, rgba(62, 68, 59, 0.72), rgba(46, 48, 43, 0.88));
+    border-color: rgba(155, 197, 139, 0.28);
+}
+
+.cl-bubble-sheet {
+    width: 100%;
+    display: grid;
+    gap: 8px;
+    align-content: center;
+    justify-content: center;
+    touch-action: none;
+    position: relative;
+}
+.cl-bubble {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse 36% 24% at 33% 25%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle at 66% 74%, rgba(255, 253, 247, 0.55) 0%, rgba(255, 253, 247, 0) 42%),
+        radial-gradient(circle at 38% 34%, #FCFAF6 0%, #E7F0E2 46%, #BDD4B4 84%, #9CB992 100%);
+    border: 1.5px solid rgba(114, 146, 103, 0.55);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.9),
+        inset -3px -5px 9px rgba(88, 117, 79, 0.22),
+        0 4px 8px rgba(92, 85, 82, 0.11),
+        0 1px 0 rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s, box-shadow 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+body.dark-mode .cl-bubble {
+    background:
+        radial-gradient(ellipse 34% 22% at 33% 25%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle at 38% 34%, #6D8266 0%, #52644D 58%, #3F4E3B 100%);
+    border-color: rgba(155, 197, 139, 0.45);
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.25),
+        inset -3px -4px 8px rgba(0, 0, 0, 0.35),
+        0 4px 8px rgba(0, 0, 0, 0.28);
+}
+.cl-bubble::before {
+    content: '';
+    position: absolute;
+    inset: 14% 18% 54% 18%;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+body.dark-mode .cl-bubble::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
+}
+.cl-bubble.is-ivory {
+    background:
+        radial-gradient(ellipse 36% 24% at 33% 25%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle at 40% 34%, #FFFFFF 0%, #F7F2E8 54%, #E3D8C6 92%, #D4C5AF 100%);
+    border-color: rgba(168, 150, 126, 0.48);
+}
+body.dark-mode .cl-bubble.is-ivory {
+    background:
+        radial-gradient(ellipse 34% 22% at 33% 25%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle at 40% 34%, #6D655D 0%, #534C46 60%, #413B36 100%);
+    border-color: rgba(220, 206, 188, 0.36);
+}
+.cl-bubble.is-gold {
+    background:
+        radial-gradient(ellipse 36% 24% at 33% 25%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle at 38% 34%, #FFFDF4 0%, #F7E4B6 50%, #DFB578 88%, #C79658 100%);
+    border-color: rgba(199, 150, 88, 0.72);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.92),
+        inset -3px -5px 8px rgba(164, 114, 52, 0.24),
+        0 4px 10px rgba(212, 163, 115, 0.24);
+}
+.cl-bubble.is-cross {
+    background:
+        radial-gradient(ellipse 36% 24% at 33% 25%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle at 38% 34%, #FFF9F7 0%, #F7CFC4 50%, #DF9481 88%, #C9725D 100%);
+    border-color: rgba(201, 114, 93, 0.68);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.88),
+        inset -3px -5px 8px rgba(176, 86, 65, 0.24),
+        0 4px 10px rgba(214, 125, 104, 0.22);
+}
+.cl-bubble-glyph {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cl-bubble:active:not(.popped) { transform: scale(0.86); }
+.cl-bubble.popped {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(92, 85, 82, 0.08) 0%, rgba(92, 85, 82, 0.02) 48%, rgba(255, 255, 255, 0.25) 68%, rgba(92, 85, 82, 0.09) 100%);
+    border: 1.5px solid rgba(122, 159, 110, 0.24);
+    box-shadow: inset 0 3px 7px rgba(92, 85, 82, 0.16), inset 0 -1px 2px rgba(255, 255, 255, 0.55);
+    transform: scale(0.88);
+    opacity: 0.62;
+}
+.cl-bubble.popped::before { opacity: 0; }
+.cl-bubble.popped::after {
+    content: '';
+    position: absolute;
+    inset: 22%;
+    border-radius: 50%;
+    border: 1px dashed rgba(92, 85, 82, 0.25);
+    transform: rotate(18deg) scaleY(0.74);
+    pointer-events: none;
+}
+.cl-bubble.popped .cl-bubble-glyph { display: none; }
+
+.cl-pop-burst {
+    position: absolute;
+    pointer-events: none;
+    animation: clBurst 0.42s ease-out forwards;
+    z-index: 10;
+}
+@keyframes clBurst {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+}
+
+/* Toy 2: 9-Key Mechanical Keypad 2.0 */
+.cl-rhythm-bar {
+    flex: 0 0 18px;
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+.cl-eq-col {
+    width: 14px;
+    height: 4px;
+    border-radius: 3px;
+    background: var(--cl-accent);
+    opacity: 0.45;
+    transition: height 0.1s ease-out, opacity 0.1s;
+}
+
+.cl-kb-deck {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 340px;
+    max-height: 310px;
+    background: var(--cl-wood);
+    border: 2px solid var(--cl-border);
+    border-radius: 20px;
+    padding: 12px 14px 16px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-content: center;
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+}
+.cl-keycap {
+    aspect-ratio: 1.12;
+    border-radius: 14px;
+    border: 2px solid var(--cl-ink);
+    background: var(--k-bg, #FDFBF7);
+    color: var(--k-fg, #5C5552);
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--k-side, #C8BFB3), 0 9px 14px rgba(0, 0, 0, 0.12);
+    transition: transform 0.05s, box-shadow 0.05s;
+    position: relative;
+    touch-action: manipulation;
+}
+.cl-bubble-sheet.fever {
+    filter: drop-shadow(0 0 12px rgba(212, 163, 115, 0.45));
+}
+.cl-keycap.neighbor-glow {
+    box-shadow: 0 6px 0 var(--k-side, #C8BFB3), 0 0 18px rgba(212, 163, 115, 0.65);
+}
+.cl-keycap.pressed {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 var(--k-side, #C8BFB3), 0 0 18px rgba(155, 197, 139, 0.78);
+}
+.cl-key-sub { font-size: 0.6rem; opacity: 0.65; font-weight: 700; }
+
+/* Toy 3: Wooden Sensory Board 2.0 */
+.cl-board {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 430px;
+    background: var(--cl-wood);
+    border: 2px solid var(--cl-border);
+    border-radius: 20px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    align-content: center;
+    overflow-y: auto;
+}
+.cl-widget-cell {
+    background: var(--cl-surface);
+    border: 1.5px solid var(--cl-border);
+    border-radius: 15px;
+    padding: 9px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+}
+.cl-widget-lbl { font-size: 0.68rem; font-weight: 700; color: var(--cl-sub); text-align: center; }
+
+.cl-led-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cl-border);
+    border: 1.5px solid var(--cl-ink);
+    transition: all 0.2s;
+}
+.cl-led-dot.lit {
+    background: #F4C462;
+    box-shadow: 0 0 12px #F4C462;
+}
+
+.cl-toggle-mech {
+    width: 48px;
+    height: 26px;
+    border-radius: 99px;
+    background: var(--cl-surface-soft);
+    border: 2px solid var(--cl-ink);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.16s;
+}
+.cl-toggle-mech::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--cl-gold);
+    border: 1.6px solid var(--cl-ink);
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cl-toggle-mech.on { background: rgba(122, 159, 110, 0.28); }
+.cl-toggle-mech.on::after { transform: translateX(20px); background: var(--cl-accent); }
+
+.cl-dial-wrap, .cl-spring-wrap {
+    width: 90px;
+    height: 64px;
+    cursor: grab;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cl-dial-wrap:active, .cl-spring-wrap:active { cursor: grabbing; }
+
+.cl-silicone-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+.cl-sil-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--cl-ink);
+    box-shadow: 0 3px 0 rgba(88, 117, 79, 0.55);
+    cursor: pointer;
+    transition: transform 0.08s, box-shadow 0.08s;
+}
+.cl-sil-btn:active { transform: translateY(3px) scale(0.92); box-shadow: 0 0 0 rgba(88, 117, 79, 0.55); }
+
+/* Canvas Stages (Dough 3.0, 10x Zen Sand Garden, 10x Ceramic Marble Tray) */
+.cl-canvas-wrap {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 44%, #FFFDF9 0%, #F4EFE6 100%);
+    border: 1.5px solid var(--cl-border);
+}
+body.dark-mode .cl-canvas-wrap {
+    background: radial-gradient(circle at 50% 44%, #3D3834 0%, #2C2825 100%);
+}
+.cl-canvas-wrap.sand-frame {
+    border: 8px solid #A4805A;
+    border-radius: 16px;
+    background: #EFE4D1;
+    box-shadow:
+        inset 0 0 0 2px #7B5C3E,
+        inset 0 6px 18px rgba(72, 54, 34, 0.28),
+        0 6px 16px rgba(92, 85, 82, 0.14);
+}
+body.dark-mode .cl-canvas-wrap.sand-frame {
+    border-color: #6B533B;
+    background: #433B32;
+    box-shadow:
+        inset 0 0 0 2px #4A3929,
+        inset 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.cl-canvas-wrap.marble-frame {
+    border: 7px solid #8F775D;
+    border-radius: 22px;
+    background: radial-gradient(circle at 50% 45%, #F2F5EE 0%, #E1E8DC 65%, #CED9C8 100%);
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.5),
+        inset 0 8px 22px rgba(72, 62, 48, 0.22),
+        0 6px 16px rgba(92, 85, 82, 0.14);
+}
+body.dark-mode .cl-canvas-wrap.marble-frame {
+    border-color: #5C4D3E;
+    background: radial-gradient(circle at 50% 45%, #3B423B 0%, #2E342F 68%, #242925 100%);
+    box-shadow:
+        inset 0 0 0 2px rgba(155, 197, 139, 0.14),
+        inset 0 8px 22px rgba(0, 0, 0, 0.48);
+}
+
+.cl-phys-canvas {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+    display: block;
+}
+.cl-phys-canvas:active { cursor: grabbing; }
+
+/* Bottom 6-Toy Switcher Tabs */
+.cl-tabs {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding-top: 7px;
+}
+.cl-tab-btn {
+    padding: 6px 2px;
+    border-radius: 13px;
+    border: 1.5px solid var(--cl-border);
+    background: var(--cl-surface);
+    color: var(--cl-sub);
+    font-family: inherit;
+    font-size: 0.64rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: all 0.18s;
+}
+.cl-tab-btn.active {
+    background: var(--cl-accent-soft);
+    border-color: var(--cl-accent);
+    color: var(--cl-accent);
+}
+
+/* v4.0 A11y Focus Glow & Touch Ergonomics */
+.cl-app button:focus-visible, .cl-app [role="button"]:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; box-shadow: 0 0 0 4px rgba(122,159,110,0.22); }
+.cl-mini-btn { min-height: 36px; }
+
+@media (max-width: 440px) {
+    .cl-tabs { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .cl-tab-btn { font-size: 0.7rem; padding: 6px 4px; }
+}

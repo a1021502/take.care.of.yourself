@@ -1,0 +1,573 @@
+/*
+ * Safe Space - Layout & Home Shell Styles (v4.2)
+ * Header, Sanctuary Pulse Card, 1-Second Triage, Personal Top-2, Search, Mood Grid, Toolbox, FABs & Dough Pet.
+ */
+        /* --- 主介面 --- */
+        /* 標題顏色與啟動頁同步 var(--primary)，浮於動態溫室粒子背景之上 */
+        header { text-align: center; margin-bottom: 24px; margin-top: 20px; width: 100%; max-width: 500px; position: relative; z-index: 2; }
+        .home-main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+        h1 { font-weight: 900; font-size: clamp(1.65rem, 5vw, 2rem); margin: 0; color: var(--primary-btn, var(--primary-dark)); letter-spacing: 0.8px; transition: color 0.5s; line-height: 1.22; overflow-wrap: break-word; }
+        p.subtitle { font-size: 0.95rem; color: var(--text-sub); margin-top: 6px; font-weight: 500; }
+
+        /* --- 搜尋欄 --- */
+        .search-container { width: 100%; max-width: 500px; margin-bottom: 24px; position: relative; z-index: 2; }
+        .search-icon-wrap {
+            position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+            color: var(--text-sub); pointer-events: none; display: flex; align-items: center;
+        }
+        #search-input {
+            width: 100%; padding: 15px 22px 15px 46px; border-radius: 50px;
+            border: 2px solid transparent; background: var(--card-bg);
+            font-size: 0.98rem; font-family: inherit; font-weight: 700;
+            color: var(--text-main);
+            box-shadow: var(--shadow-soft); box-sizing: border-box;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #search-input:focus { border-color: var(--primary); transform: translateY(-1px); box-shadow: 0 10px 26px rgba(74, 58, 44, 0.16); }
+        #search-input::placeholder { color: var(--text-sub); font-weight: 500; opacity: 0.92; }
+
+        /* --- 情緒快篩區 --- */
+        .triage-section {
+            width: 100%; max-width: 500px;
+            background: var(--primary-light);
+            padding: 22px 18px 28px;
+            border-radius: var(--radius-box);
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 2;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.18), 0 10px 26px rgba(122, 159, 110, 0.08);
+            transition: background 0.5s;
+        }
+        .triage-title { 
+            font-size: 1.08rem; margin-bottom: 16px; 
+            color: var(--primary-dark); font-weight: 900; text-align: center; line-height: 1.3;
+        }
+
+        .mood-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); 
+            gap: 10px; margin-bottom: 10px;
+        }
+        
+        .mood-card {
+            background: var(--card-bg); border: 2.5px solid transparent; 
+            color: var(--text-main);
+            padding: 10px 6px 9px; border-radius: var(--radius-btn);
+            cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, box-shadow 0.22s;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+            box-shadow: 0 4px 10px rgba(92, 85, 82, 0.07);
+            min-height: 112px;
+            height: auto;
+            box-sizing: border-box;
+            min-width: 0;
+        }
+        .mood-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(122, 159, 110, 0.16); }
+        .mood-card:active { transform: scale(0.95); box-shadow: none; }
+        .mood-card.active {
+            background: var(--card-bg);
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 6px 16px rgba(122, 159, 110, 0.22), inset 0 0 0 1px rgba(255,255,255,0.4);
+        }
+        
+        .mood-icon-svg { width: 58px; height: 58px; flex-shrink: 0; transition: transform 0.25s ease; }
+        .mood-card:hover .mood-icon-svg { transform: scale(1.07); }
+        .mood-label { font-size: 0.78rem; font-weight: 800; line-height: 1.24; text-align: center; word-break: keep-all; overflow-wrap: break-word; max-width: 100%; }
+
+        .reset-filters-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            padding: 6px 16px;
+            margin: 10px auto 0;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            cursor: pointer;
+            text-decoration: underline;
+            border-radius: 999px;
+            box-sizing: border-box;
+        }
+        .triage-section { text-align: center; }
+
+        @media (max-width: 390px) {
+            .mood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .reset-filters-btn { margin-right: 78px; }
+        }
+        html[data-font-scale="122"] .mood-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        html[data-font-scale="122"] .reset-filters-btn {
+            margin-right: 78px;
+        }
+        @media (max-width: 360px) {
+            html[data-font-scale="122"] .mood-label { font-size: 0.74rem; }
+        }
+
+        /* --- 工具箱列表 --- */
+        .toolbox-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px;
+            width: 100%; max-width: 500px; padding-bottom: 108px;
+            position: relative; z-index: 2;
+        }
+        .feature-card {
+            background: var(--card-bg); border-radius: var(--radius-box);
+            padding: 0; display: flex; flex-direction: column;
+            align-items: stretch; justify-content: flex-start; text-align: center;
+            box-shadow: var(--shadow-soft), 0 0 0 1px var(--border-color);
+            transition: transform 0.24s var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 0.24s, border-color 0.24s;
+            min-height: 172px; height: auto; position: relative;
+            box-sizing: border-box;
+            min-width: 0;
+            overflow: hidden;
+            animation: cardSpringIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+            animation-delay: calc(var(--card-i, 0) * 32ms);
+        }
+        .feature-card-hit {
+            width: 100%; height: 100%; min-height: 172px;
+            padding: 18px 10px 15px; border: none; background: transparent;
+            color: inherit; font-family: inherit; text-align: center;
+            border-radius: var(--radius-box); cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+            box-sizing: border-box;
+        }
+        .feature-card-hit:focus-visible { outline: 2.5px solid var(--primary-btn); outline-offset: -2px; }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--fx-sx, 50%) var(--fx-sy, 22%), rgba(244, 220, 154, 0.16), transparent 62%);
+            opacity: 0;
+            transition: opacity 0.28s ease;
+            pointer-events: none;
+        }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-card:hover { box-shadow: 0 14px 30px rgba(122, 159, 110, 0.2), 0 0 0 1.5px rgba(122, 159, 110, 0.34); }
+        .feature-card:active { transform: scale(0.96) !important; }
+        @keyframes cardSpringIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .card-visual { 
+            width: 88px; height: 88px; flex-shrink: 0;
+            margin-bottom: 8px; 
+            position: relative;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .feature-card:hover .card-visual { transform: translateY(-3px) scale(1.05); }
+        .feature-svg { width: 100%; height: 100%; filter: var(--pet-glow); }
+
+        .card-title { font-size: 1rem; color: var(--text-main); font-weight: 800; line-height: 1.24; margin-bottom: 3px; overflow-wrap: break-word; max-width: 100%; }
+        .card-tag { font-size: 0.76rem; color: var(--text-sub); font-weight: 600; line-height: 1.25; overflow-wrap: break-word; max-width: 100%; }
+        
+        .card-fav-btn {
+            position: absolute; top: 8px; right: 8px;
+            width: 34px; height: 34px; padding: 0;
+            border: none; background: transparent;
+            appearance: none; -webkit-appearance: none;
+            border-radius: 50%; cursor: pointer;
+            color: var(--text-sub);
+            z-index: 5; transition: color 0.25s, background-color 0.2s, transform 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .card-fav-btn:hover { background: rgba(214, 125, 104, 0.12); color: var(--accent-warm); }
+        .card-fav-btn:active { transform: scale(1.15); }
+        .card-fav-btn:focus-visible { outline: 2.5px solid var(--primary-btn); outline-offset: 2px; }
+        /* 深色模式下愛心底色調整 */
+        body.dark-mode .card-fav-btn { color: #B5ACA4; }
+        body.dark-mode .card-fav-btn:hover { background: rgba(242, 167, 153, 0.14); color: var(--accent-warm); }
+        .card-fav-btn.is-active { color: var(--accent-warm) !important; }
+
+        .fav-fab-container { position: absolute; bottom: -15px; right: 15px; z-index: 10; }
+        .fav-fab {
+            width: 70px; height: 70px;
+            background-color: var(--card-bg); color: var(--accent-warm);
+            border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            box-shadow: 0 6px 15px rgba(122, 159, 110, 0.2);
+            cursor: pointer; transition: all 0.2s;
+            border: 3px solid var(--card-bg);
+        }
+        .fav-fab:active { transform: scale(0.9); }
+        .fav-fab.active { background-color: var(--accent-warm); color: white; transform: scale(0.95); }
+        .fav-fab.active svg path { fill: #FFFFFF; stroke: #FFFFFF; }
+        body.dark-mode .fav-fab.active { color: #261E1B; }
+        body.dark-mode .fav-fab.active svg path { fill: #261E1B; stroke: #261E1B; }
+        .fav-icon { display: flex; align-items: center; justify-content: center; line-height: 1; margin-bottom: 3px; }
+        .fav-text { font-size: 0.75rem; font-weight: 900; line-height: 1; }
+
+        /* --- Modal 全螢幕容器：固定視窗、不讓功能頁整體捲動 --- */
+        #active-feature-container {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100vh; height: 100dvh;
+            background: var(--bg); z-index: var(--z-feature);
+            display: none; flex-direction: column;
+            padding: max(10px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+            box-sizing: border-box;
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        #active-feature-container .feature-body {
+            animation: featureVelvetIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes featureVelvetIn {
+            from { transform: translateY(16px) scale(0.982); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            flex: 0 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            margin-bottom: 2px;
+        }
+        .modal-header-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal-util-btn {
+            padding: 8px 13px;
+            background: var(--primary-light);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: transform 0.16s, background 0.2s;
+        }
+        .modal-util-btn:active { transform: scale(0.95); }
+        .modal-gear-icon { transition: transform 0.35s ease; }
+        #feature-settings-btn:hover .modal-gear-icon { transform: rotate(45deg); }
+        .close-btn {
+            padding: 9px 16px; background: var(--primary-light); border-radius: 20px;
+            border: none; cursor: pointer; font-family: inherit;
+            font-weight: 700; color: var(--text-main); white-space: nowrap; flex-shrink: 0;
+        }
+
+        /* 功能標題：降低佔高，讓真正的功能舞台往上移 */
+        .feature-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+        #feature-title-display {
+            flex: 0 0 auto;
+            margin: 0 0 6px !important;
+            padding: 0;
+            text-align: center;
+            font-size: clamp(1.55rem, 3.2vw, 2rem) !important;
+            line-height: 1.15;
+            color: var(--primary-btn, var(--primary-dark));
+            font-weight: 900;
+        }
+
+        /* 預設不讓整個功能捲動；真正需要捲動的子區域由功能自己管理。 */
+        #feature-content-area {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            max-height: none !important;
+            padding: 0;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden !important;
+            overscroll-behavior: contain;
+        }
+
+        @media (max-height: 700px) {
+            #active-feature-container { padding-top: 6px; padding-bottom: 10px; }
+            .modal-header { min-height: 38px; }
+            .close-btn { padding: 7px 16px; }
+            #feature-title-display { font-size: 1.4rem !important; margin-bottom: 3px !important; }
+        }
+
+        /* --- 設定齒輪（置於首頁左下角，z-index 960 低於全螢幕功能頁 1000，永不遮擋功能按鈕） --- */
+        .settings-fab {
+            position: fixed; bottom: max(24px, calc(16px + env(safe-area-inset-bottom))); left: 20px; z-index: var(--z-fab);
+            width: 60px; height: 60px; /* 加大 */
+            background: var(--card-bg);
+            border-radius: 50%;
+            /* 加強陰影與邊框光澤 */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.5);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .settings-fab:hover { transform: scale(1.05); }
+        .settings-fab:active { transform: rotate(90deg) scale(0.95); }
+        .gear-icon { width: 32px; height: 32px; fill: var(--text-main); }
+
+        /* --- 常駐柔和「安心 SOS」捷徑鈕（低壓陶土色，緊急時刻 1 秒直達） --- */
+        .quick-sos-fab {
+            position: fixed;
+            bottom: max(24px, calc(16px + env(safe-area-inset-bottom)));
+            right: 20px;
+            z-index: var(--z-fab);
+            height: 52px;
+            padding: 0 18px 0 14px;
+            border-radius: 999px;
+            border: 1.8px solid rgba(169, 71, 53, 0.42);
+            background: var(--card-bg);
+            color: var(--accent-warm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(169, 71, 53, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        .quick-sos-fab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(214, 125, 104, 0.32);
+        }
+        .quick-sos-fab:active { transform: scale(0.95); }
+        body.dark-mode .quick-sos-fab {
+            background: #3E3330;
+            border-color: rgba(235, 166, 149, 0.45);
+            color: #F4C4B8;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        /* --- 功能模組按需載入過場畫面 --- */
+        .feature-loading-state {
+            flex: 1 1 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            color: var(--text-sub);
+            text-align: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+        .feature-loading-dough {
+            width: 72px;
+            height: 72px;
+            animation: petFloat 2.4s ease-in-out infinite;
+            filter: var(--pet-glow);
+        }
+        .feature-loading-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .feature-loading-retry {
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: none;
+            background: var(--primary-btn, var(--primary));
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        body.dark-mode .feature-loading-retry { color: #20251E; }
+
+
+        /* --- 麵團精靈本體 (置於首頁上方，但低於全螢幕功能視窗避免誤擋操作) --- */
+        #spirit-pet {
+            position: fixed; width: 80px; height: 80px; z-index: var(--z-pet);
+            cursor: grab; touch-action: none; display: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: opacity 0.25s ease;
+        }
+        body.safe-tour-active:not(.safe-tour-pet-target) #spirit-pet {
+            opacity: 0.16;
+            pointer-events: none;
+        }
+        #spirit-pet:active { cursor: grabbing; }
+        #spirit-pet.auto-moving { transition: top 3s ease-in-out, left 3s ease-in-out; }
+        .pet-svg-body {
+            width: 100%; height: 100%;
+            filter: var(--pet-glow); /* 支援夜間發光 */
+            animation: petFloat 4s ease-in-out infinite;
+        }
+        @keyframes petFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-6px) scale(1.03); }
+        }
+        .pet-shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .pet-speech-bubble {
+            position: absolute; top: -64px; left: 0;
+            transform: scale(0);
+            background: var(--card-bg); padding: 9px 14px; border-radius: 18px;
+            font-size: 0.86rem; color: var(--text-main); font-weight: 700;
+            white-space: normal; line-height: 1.4; max-width: 240px; width: max-content;
+            box-shadow: 0 6px 18px rgba(74, 58, 44, 0.16);
+            opacity: 0; transition: transform 0.28s var(--ease-dough, cubic-bezier(0.34, 1.38, 0.64, 1)), opacity 0.24s ease, top 0.28s ease;
+            pointer-events: none; border: 2px solid var(--primary-light); z-index: 2;
+        }
+        .pet-speech-bubble::after {
+            content: ''; position: absolute; bottom: -8px; left: var(--tail-x, 50%);
+            transform: translateX(-50%); border-width: 8px 8px 0; border-style: solid;
+            border-color: var(--card-bg) transparent transparent transparent;
+        }
+        .pet-speech-bubble.show { transform: scale(1); opacity: 1; top: -76px; }
+        /* 顏文字專用字體 (強制 Arial) */
+        .kaomoji { font-family: "Arial", sans-serif; font-weight: normal; display: inline-block; }
+
+        /* --- SVG 動畫關鍵影格 --- */
+        @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+        @keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+        @keyframes breathe { 0%, 100% { transform: scale(0.95); } 50% { transform: scale(1.05); } }
+        @keyframes floatItem { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes spinEye { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes tearDrop { 0% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+        @keyframes panicWave { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
+        @keyframes muscleFlex { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes lidOpen { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-20deg) translateY(-5px); } }
+        @keyframes conveyorMove { 0% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(40px); opacity: 0; } }
+
+        /* --- v4.0 Sanctuary Pulse Bar, Insights Hub, Privacy Lock, Calm Mode & Print Sheet --- */
+        .home-sanctuary-card {
+            width: 100%; max-width: 500px; margin: 0 0 18px 0;
+            padding: 13px 16px; border-radius: 20px;
+            background: var(--card-bg); border: 1.5px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            display: flex; flex-direction: column; gap: 9px;
+            box-sizing: border-box; position: relative; z-index: 2;
+        }
+        .sp-top-row {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; flex-wrap: wrap;
+        }
+        .sp-metrics {
+            display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .sp-dew-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 10px; border-radius: 999px;
+            background: var(--primary-light); color: var(--primary-dark);
+            font-size: 0.78rem; font-weight: 800;
+        }
+        .sp-weather-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 10px; border-radius: 999px;
+            background: var(--primary-light);
+            background: color-mix(in srgb, var(--wp-col, var(--primary)) 16%, transparent);
+            color: var(--text-main); font-size: 0.76rem; font-weight: 700;
+        }
+        .sp-memory-line {
+            font-size: 0.82rem; color: var(--text-sub); line-height: 1.55; margin: 0;
+        }
+        .sp-triage-strip {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px; padding-top: 2px;
+        }
+        .sp-triage-chip {
+            display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px;
+            min-height: 36px; min-width: 0; padding: 6px 9px; border-radius: 13px;
+            border: 1px solid var(--border-color); background: var(--bg);
+            color: var(--text-main); font-family: inherit; font-size: 0.73rem; font-weight: 700;
+            overflow: hidden;
+            text-align: left; cursor: pointer; transition: border-color 0.18s, transform 0.15s, background 0.18s;
+        }
+        .sp-triage-chip > span {
+            min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .sp-triage-chip:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+        .sp-triage-chip:active { transform: scale(0.97); }
+        .sh-letter-card {
+            background: linear-gradient(155deg, #FDF9F0 0%, #F4F8F1 100%);
+            border: 1.5px solid rgba(122,159,110,0.34); border-radius: 18px;
+            padding: 13px 15px; display: flex; flex-direction: column; gap: 8px;
+        }
+        body.dark-mode .sh-letter-card {
+            background: linear-gradient(155deg, #35322E 0%, #2E342D 100%);
+            border-color: rgba(155,197,139,0.3);
+        }
+        .sh-letter-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; flex-wrap: wrap; font-size: 0.84rem; color: var(--primary-dark);
+        }
+        .sh-letter-body {
+            font-size: 0.83rem; line-height: 1.72; color: var(--text-main); white-space: pre-line;
+        }
+        .sh-letter-sign {
+            font-size: 0.75rem; font-weight: 700; color: var(--text-sub); text-align: right;
+        }
+        .sp-actions {
+            display: flex; gap: 7px; flex-wrap: wrap;
+        }
+        .sp-act-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            min-height: 36px; padding: 6px 12px; border-radius: 999px;
+            border: 1.5px solid var(--border-color); background: var(--bg);
+            color: var(--text-main); font-family: inherit; font-size: 0.78rem; font-weight: 800;
+            cursor: pointer; transition: transform 0.16s, border-color 0.2s, background 0.2s;
+        }
+        .sp-act-pill:hover { border-color: var(--primary); color: var(--primary-dark); }
+        .sp-act-pill:active { transform: scale(0.96); }
+        .sp-act-pill.primary { background: var(--primary-light); border-color: rgba(122,159,110,0.45); color: var(--primary-dark); }
+
+
+        /* Personalized Top-2 Most-Helpful Corners Ribbon (appears once user has activity logs) */
+        .sp-personal-top {
+            display: none; align-items: center; gap: 6px; flex-wrap: wrap;
+            padding-top: 6px; border-top: 1px dashed var(--border-color);
+        }
+        .sp-personal-top.show { display: flex; }
+        .sp-pt-lbl { font-size: 0.7rem; font-weight: 800; color: var(--primary-dark); display: inline-flex; align-items: center; gap: 4px; }
+        .sp-pt-btn {
+            display: inline-flex; align-items: center; gap: 5px; min-height: 30px;
+            padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(122,159,110,0.4);
+            background: var(--primary-light); color: var(--primary-dark);
+            font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+            transition: transform 0.14s, border-color 0.18s;
+        }
+        .sp-pt-btn:hover { border-color: var(--primary); }
+        .sp-pt-btn:active { transform: scale(0.96); }
+
+        /* Narrow 320px-360px Phone Ergonomics: prevent triage chip truncation & FAB/Pet collisions */
+        @media (max-width: 360px) {
+            .sp-triage-chip { padding: 6px 8px; font-size: 0.7rem; align-items: flex-start; }
+            .sp-triage-chip > span { white-space: normal; line-height: 1.25; overflow: visible; text-overflow: clip; }
+            #spirit-pet { width: 56px; height: 56px; }
+            .settings-fab, .fav-fab { width: 46px; height: 46px; bottom: max(16px, env(safe-area-inset-bottom)); }
+            .settings-fab { left: 14px; }
+            .fav-fab { right: 14px; }
+            .toolbox-grid { gap: 11px; }
+        }
+
+        /* Spacious Desktop Sanctuary Layout (keeps warm centered rhythm without narrow 500px tunnel) */
+        @media (min-width: 900px) {
+            header,
+            .home-sanctuary-card,
+            .search-container,
+            .triage-section,
+            .toolbox-grid { max-width: 760px; }
+            .sp-triage-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .mood-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .toolbox-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        }

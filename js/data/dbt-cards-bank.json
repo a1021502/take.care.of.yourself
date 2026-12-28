@@ -1,0 +1,940 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "找出導火線",
+      "titleEn": "Chain Analysis",
+      "subtitle": "鏈鎖分析 · Chain Analysis",
+      "desc": "詳細列出導致問題行為的連串事件：脆弱因素 -> 誘發事件 -> 想法與情緒 -> 行為 -> 後果。",
+      "descEn": "Trace the step-by-step links leading to a target behavior: vulnerability factors -> prompting event -> thoughts/emotions -> behavior -> consequences.",
+      "when": "當你想看懂「剛剛到底怎麼發生的」，找出下次可以介入的環節時。",
+      "whenEn": "When you want to understand how a difficult episode unfolded and spot where new skills can break the chain.",
+      "steps": [
+        "寫下具體的誘發事件（事實而非評價）",
+        "列出事前的脆弱因素（如睡眠不足、飢餓）",
+        "逐格追蹤想法、身體感覺、情緒與行為",
+        "在其中兩個環節標記下次可替換的 DBT 技能"
+      ],
+      "stepsEn": [
+        "Describe the specific prompting event objectively.",
+        "Note prior vulnerability factors (sleep, hunger, stress).",
+        "Trace each link: thoughts, body sensations, emotions, actions.",
+        "Mark 1-2 links where a DBT skill could change the outcome next time."
+      ]
+    },
+    {
+      "id": 2,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "找出卡關點",
+      "titleEn": "Missing-Links Analysis",
+      "subtitle": "缺失鏈鎖 · Missing-Links",
+      "desc": "分析是什麼阻礙了有效行為？問自己四個問題：不知道要怎麼做？願意做嗎？想到了嗎？是什麼擋住了？",
+      "descEn": "Identify what got in the way of effective behavior using 4 checks: Did I know what to do? Was I willing? Did it cross my mind? What got in the way?",
+      "when": "當你原本打算做有效的事，卻沒有做到、想了解阻礙在哪裡時。",
+      "whenEn": "When you intended to use a skill or complete an effective action, yet it did not happen.",
+      "steps": [
+        "確認自己是否清楚當下需要的有效行為",
+        "檢查內心是否願意執行（而非卡在抗拒）",
+        "檢查當時是否剛好忘記了這個步驟",
+        "針對缺失的一環安排具體提醒或演練"
+      ],
+      "stepsEn": [
+        "Check whether you knew what effective action was needed.",
+        "Ask whether you were willing to do it at that moment.",
+        "Check if you simply forgot in the heat of the moment.",
+        "Problem-solve the exact missing link for next time."
+      ]
+    },
+    {
+      "id": 3,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "明智之心",
+      "titleEn": "Wise Mind",
+      "subtitle": "理性與情緒的交集 · Wise Mind",
+      "desc": "在純粹冷靜的「理性心」與熾熱衝動的「情緒心」重疊處，整合事實與內在直覺的智慧狀態。",
+      "descEn": "The overlap between Reason Mind (facts & logic) and Emotion Mind (feelings & urges)—integrating objective truth with intuitive inner wisdom.",
+      "when": "當你覺得腦袋太冷冰冰或情緒快要淹沒理智，需要做穩妥決定時。",
+      "whenEn": "Whenever you feel pulled solely by cold logic or overwhelming emotion and need a grounded compass.",
+      "steps": [
+        "吸氣時在心裡默念「明智（Wise）」",
+        "吐氣時在心裡默念「之心（Mind）」",
+        "把注意力輕放至腹部中心感受沉穩",
+        "靜靜問自己：「明智之心現在會怎麼建議？」"
+      ],
+      "stepsEn": [
+        "Breathe in silently saying \"Wise\" to yourself.",
+        "Breathe out silently saying \"Mind.\"",
+        "Rest your attention gently at your center.",
+        "Ask quietly: \"What does my Wise Mind know right now?\""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "觀察",
+      "titleEn": "Observe",
+      "subtitle": "「做什麼」技能 · Observe",
+      "desc": "只用感官去體驗當下，像不沾鍋或看著雲飄過一樣，讓念頭與感受來去而不抓取或推開。",
+      "descEn": "Notice experiences through your senses without putting words on them—like a Teflon mind letting thoughts and feelings slide through.",
+      "when": "當思緒太吵、想先回到當下的身體感官體驗時。",
+      "whenEn": "When your thoughts are racing and you want to return to raw, present-moment sensory awareness.",
+      "steps": [
+        "注意到雙腳踩在地面或身體靠在椅背的感覺",
+        "留心一個聲音、光影或呼吸進出鼻腔的溫度",
+        "當念頭跑進來，只注意到它出現，不急著追問",
+        "溫柔地把注意力帶回感官本身"
+      ],
+      "stepsEn": [
+        "Notice physical contact—your feet on the floor or hands resting.",
+        "Observe a sound, breath sensation, or light without labeling.",
+        "When a thought enters, notice it without grabbing or pushing away.",
+        "Gently return attention to direct sensation."
+      ]
+    },
+    {
+      "id": 5,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "描述",
+      "titleEn": "Describe",
+      "subtitle": "「做什麼」技能 · Describe",
+      "desc": "為觀察到的事實貼上文字標籤。把「我很爛」改成「我注意到腦中出現『我不夠好』的想法，胸口緊緊的」。",
+      "descEn": "Put words on what you observe. Shift from \"I am awful\" to \"I notice a thought that I am not enough, and tightness in my chest.\"",
+      "when": "當你把情緒或評價誤當成客觀事實時。",
+      "whenEn": "When feelings or harsh labels blur together with objective reality.",
+      "steps": [
+        "只描述「錄影機拍得到」或身體真實感受到的現象",
+        "把想法加上「我有一個想法是…」",
+        "把情緒命名為「我現在感到焦慮／難過」",
+        "剔除未經證實的猜測與解讀"
+      ],
+      "stepsEn": [
+        "Stick to facts a camera could record or direct body sensations.",
+        "Label thoughts as \"I am having the thought that...\"",
+        "Name feelings directly: \"I feel anxious / sad right now.\"",
+        "Separate observable facts from assumptions."
+      ]
+    },
+    {
+      "id": 6,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "參與",
+      "titleEn": "Participate",
+      "subtitle": "「做什麼」技能 · Participate",
+      "desc": "完全投入當下的活動，放下過度緊繃的自我評分，與正在做的事情自然合一。",
+      "descEn": "Throw yourself completely into the current activity—letting go of rigid self-consciousness and becoming one with the moment.",
+      "when": "當你總在旁觀批判自己、難以真正投入生活時。",
+      "whenEn": "When self-monitoring keeps you disconnected from what you are doing.",
+      "steps": [
+        "選一件眼前正在做的小事（喝茶、走路、聽歌）",
+        "把全部注意力放進動作的節奏裡",
+        "覺察到「我做得好不好」的雜音時輕輕放下",
+        "練習自然跟著當下流動"
+      ],
+      "stepsEn": [
+        "Choose one present activity (walking, sipping tea, listening).",
+        "Step fully into the rhythm of the moment.",
+        "Release self-grading chatter when it pops up.",
+        "Practice moving naturally with what is in front of you."
+      ]
+    },
+    {
+      "id": 7,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "不批判",
+      "titleEn": "Non-judgmentally",
+      "subtitle": "「如何做」技能 · Non-judgmental",
+      "desc": "看見事實本身，不貼上「好／壞、應該／不應該」的標籤。改用「這讓我不舒服」取代「這糟透了」。",
+      "descEn": "See without evaluating as \"good\" or \"bad.\" Replace \"This is terrible\" with factual observations and consequences.",
+      "when": "當內在批判或對他人的指責讓情緒雪球越滾越大時。",
+      "whenEn": "When harsh judgments toward yourself, others, or the situation fuel secondary pain.",
+      "steps": [
+        "察覺自己剛剛說了「太糟了／不該這樣」等評判詞",
+        "深呼吸，改用客觀事實重述一次",
+        "承認這件事帶來的後果與你的真實感受",
+        "記住：不批判自己「又在批判了」"
+      ],
+      "stepsEn": [
+        "Catch judgmental words (\"awful\", \"stupid\", \"should\").",
+        "Restate the situation using neutral, factual language.",
+        "Acknowledge your emotional response and actual consequences.",
+        "Avoid judging yourself for having judgments."
+      ]
+    },
+    {
+      "id": 8,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "專注當下",
+      "titleEn": "One-mindfully",
+      "subtitle": "「如何做」技能 · One-mindfully",
+      "desc": "一次只做一件事。走路時只走路，喝水時只喝水，把分散的注意力溫柔拉回眼前這一刻。",
+      "descEn": "Do one thing at a time with full awareness. When walking, just walk; when drinking water, just drink water.",
+      "when": "當大腦同時開太多分頁、焦慮過去或擔憂未來而分心時。",
+      "whenEn": "When multitasking, ruminating on the past, or worrying about the future drains your calm.",
+      "steps": [
+        "暫時關掉或放下與眼前無關的一個干擾源",
+        "確認這 3 分鐘你唯一要做的一件事",
+        "發現思緒飄走時，不責備，只輕輕拉回來",
+        "一次只跨出眼前這一步"
+      ],
+      "stepsEn": [
+        "Pause one distraction competing for your attention.",
+        "Name the single task for the next few minutes.",
+        "When your mind wanders, gently bring it back without scolding.",
+        "Let go of the next ten steps for now."
+      ]
+    },
+    {
+      "id": 9,
+      "type": "mindfulness",
+      "widget": null,
+      "title": "有效率",
+      "titleEn": "Effectively",
+      "subtitle": "「如何做」技能 · Effectively",
+      "desc": "專注做「對你真正目標有幫助」的事，而不是執著於爭辯「誰對誰錯」或「公不公平」。",
+      "descEn": "Focus on what actually works to reach your goals, letting go of needing to prove who is \"right\" or whether it is \"fair.\"",
+      "when": "當你發現自己越爭越氣，反而離原本想要的結果越來越遠時。",
+      "whenEn": "When fighting to be \"right\" is pulling you further away from what truly matters to you.",
+      "steps": [
+        "先釐清：我在這個情境裡真正想達成的目標是什麼？",
+        "觀察目前處境的真實規則與限制",
+        "放下「一定要贏」或「不公平」的意氣",
+        "選擇當下最能推進目標的務實行動"
+      ],
+      "stepsEn": [
+        "Clarify your true goal in this specific situation.",
+        "Play by the actual rules of the situation as it is.",
+        "Let go of willfulness, revenge, or proving a point.",
+        "Do what works rather than what merely feels justified."
+      ]
+    },
+    {
+      "id": 10,
+      "type": "interpersonal",
+      "widget": "dearman",
+      "title": "DEAR",
+      "titleEn": "DEAR (What to Say)",
+      "subtitle": "目標效能劇本 · DEAR",
+      "desc": "Describe（客觀描述事實）、Express（用「我」表達感受）、Assert（清楚提出請求或說不）、Reinforce（說明配合的正面好處）。",
+      "descEn": "Describe the facts, Express your feelings with \"I\" statements, Assert your request or \"no\" clearly, and Reinforce the positive outcome.",
+      "when": "當你需要清楚開口請求協助、設定界線或拒絕他人時。",
+      "whenEn": "When you need to ask for something important or say \"no\" clearly and respectfully.",
+      "steps": [
+        "D 描述：只講客觀事實，不指責動機",
+        "E 表達：說出你的感受與想法（我感到…）",
+        "A 主張：具體說出你要什麼或你拒絕什麼",
+        "R 增強：先讓對方知道答應這件事的好處"
+      ],
+      "stepsEn": [
+        "Describe the current situation factually without blame.",
+        "Express your feelings and opinions clearly (\"I feel...\").",
+        "Assert directly by asking clearly or saying no.",
+        "Reinforce by explaining the positive effect of saying yes."
+      ]
+    },
+    {
+      "id": 11,
+      "type": "interpersonal",
+      "widget": "dearman",
+      "title": "MAN",
+      "titleEn": "MAN (How to Hold Ground)",
+      "subtitle": "溝通姿態 · MAN",
+      "desc": "Mindful（專注目標像跳針唱片不被帶偏）、Appear confident（展現平穩自信姿態）、Negotiate（願意在底線內互相協商）。",
+      "descEn": "Stay Mindful of your goal (broken record, ignore attacks), Appear confident in tone and posture, and Negotiate flexibly within your limits.",
+      "when": "當溝通過程對方轉移焦點、試圖施壓或陷入僵局時。",
+      "whenEn": "When the other person gets defensive, changes the subject, or pushes back on your boundary.",
+      "steps": [
+        "M 專注：溫和重複你的核心立場，不被攻擊拉走",
+        "A 自信：語調平穩、眼神自然、不畏縮也不咆哮",
+        "N 協商：問對方「那你覺得什麼替代方案可行？」",
+        "守住底線同時保留彈性空間"
+      ],
+      "stepsEn": [
+        "Mindful: gently repeat your request like a calm broken record.",
+        "Appear confident: steady voice, open posture, calm eye contact.",
+        "Negotiate: ask \"What solution works for both of us?\"",
+        "Stay anchored to your core goal without escalating."
+      ]
+    },
+    {
+      "id": 12,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "GIVE-G 溫和",
+      "titleEn": "GIVE - Gentle",
+      "subtitle": "維繫關係 · Gentle",
+      "desc": "說話保持溫和尊重：不人身攻擊、不威脅恐嚇、不翻舊帳評判、不冷嘲熱諷。",
+      "descEn": "Be courteous and respectful: no attacks, no threats, no harsh judging, and no sneering or eye-rolling.",
+      "when": "當你重視這段關係，希望溝通後彼此依然願意靠近時。",
+      "whenEn": "When maintaining trust and warmth in the relationship matters to you.",
+      "steps": [
+        "開口前先放慢語速與放鬆肩膀",
+        "把「你總是…」換成具體單一事件",
+        "避免威脅（「你不答應我就…」）",
+        "即使不同意，仍保持基本禮貌與尊重"
+      ],
+      "stepsEn": [
+        "Slow your tone and unclench your jaw before speaking.",
+        "Drop attacks, threats, and sarcastic remarks.",
+        "Avoid sweeping \"you always / never\" labels.",
+        "Express disagreement respectfully even when holding a firm line."
+      ]
+    },
+    {
+      "id": 13,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "GIVE-I 興趣",
+      "titleEn": "GIVE - Interested",
+      "subtitle": "維繫關係 · Interested",
+      "desc": "真心傾聽對方觀點：放下手機、保持眼神接觸、不急著打斷或反駁，讓對方感到被聽見。",
+      "descEn": "Listen and appear genuinely interested in the other person: face them, maintain natural eye contact, and avoid interrupting.",
+      "when": "當對方正在分享情緒或想法、對話容易變成各說各話時。",
+      "whenEn": "When the other person is explaining their side and you want them to feel genuinely heard.",
+      "steps": [
+        "暫時放下手機與手邊事務，面向對方",
+        "讓對方把一句話完整說完再回應",
+        "點頭或簡短複述你聽到的重點",
+        "尊重對方有權利擁有不同想法"
+      ],
+      "stepsEn": [
+        "Set down distractions and face the speaker.",
+        "Let them finish without cutting in or talking over them.",
+        "Offer brief attentive cues (nodding, reflecting back key points).",
+        "Stay curious about their perspective even if you disagree."
+      ]
+    },
+    {
+      "id": 14,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "GIVE-V 認可",
+      "titleEn": "GIVE - Validate",
+      "subtitle": "維繫關係 · Validate",
+      "desc": "用話語或神情認可對方的感受與處境「在他的脈絡裡是有道理的」（認可感受不等於同意所有行為）。",
+      "descEn": "Acknowledge that the other person's feelings, wishes, or difficulty make sense from their perspective (validating feelings does not mean agreeing with everything).",
+      "when": "當對方情緒激動、防備心重，覺得沒人懂他時。",
+      "whenEn": "When tension is high and the other person feels defensive or misunderstood.",
+      "steps": [
+        "試著辨識對方此刻的核心感受（累、擔心、委屈）",
+        "真誠說出：「我看得出這件事讓你很有壓力…」",
+        "不急著在認可後面立刻加上「但是…」",
+        "感受被理解後，雙方更能理性討論方案"
+      ],
+      "stepsEn": [
+        "Spot the core feeling underneath their words.",
+        "Say sincerely: \"I can see why this feels stressful/hard for you.\"",
+        "Avoid immediately erasing the validation with a \"but...\"",
+        "Keep validation authentic—only validate what truly makes sense."
+      ]
+    },
+    {
+      "id": 15,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "GIVE-E 輕鬆",
+      "titleEn": "GIVE - Easy Manner",
+      "subtitle": "維繫關係 · Easy Manner",
+      "desc": "保持輕鬆不僵硬的態度：適度微笑、放鬆嘴角、運用溫和幽默，讓對話保有呼吸空間。",
+      "descEn": "Use a little gentle humor, soften your facial expression, and keep a light, non-rigid attitude so the conversation can breathe.",
+      "when": "當話題氣氛過於緊繃沉重、雙方像在法庭對峙時。",
+      "whenEn": "When a conversation feels overly tense or combative and needs gentle softening.",
+      "steps": [
+        "先幫自己做一次輕輕的吐氣，放下緊鎖的眉頭",
+        "帶著善意的微笑開啟對話",
+        "用溫和輕鬆的語氣取代強硬命令",
+        "記住：親切與堅定可以同時存在"
+      ],
+      "stepsEn": [
+        "Unclench your brow and soften your shoulders.",
+        "Use a warm, approachable tone rather than hard demands.",
+        "Allow light, kind-hearted humor when appropriate.",
+        "Remember: you can be both warm and clear at the same time."
+      ]
+    },
+    {
+      "id": 39,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "FAST-F 保持公平",
+      "titleEn": "FAST - Fair",
+      "subtitle": "自我尊重 · Fair",
+      "desc": "對自己與對方都要公平：承認雙方的感受、需求與立場都同樣重要，不委屈自己迎合，也不苛責對方。",
+      "descEn": "Be fair to both yourself and the other person: validate your own feelings and wishes as equally important as theirs.",
+      "when": "當你發現自己要不是過度退讓委屈自己，就是氣到完全聽不進對方立場時。",
+      "whenEn": "When you catch yourself either sacrificing all your own needs or dismissing the other person completely.",
+      "steps": [
+        "先問自己：「在這件事裡，什麼對我是公平的？」",
+        "再問自己：「從對方的角度看，什麼對他也是公平的？」",
+        "避免極端自責，也避免把全部責任推給對方",
+        "尋找能同時兼顧雙方尊嚴的中道方案"
+      ],
+      "stepsEn": [
+        "Ask first: \"What would be fair to me in this situation?\"",
+        "Then ask: \"What would also be fair to the other person?\"",
+        "Avoid extremes—neither self-blaming nor solely blaming them.",
+        "Look for a middle-path compromise that respects both sides."
+      ]
+    },
+    {
+      "id": 16,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "FAST-A 不過度道歉",
+      "titleEn": "FAST - No Apologies",
+      "subtitle": "自我尊重 · No Apologies",
+      "desc": "沒做錯事就不必過度道歉：不為自己提出合理需求、擁有感受或說「不」而感到愧疚抱歉。",
+      "descEn": "Do not over-apologize: no apologizing for being alive, making a reasonable request, having an opinion, or respectfully disagreeing.",
+      "when": "當你總習慣先說「對不起麻煩你了」，事後卻覺得委屈渺小時。",
+      "whenEn": "When automatic apologizing makes you shrink or feel guilty for having normal needs.",
+      "steps": [
+        "察覺自己是不是又習慣性說出「不好意思／對不起」",
+        "確認自己是否真的傷害或違背了他人權益",
+        "把「對不起麻煩你」換成「謝謝你願意幫忙」",
+        "抬起頭、直視對方，尊重自己的基本權利"
+      ],
+      "stepsEn": [
+        "Notice reflexive \"sorry\" phrases before simple requests.",
+        "Ask: \"Did I actually do something wrong here?\"",
+        "Swap \"Sorry to bother you\" for \"Thank you for your time.\"",
+        "Keep your posture upright—you deserve space too."
+      ]
+    },
+    {
+      "id": 17,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "FAST-S 堅守價值觀",
+      "titleEn": "FAST - Stick to Values",
+      "subtitle": "自我尊重 · Stick to Values",
+      "desc": "不為了討好別人、換取喜歡或避免衝突，而出賣自己的核心原則與內心底線。",
+      "descEn": "Stick to your own moral and personal values—do not sell out your integrity just to be liked or avoid short-term friction.",
+      "when": "當你覺得「如果答應了，事後一定會很不喜歡這樣的自己」時。",
+      "whenEn": "When saying yes to please someone would leave you feeling resentful or untrue to yourself.",
+      "steps": [
+        "問自己：「這件事符合我真正在乎的原則嗎？」",
+        "辨認這是不是出於討好或害怕被討厭",
+        "溫和而清楚地說出你的界線",
+        "肯定自己守住了自我尊重"
+      ],
+      "stepsEn": [
+        "Ask: \"Does this align with what I truly value?\"",
+        "Notice if fear of disapproval is pushing you to cave.",
+        "State your boundary calmly without attacking.",
+        "Honor the self-respect you gain by staying true to yourself."
+      ]
+    },
+    {
+      "id": 18,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "FAST-T 保持誠實",
+      "titleEn": "FAST - Truthful",
+      "subtitle": "自我尊重 · Truthful",
+      "desc": "保持真誠坦白：不撒謊、不誇大裝病裝無助、也不為了逃避尷尬而編造藉口。",
+      "descEn": "Be honest—do not lie, act helpless when you are not, exaggerate, or invent excuses just to escape awkwardness.",
+      "when": "當你想找藉口推託，卻發現謊言只會讓自己更焦慮不安時。",
+      "whenEn": "When making up an excuse seems easier in the moment, yet erodes your self-trust.",
+      "steps": [
+        "說出簡單真誠的理由（不必交代所有隱私細節）",
+        "例如：「我這週能量不夠，沒辦法答應這個邀請」",
+        "不誇大也不刻意貶低自己來博取同情",
+        "享受誠實帶來的內心踏實感"
+      ],
+      "stepsEn": [
+        "Give a simple, honest answer without needing to over-explain.",
+        "Example: \"I do not have the bandwidth for that this week.\"",
+        "Avoid exaggerating helplessness or fabricating excuses.",
+        "Notice the quiet relief of being straightforward."
+      ]
+    },
+    {
+      "id": 19,
+      "type": "interpersonal",
+      "widget": null,
+      "title": "辯證與中道",
+      "titleEn": "Dialectics / Middle Path",
+      "subtitle": "人際辯證 · Walking the Middle Path",
+      "desc": "練習把「但是」換成「同時（AND）」：看似對立的兩件事可以同時為真——我現在已經很努力了，「同時」我還可以繼續學習成長。",
+      "descEn": "Replace rigid \"either/or\" thinking with \"AND\": two seemingly opposite things can both be true—I am doing the best I can, AND I can also learn new ways to cope.",
+      "when": "當你陷入非黑即白、極端對立或互相指責的死胡同時。",
+      "whenEn": "When all-or-nothing thinking or polarized arguments lock everyone in place.",
+      "steps": [
+        "找出卡住你的兩個極端立場（全好 vs. 全壞）",
+        "試著在兩句話中間放入「同時（AND）」",
+        "尋找雙方觀點裡各自合理的那一小部分",
+        "接納改變是持續發生的，不必非黑即白"
+      ],
+      "stepsEn": [
+        "Spot the two rigid extremes pulling at you.",
+        "Link both truths using \"AND\" instead of \"BUT.\"",
+        "Ask what grain of truth lives on the other side.",
+        "Remember: acceptance and change belong together."
+      ]
+    },
+    {
+      "id": 20,
+      "type": "emotion",
+      "widget": "facts",
+      "title": "檢查事實",
+      "titleEn": "Check the Facts",
+      "subtitle": "情緒調節 · Check the Facts",
+      "desc": "許多強烈情緒來自腦中的猜測而非客觀事實。逐一檢視：這個情緒和它的強度，是否真的符合眼前的客觀證據？",
+      "descEn": "Many painful emotions stem from assumptions rather than facts. Check whether your emotion and its intensity actually fit the objective facts.",
+      "when": "當你感到極度焦慮、羞愧、生氣或災難化想像停不下來時。",
+      "whenEn": "When anxiety, anger, or shame spikes and you suspect your thoughts might be catastrophizing.",
+      "steps": [
+        "寫下我想改變的情緒與誘發事件（限客觀事實）",
+        "列出我對這件事的解讀與假設",
+        "問自己：有沒有其他更中性合理的解釋？",
+        "評估最壞情況真的發生時，我能怎麼應對"
+      ],
+      "stepsEn": [
+        "Name the emotion and describe the prompting event factually.",
+        "List the interpretations and assumptions running in your mind.",
+        "Ask: \"What are other reasonable explanations?\"",
+        "Check whether the emotion and its intensity fit the actual facts."
+      ]
+    },
+    {
+      "id": 21,
+      "type": "emotion",
+      "widget": null,
+      "title": "相反動作",
+      "titleEn": "Opposite Action",
+      "subtitle": "情緒調節 · Opposite Action",
+      "desc": "當情緒「不符合事實」或「照衝動做沒幫助」時，全身心地做出與情緒衝動完全相反的行為（如想躲起來時輕輕靠近、想攻擊時溫和退開）。",
+      "descEn": "When an emotion does not fit the facts or acting on it is ineffective, act completely opposite to the emotional urge—all the way with posture, tone, and action.",
+      "when": "當你已經「檢查事實」，發現情緒衝動只會讓處境更糟時。",
+      "whenEn": "After checking the facts, when following the emotional urge would prolong pain or harm your goals.",
+      "steps": [
+        "辨識這股情緒給你的行動衝動（逃避／退縮／攻擊）",
+        "確認照衝動做是否真的有效",
+        "決定完全相反的動作（如：害怕但安全 -> 溫柔接近；難過退縮 -> 主動活動）",
+        "連同表情、呼吸、語氣一起「全程做到位」"
+      ],
+      "stepsEn": [
+        "Identify the emotion and its specific action urge.",
+        "Confirm the urge does not fit the facts or is ineffective.",
+        "Choose the exact opposite action (approach safe fears, gently activate in sadness, step back softly in anger).",
+        "Do it all the way—body posture, face, breath, and voice."
+      ]
+    },
+    {
+      "id": 22,
+      "type": "emotion",
+      "widget": null,
+      "title": "解決問題",
+      "titleEn": "Problem Solving",
+      "subtitle": "情緒調節 · Problem Solving",
+      "desc": "當情緒確實符合客觀事實、問題真實存在時，逐步處理外在情境：定義問題 -> 設定目標 -> 腦力激盪方案 -> 選一個執行並評估。",
+      "descEn": "When the emotion DOES fit the facts and the situation itself is the problem: define the problem, pick a goal, brainstorm solutions, choose one, act, and evaluate.",
+      "when": "當「檢查事實」後發現現實真的遇到困難需要實際處理時。",
+      "whenEn": "When checking the facts shows the problem is real and actionable.",
+      "steps": [
+        "用一句話客觀定義眼前要解決的問題",
+        "設定一個簡單、可達成的具體目標",
+        "不加評斷地列出至少 3 個可行點子",
+        "挑選最可行的一個立刻執行第一步，再檢視結果"
+      ],
+      "stepsEn": [
+        "Describe the problem objectively in one sentence.",
+        "Identify a clear, realistic goal.",
+        "Brainstorm multiple options without judging them yet.",
+        "Pick one workable option, put it into action, and review results."
+      ]
+    },
+    {
+      "id": 23,
+      "type": "emotion",
+      "widget": null,
+      "title": "累積正向經驗",
+      "titleEn": "Accumulate Positive Emotions",
+      "subtitle": "ABC 技能 · Positive Experiences",
+      "desc": "短期：每天刻意安排一件微小愉快的事並專心體會；長期：朝著符合個人價值觀的人生目標一步步累積。",
+      "descEn": "Short-term: build pleasant small events into each day and stay mindful during them. Long-term: take steady steps aligned with your life values.",
+      "when": "當生活只剩下待辦與壓力，覺得情緒蓄水池快乾涸時。",
+      "whenEn": "When daily stress leaves your emotional battery drained and you want to rebuild resilience.",
+      "steps": [
+        "今天挑一件 5-15 分鐘就能做到的愉快小事",
+        "做這件事時「專注當下」，不被「待會還有事」掃興",
+        "思考一個你在乎的長期價值（如健康、友誼、創作）",
+        "為這個價值排進本週一個極小的行動"
+      ],
+      "stepsEn": [
+        "Do one pleasant small activity today.",
+        "Be fully mindful during the pleasant moment instead of worrying it will end.",
+        "Identify one personal long-term value that matters to you.",
+        "Take one small concrete step toward that value this week."
+      ]
+    },
+    {
+      "id": 24,
+      "type": "emotion",
+      "widget": null,
+      "title": "建立掌控感",
+      "titleEn": "Build Mastery",
+      "subtitle": "ABC 技能 · Build Mastery",
+      "desc": "每天做一件「有一點點挑戰、但你確實做得到」的事，讓大腦重新累積「我有能力做到」的勝任感。",
+      "descEn": "Do at least one thing each day that feels slightly challenging yet achievable, steadily building competence and self-efficacy.",
+      "when": "當你感到無力、自信低落或覺得一切失控時。",
+      "whenEn": "When helplessness sets in and you want to rebuild a grounded sense of capability.",
+      "steps": [
+        "選一件不會太簡單、也不會難到讓你崩潰的小挑戰",
+        "拆解成今天能順利完成的份量",
+        "完成後停下來真實肯定自己的努力",
+        "隨著熟練度再慢慢提高一點點難度"
+      ],
+      "stepsEn": [
+        "Plan one task that is mildly challenging yet realistic today.",
+        "Break it down so success is genuinely within reach.",
+        "Complete it and pause to acknowledge your competence.",
+        "Gradually raise the bar over time rather than all at once."
+      ]
+    },
+    {
+      "id": 25,
+      "type": "emotion",
+      "widget": null,
+      "title": "預先應對",
+      "titleEn": "Cope Ahead",
+      "subtitle": "ABC 技能 · Cope Ahead",
+      "desc": "在壓力情境發生前，先寫好要用的 DBT 技能並在腦中鮮明演練自己「冷靜有效處理」的畫面，最後做放鬆練習。",
+      "descEn": "Before an upcoming stressful event, choose your DBT skills in advance, vividly rehearse coping effectively in your mind, and practice relaxation afterward.",
+      "when": "當你明知道近期有一場重要談話、考試或壓力場合即將到來時。",
+      "whenEn": "Ahead of an upcoming conversation, deadline, or situation likely to trigger intense emotion.",
+      "steps": [
+        "客觀描述即將面對的壓力場景",
+        "決定到時候要派上場的 DBT 技能（如 DEAR MAN、深呼吸）",
+        "閉眼在腦海預演自己穩住陣腳、有效回應的過程",
+        "演練最棘手的突發狀況後，深呼吸放鬆身體"
+      ],
+      "stepsEn": [
+        "Describe the upcoming difficult situation factually.",
+        "Decide which specific DBT skills you will use there.",
+        "Imagine yourself in the scene coping calmly and skillfully.",
+        "Rehearse handling the hardest snag, then practice relaxation."
+      ]
+    },
+    {
+      "id": 26,
+      "type": "emotion",
+      "widget": null,
+      "title": "PLEASE 照顧身體",
+      "titleEn": "PLEASE Skills",
+      "subtitle": "降低情緒脆弱度 · PLEASE",
+      "desc": "身體失衡會讓情緒防線變薄：治療身體不適（PL）、均衡飲食（E）、避免影響情緒的物質（A）、穩定睡眠（S）、規律運動（E）。",
+      "descEn": "Reduce emotional vulnerability by caring for your body: treat PhysicaL illness, balance Eating, avoid mood-Altering substances, balance Sleep, get Exercise.",
+      "when": "當你發現自己最近特別容易崩潰、想先檢查生理基礎有沒有亮紅燈時。",
+      "whenEn": "When emotions feel unusually raw or fragile and you want to check your physical foundation.",
+      "steps": [
+        "PL：按時照護身體不適與醫囑",
+        "E：規律吃點有營養的食物，別讓自己餓過頭或暴食",
+        "A：留意咖啡因、酒精等影響情緒穩定的物質",
+        "S & E：今晚幫自己留足睡眠，並做 10-20 分鐘溫和活動"
+      ],
+      "stepsEn": [
+        "PL: Tend to physical illness and take prescribed care.",
+        "E: Eat balanced meals—avoid extremes of hunger or overeating.",
+        "A: Stay mindful of substances that destabilize mood.",
+        "S & E: Protect steady sleep and move your body gently today."
+      ]
+    },
+    {
+      "id": 27,
+      "type": "emotion",
+      "widget": null,
+      "title": "情緒衝浪",
+      "titleEn": "Mindfulness of Current Emotions",
+      "subtitle": "體驗當前情緒 · Emotion Wave",
+      "desc": "把情緒想像成一道海浪：不壓抑、不推開，也不被它捲走；只是觀察它在身體裡的起伏、攀升與自然退去。",
+      "descEn": "Experience your emotion like a wave—coming and going without blocking it, amplifying it, or acting on its urge.",
+      "when": "當強烈情緒已經湧上來、越想壓下去反而越難受時。",
+      "whenEn": "When an intense feeling is already here and fighting it only creates extra suffering.",
+      "steps": [
+        "退一步觀察這股情緒，給它一個名字",
+        "留意它此刻停留在身體的哪個部位（胸口、喉嚨、胃）",
+        "記得「你不是你的情緒」，它像海浪終會退去",
+        "不急著照情緒的衝動行事，靜靜陪它起伏"
+      ],
+      "stepsEn": [
+        "Step back and observe the emotion as a passing wave.",
+        "Notice where you feel it physically in your body.",
+        "Remember: you are not your emotion, and you do not have to act on it.",
+        "Breathe with the sensation as it rises, crests, and subsides."
+      ]
+    },
+    {
+      "id": 28,
+      "type": "distress",
+      "widget": "stop",
+      "title": "STOP 停看聽",
+      "titleEn": "STOP Skill",
+      "subtitle": "危機生存 · STOP",
+      "desc": "在快要衝動行事的那一秒按下暫停：Stop（靜止不動）、Take a step back（後退一步深呼吸）、Observe（觀察內外）、Proceed mindfully（帶著明智之心前進）。",
+      "descEn": "Interrupt impulsive reactions in the moment: Stop (freeze), Take a step back (breathe), Observe (inside & outside), Proceed mindfully.",
+      "when": "情緒衝到頂點、手快要打下後悔的訊息或做出衝動決定時。",
+      "whenEn": "The split second an impulse hits and acting right now could make things worse.",
+      "steps": [
+        "S 停下：身體靜止一秒，不立刻反應",
+        "T 後退：物理或心理退一步，深吸吐一口氣",
+        "O 觀察：現在發生了什麼？我的情緒和想法是什麼？",
+        "P 明智前進：問明智之心，怎麼做才不會讓事情變糟？"
+      ],
+      "stepsEn": [
+        "Stop: freeze for a moment; do not move a muscle.",
+        "Take a step back: pause, step away, take a slow breath.",
+        "Observe: notice facts, thoughts, feelings, and what others are doing.",
+        "Proceed mindfully: consult Wise Mind before taking the next step."
+      ]
+    },
+    {
+      "id": 29,
+      "type": "distress",
+      "widget": "proscons",
+      "title": "利弊分析",
+      "titleEn": "Pros and Cons",
+      "subtitle": "危機生存 · Pros & Cons",
+      "desc": "完整寫下四個象限：「順從衝動行為」的利與弊，以及「忍住並運用技能度過」的利與弊，比較短期與長期後果。",
+      "descEn": "Weigh all four quadrants: the pros and cons of acting on your crisis urge AND the pros and cons of resisting the urge, considering short- and long-term impact.",
+      "when": "當衝動看起來很誘人、覺得「不管了先做再說」時。",
+      "whenEn": "When a short-term urge feels tempting and you want to see the full picture before acting.",
+      "steps": [
+        "寫下「照衝動做」短期帶來的好處與後續代價",
+        "寫下「忍住並改用技能」短期辛苦與長期收穫",
+        "特別比較「明天早上醒來時」的兩種感受",
+        "把這張四象限卡留在手邊提醒自己"
+      ],
+      "stepsEn": [
+        "List short-term pros and long-term cons of acting on the urge.",
+        "List the pros and cons of resisting and using skills instead.",
+        "Compare how tomorrow-you will feel under each choice.",
+        "Keep the strongest reason to stay steady visible."
+      ]
+    },
+    {
+      "id": 30,
+      "type": "distress",
+      "widget": "tipp",
+      "title": "TIPP-T 改變體溫",
+      "titleEn": "TIPP - Temperature",
+      "subtitle": "危機生存 · Temperature",
+      "desc": "用冷水潑臉、或用冰涼毛巾敷在眼睛與雙頰約 30 秒並微彎腰，溫和啟動哺乳動物「潛水反射」，快速放慢心跳。（有心血管或低心率顧慮者請改用微涼水或諮詢醫師）",
+      "descEn": "Splash cold water on your face or hold a cool pack across your eyes and cheeks for ~30 seconds while leaning forward to trigger the mammalian dive reflex and slow heart rate. (Consult a doctor if you have heart/medical conditions.)",
+      "when": "情緒高度飆升（SUDS 7-10）、心跳急促到完全聽不進道理時。",
+      "whenEn": "During peak emotional arousal (7-10/10) when your body is flooded and thinking feels impossible.",
+      "steps": [
+        "準備一盆冷水或冷敷毛巾（避免過冰凍傷）",
+        "身體微前傾，將冷敷輕貼眼周與臉頰約 30 秒",
+        "配合緩慢拉長吐氣（如吸 4 秒、吐 6 秒）",
+        "感受心跳與生理緊繃逐漸降溫"
+      ],
+      "stepsEn": [
+        "Use cool water or a chilled cloth over your eyes and upper cheeks.",
+        "Lean slightly forward and hold gently for about 30 seconds.",
+        "Pair with slow paced breathing (exhale longer than inhale).",
+        "Notice your heart rate and body chemistry begin to settle."
+      ]
+    },
+    {
+      "id": 31,
+      "type": "distress",
+      "widget": "tipp",
+      "title": "TIPP-I & P 運動與節奏呼吸",
+      "titleEn": "TIPP - Intense Exercise & Paced Breathing",
+      "subtitle": "危機生存 · Exercise & Breathing",
+      "desc": "透過短暫有氧活動消耗過剩的戰逃能量，並配合「吐氣比吸氣長」的節奏呼吸與漸進肌肉放鬆，幫助自律神經回穩。",
+      "descEn": "Burn off surging fight-or-flight adrenaline with brief aerobic movement, then settle your nervous system with paced breathing (exhale slower than inhale) and paired muscle relaxation.",
+      "when": "身體充滿煩躁、坐立難安、憤怒或高度緊繃的能量時。",
+      "whenEn": "When intense agitation, panic, or anger floods your body with restless physical energy.",
+      "steps": [
+        "做 1-5 分鐘符合體能的快走、原地開合或伸展",
+        "接著放慢呼吸：吸氣 4 秒、緩慢吐氣 6-8 秒",
+        "吐氣時同時鬆開緊繃的肩膀與下巴（配對放鬆）",
+        "持續幾個循環直到身體不再那麼緊繃"
+      ],
+      "stepsEn": [
+        "Do a brief burst of safe physical movement (brisk walk, jumping jacks, stairs).",
+        "Transition into paced breathing: inhale 4s, exhale 6-8s.",
+        "Pair each exhale with consciously releasing tension in shoulders and jaw.",
+        "Repeat for 30-60 seconds until arousal drops."
+      ]
+    },
+    {
+      "id": 32,
+      "type": "distress",
+      "widget": null,
+      "title": "ACCEPTS 轉移注意",
+      "titleEn": "Distract with Wise Mind ACCEPTS",
+      "subtitle": "危機生存 · ACCEPTS",
+      "desc": "在無法立刻解決問題時暫時給心靈喘息：活動（A）、貢獻助人（C）、比較視野（C）、激發相反情緒（E）、暫時推開（P）、想別的事（T）、溫和強烈感官（S）。",
+      "descEn": "Temporarily step back from overwhelming pain: Activities, Contributing, Comparisons, opposite Emotions, Pushing away, other Thoughts, intense Sensations.",
+      "when": "痛苦高漲且此刻無法立即改變現況，需要先安全撐過浪頭時。",
+      "whenEn": "When distress is high, cannot be solved right this second, and you need to ride out the wave safely.",
+      "steps": [
+        "A/C：做件專心的小活動，或幫人一個小忙",
+        "C/E：看一段輕鬆影片或聽不同氛圍的音樂",
+        "P/T：把煩惱暫時放進心靈寄放箱、數數或拼字",
+        "S：握溫熱馬克杯、含一顆薄荷糖或洗熱水澡"
+      ],
+      "stepsEn": [
+        "Activities / Contributing: engage in an absorbing task or kind act.",
+        "Comparisons / Emotions: shift mood with comforting music or comedy.",
+        "Pushing away / Thoughts: box the worry briefly or do a puzzle.",
+        "Sensations: hold a warm mug, cool cube, or fragrant tea."
+      ]
+    },
+    {
+      "id": 33,
+      "type": "distress",
+      "widget": "soothe",
+      "title": "五感自我安撫",
+      "titleEn": "Self-Soothe with the 5 Senses",
+      "subtitle": "危機生存 · Self-Soothe",
+      "desc": "溫柔對待自己，透過視覺、聽覺、嗅覺、味覺與觸覺五感，傳遞安心與呵護給疲憊的身心。",
+      "descEn": "Comfort and nurture yourself gently through the five senses: Vision, Hearing, Smell, Taste, and Touch.",
+      "when": "當你覺得精疲力竭、委屈受傷、需要被好好安撫照顧時。",
+      "whenEn": "When you feel exhausted, overwhelmed, or tender and need gentle comfort without making things worse.",
+      "steps": [
+        "挑選此刻最容易取得的 1 到 2 種感官",
+        "用不評斷、純粹品味的態度去感受它",
+        "像照顧好朋友一樣，允許自己被溫柔對待",
+        "在下方互動卡中點選一個感官立刻試試看"
+      ],
+      "stepsEn": [
+        "Pick 1 or 2 senses that feel easiest to access right now.",
+        "Experience the soothing sensation mindfully without rushing.",
+        "Treat yourself with the gentleness you would offer a dear friend.",
+        "Use the 5-sense picker below to choose one small act now."
+      ]
+    },
+    {
+      "id": 34,
+      "type": "distress",
+      "widget": null,
+      "title": "徹底接受",
+      "titleEn": "Radical Acceptance",
+      "subtitle": "接納現實 · Radical Acceptance",
+      "desc": "用整個身心承認「事情此時此刻就是如此」。接納不是贊同、不是喜歡、也不是放棄改變，而是停止把「痛苦」變成「受苦」。",
+      "descEn": "Completely accepting reality as it is in this moment—from head to heart. Acceptance is NOT approval, resignation, or giving up; it stops turning pain into prolonged suffering.",
+      "when": "當你反覆對抗已經發生且此刻無法改變的事實，越抗拒越痛苦時。",
+      "whenEn": "When fighting an unchangeable present fact is multiplying your exhaustion and pain.",
+      "steps": [
+        "察覺自己正在內心抗拒「這不應該發生」",
+        "提醒自己：現在的現實有其前因，抗拒無法改寫過去",
+        "放鬆身體、放開緊握的拳頭與僵硬的臉部",
+        "告訴自己：「雖然這很難受，但我承認它正在發生」"
+      ],
+      "stepsEn": [
+        "Notice where you are fighting reality (\"It should not be this way\").",
+        "Remind yourself that the present moment is the result of prior causes.",
+        "Soften physical resistance—unclench hands, drop shoulders.",
+        "Acknowledge: \"This hurts, and right now it is what is.\""
+      ]
+    },
+    {
+      "id": 35,
+      "type": "distress",
+      "widget": null,
+      "title": "轉向心智",
+      "titleEn": "Turning the Mind",
+      "subtitle": "接納現實 · Turning the Mind",
+      "desc": "接受不是只做一次就永遠完成，而像站在人生岔路口，每次發現自己又走回抗拒之路時，溫柔而堅定地再次把方向轉回「接納」。",
+      "descEn": "Acceptance is an active choice made over and over—like standing at a fork in the road and deliberately turning your mind back toward acceptance each time rejection returns.",
+      "when": "當你才剛決定要接受，下一秒不甘心與抗拒又捲土重來時。",
+      "whenEn": "Whenever you thought you accepted something, only to feel resentment or denial creeping right back in.",
+      "steps": [
+        "不責備自己又開始抗拒——這非常正常",
+        "靜靜觀察「抗拒的念頭又出現了」",
+        "做出內在承諾：再次把心轉向接納現實的這條路",
+        "每當岔開，就溫柔地再轉回來一次"
+      ],
+      "stepsEn": [
+        "Observe that you are resisting or refusing reality again.",
+        "Make an inner commitment to turn back toward acceptance.",
+        "Do this gently as many times as needed—even ten times an hour.",
+        "Remember: turning the mind is the doorway to radical acceptance."
+      ]
+    },
+    {
+      "id": 36,
+      "type": "distress",
+      "widget": null,
+      "title": "意願而非任性",
+      "titleEn": "Willingness vs. Willfulness",
+      "subtitle": "接納現實 · Willingness",
+      "desc": "「意願（Willingness）」是願意回應當下真正需要的有效行動；「任性（Willfulness）」則是緊抓控制、拒絕做當下能幫助自己的事。",
+      "descEn": "Willingness means doing just what is needed in the moment with openness to reality; Willfulness is sitting on your hands, insisting on control, or refusing what helps.",
+      "when": "當你發現自己賭氣拒絕使用技能、覺得「我就是不想做」時。",
+      "whenEn": "When you notice yourself digging in your heels, refusing helpful steps, or trying to force reality.",
+      "steps": [
+        "誠實觀察自己此刻的「任性／抗拒感」並為它命名",
+        "徹底接納「我現在確實覺得很不想配合」",
+        "打開雙手掌心朝上（意願之手），感受身體微微鬆開",
+        "問明智之心：「此刻最有效的一小步是什麼？」"
+      ],
+      "stepsEn": [
+        "Observe and name willfulness when it shows up.",
+        "Radically accept that you feel willful right now.",
+        "Turn your palms gently upward (Willing Hands) to invite openness.",
+        "Ask Wise Mind what small effective step fits this moment."
+      ]
+    },
+    {
+      "id": 37,
+      "type": "distress",
+      "widget": null,
+      "title": "半笑與意願之手",
+      "titleEn": "Half-Smile & Willing Hands",
+      "subtitle": "身體接納 · Half-Smile",
+      "desc": "放鬆眉頭、臉頰與下巴，嘴角微微上揚一點點（旁人幾乎看不出），並將雙手掌心輕鬆朝上，透過身體回饋向大腦傳遞平靜與接納的訊號。",
+      "descEn": "Relax your face, brow, and jaw, lift the corners of your lips ever so slightly, and rest your palms open and upward—signaling serenity and willingness to your brain through your body.",
+      "when": "當大腦停不下抗拒或緊繃，想直接透過身體姿勢幫情緒降溫時。",
+      "whenEn": "When your thoughts are too tangled to argue with and you want your body to cue calm acceptance.",
+      "steps": [
+        "放鬆額頭、眼周、雙頰與緊咬的牙關",
+        "讓嘴角極輕微地往上勾起一點點（半笑，不是假笑）",
+        "坐著或站著時，把雙手自然放鬆、掌心微微朝上",
+        "維持 30 秒，感受內在防備是否稍微鬆動"
+      ],
+      "stepsEn": [
+        "Relax your forehead, eyes, jaw, and tongue.",
+        "Gently turn the corners of your lips slightly upward (a subtle half-smile).",
+        "Unclench your hands and rest them palms-up on your lap or sides.",
+        "Hold gently for 30 seconds and notice any subtle softening inside."
+      ]
+    },
+    {
+      "id": 38,
+      "type": "distress",
+      "widget": null,
+      "title": "辯證性戒癮",
+      "titleEn": "Dialectical Abstinence",
+      "subtitle": "成癮與衝動 · Dialectical Abstinence",
+      "desc": "同時結合兩個面向：一方面全力以赴致力於 100% 遠離有害成癮行為（清楚設下界線、移除誘因）；另一方面預先準備，萬一失足跌倒時不自暴自棄，立刻減少傷害並重新站起。",
+      "descEn": "Hold both truths together: commit 100% to abstaining from harmful addictive urges (planning ahead and removing triggers), AND prepare compassionately to minimize harm and rebound immediately if a slip occurs.",
+      "when": "當你正在努力戒除令自己受傷的習慣、害怕破功或破功後想放棄時。",
+      "whenEn": "When working to break a harmful habit—helping you stay fully committed without falling into all-or-nothing shame after a slip.",
+      "steps": [
+        "全力承諾這一天遠離有害的衝動習慣（一次過好今天）",
+        "提前移除環境中容易觸發衝動的誘因（Clear Mind）",
+        "預先寫好「若不小心跌倒時的即時復原計畫」",
+        "記住：一次失誤不是全盤皆輸，下一秒就能重回正軌"
+      ],
+      "stepsEn": [
+        "Commit 100% to staying clear one moment or day at a time.",
+        "Remove obvious triggers and build supportive routines ahead of time.",
+        "Write a quick harm-reduction rebound plan in case a slip ever happens.",
+        "Refuse all-or-nothing shame: one slip does not erase your progress."
+      ]
+    }
+  ]
+}

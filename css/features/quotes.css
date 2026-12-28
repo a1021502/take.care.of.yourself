@@ -1,0 +1,684 @@
+/*
+ * Safe Space - Feature: Healing Quotes (10x Edition)
+ * Antique Hand-Crank Paper-Tape Music Box, Interactive Punched-Score Sequencer,
+ * Tempo Sweet-Spot Resonance, Drag-to-Cut Brass Guillotine & Wax-Seal Botanical Herbarium.
+ * Scoped strictly under .qt-app.
+ */
+
+.qt-app {
+    --qt-paper: #FDFBF6;
+    --qt-paper-edge: #E5DCCB;
+    --qt-wood: #D9C3A3;
+    --qt-wood-dark: #AE8E65;
+    --qt-brass: #8F6A22;
+    --qt-brass-light: #EDD494;
+    --qt-ink: #5C5552;
+    --qt-sub: #66605C;
+    --qt-surface: #FFFFFF;
+    --qt-border: rgba(92, 85, 82, 0.13);
+    --qt-accent: #4E6E44;
+    --qt-accent-soft: #EBF2EA;
+    --qt-warm: #A94735;
+
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    color: var(--qt-ink);
+    box-sizing: border-box;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body.dark-mode .qt-app {
+    --qt-paper: #3A3531;
+    --qt-paper-edge: #524A43;
+    --qt-wood: #6B5744;
+    --qt-wood-dark: #4A3B2D;
+    --qt-brass: #D4B263;
+    --qt-brass-light: #F0DA9D;
+    --qt-ink: #EDE8E4;
+    --qt-sub: #ACA59F;
+    --qt-surface: #383533;
+    --qt-border: rgba(255, 255, 255, 0.11);
+    --qt-accent: #9BC58B;
+    --qt-accent-soft: #3D3A37;
+    --qt-warm: #F2A799;
+}
+
+/* Top Cartridge + Timbre + Herbarium Strip */
+.qt-topbar {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 2px 2px 6px;
+    box-sizing: border-box;
+}
+.qt-cartridges {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1 1 auto;
+    padding-right: 16px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+}
+.qt-cartridges::-webkit-scrollbar { display: none; }
+
+.qt-cart-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 13px;
+    border: 1.5px solid var(--qt-border);
+    background: var(--qt-surface);
+    color: var(--qt-sub);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s;
+}
+.qt-cart-btn.active {
+    background: var(--cart-bg, var(--qt-accent-soft));
+    border-color: var(--cart-color, var(--qt-accent));
+    color: var(--cart-color, var(--qt-accent));
+    transform: translateY(-1px);
+}
+.qt-cart-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cart-color, var(--qt-accent));
+}
+
+.qt-herb-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 13px;
+    border: 1.5px solid var(--qt-border);
+    background: var(--qt-surface);
+    color: var(--qt-ink);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.qt-herb-badge {
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 99px;
+    background: var(--qt-accent);
+    color: #fff;
+    font-size: 0.68rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Timbre + Sweet-Spot Resonance Status Strip */
+.qt-substrip {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 2px 5px;
+    font-size: 0.72rem;
+    flex-wrap: wrap;
+}
+.qt-timbre-pills { display: flex; gap: 4px; }
+.qt-tiny-pill {
+    min-height: 28px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--qt-border);
+    background: var(--qt-surface);
+    color: var(--qt-sub);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+.qt-tiny-pill.active {
+    background: var(--qt-accent-soft);
+    border-color: var(--qt-accent);
+    color: var(--qt-accent);
+}
+.qt-tempo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--qt-surface);
+    border: 1px solid var(--qt-border);
+    color: var(--qt-sub);
+    font-weight: 700;
+    transition: all 0.25s;
+}
+.qt-tempo-pill.sweet {
+    border-color: var(--qt-brass);
+    color: #A87E2E;
+    background: rgba(201, 162, 75, 0.14);
+}
+body.dark-mode .qt-tempo-pill.sweet { color: #EDD494; }
+.qt-tempo-pill.fast {
+    border-color: var(--qt-warm);
+    color: var(--qt-warm);
+}
+.qt-tempo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Main Interactive Stage */
+.qt-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 0 8px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+.qt-stage-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+.qt-tape-zone, .qt-box-zone { position: relative; z-index: 2; }
+
+/* Emerging Cotton Paper Tape */
+.qt-tape-zone {
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 4px 6px 0;
+    box-sizing: border-box;
+    overflow: visible;
+    position: relative;
+}
+
+.qt-tape-slip {
+    width: min(95%, 410px);
+    background: var(--qt-paper);
+    border: 1.5px solid var(--qt-paper-edge);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    position: relative;
+    padding: 12px 24px 10px;
+    box-sizing: border-box;
+    box-shadow: 0 -8px 24px rgba(92, 85, 82, 0.08);
+    transform-origin: bottom center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.qt-tape-slip.is-gold {
+    border-color: var(--qt-brass);
+    background: linear-gradient(180deg, #FFFDF5 0%, #FBF2D8 100%);
+    box-shadow: 0 -8px 28px rgba(201, 162, 75, 0.28);
+    overflow: hidden;
+}
+.qt-tape-slip.is-gold::after {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    background: linear-gradient(115deg, transparent 36%, rgba(255, 245, 200, 0.55) 50%, transparent 64%);
+    transform: translateX(-100%);
+    animation: qtFoilSweep 4.8s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes qtFoilSweep {
+    0%, 55% { transform: translateX(-110%); }
+    100% { transform: translateX(110%); }
+}
+body.dark-mode .qt-tape-slip.is-gold {
+    background: linear-gradient(180deg, #433B2E 0%, #362F24 100%);
+}
+.qt-tape-slip.paper-matcha { background: linear-gradient(180deg, #F6FAF4 0%, #EAF3E7 100%); }
+body.dark-mode .qt-tape-slip.paper-matcha { background: linear-gradient(180deg, #323B31 0%, #2B332A 100%); }
+.qt-tape-slip.paper-cyan { background: linear-gradient(180deg, #EFF5F9 0%, #E1ECF3 100%); }
+body.dark-mode .qt-tape-slip.paper-cyan { background: linear-gradient(180deg, #2D363F 0%, #262E36 100%); }
+
+/* Side sprocket holes */
+.qt-perf {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    width: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+.qt-perf-left { left: 7px; }
+.qt-perf-right { right: 7px; }
+.qt-hole {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--qt-paper-edge);
+    transition: all 0.2s;
+}
+.qt-hole.lit { background: var(--qt-brass); border-color: var(--qt-brass); transform: scale(1.25); }
+
+.qt-slip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--qt-sub);
+}
+.qt-slip-tag { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+
+.qt-quote-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.12rem);
+    line-height: 1.68;
+    color: var(--qt-ink);
+    text-align: center;
+    min-height: 3.1em;
+    letter-spacing: 0.4px;
+}
+.qt-keyword {
+    display: inline;
+    background: linear-gradient(transparent 56%, rgba(122, 159, 110, 0.3) 56%);
+    border-radius: 4px;
+    padding: 0 3px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.qt-slip-whisper {
+    background: var(--qt-accent-soft);
+    border-left: 3px solid var(--qt-accent);
+    border-radius: 0 10px 10px 0;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    line-height: 1.48;
+    color: var(--qt-ink);
+    display: none;
+}
+.qt-slip-whisper.show { display: block; }
+
+/* Interactive Punched-Tape Melody Sequencer (8 steps x 5 pentatonic rows) */
+.qt-punch-panel {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: rgba(92, 85, 82, 0.04);
+    border: 1px dashed var(--qt-paper-edge);
+    border-radius: 10px;
+    padding: 6px 8px;
+}
+.qt-punch-panel.open { display: flex; }
+.qt-punch-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    align-items: center;
+}
+.qt-punch-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+    padding: 2px 0;
+    border-radius: 6px;
+    transition: background 0.15s;
+}
+.qt-punch-col.playing { background: rgba(201, 162, 75, 0.22); }
+.qt-punch-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.6px solid var(--qt-paper-edge);
+    background: var(--qt-surface);
+    cursor: pointer;
+    transition: all 0.14s;
+    padding: 0;
+}
+.qt-punch-dot.punched {
+    background: var(--qt-brass);
+    border-color: var(--qt-ink);
+    transform: scale(1.1);
+}
+
+/* Brass Drag-to-Cut Guillotine Rail */
+.qt-cut-rail {
+    display: none;
+    align-items: center;
+    position: relative;
+    height: 28px;
+    margin-top: 2px;
+    background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(201,162,75,0.4) 6px 12px);
+    background-size: 100% 2px;
+    background-position: center;
+    background-repeat: no-repeat;
+    touch-action: none;
+    cursor: grab;
+}
+.qt-cut-rail.ready { display: flex; }
+.qt-cut-slider {
+    width: 34px;
+    height: 26px;
+    border-radius: 99px;
+    background: linear-gradient(135deg, var(--qt-brass-light), var(--qt-brass));
+    border: 1.8px solid var(--qt-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--qt-ink);
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    pointer-events: none;
+}
+.qt-cut-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--qt-brass);
+    pointer-events: none;
+    letter-spacing: 0.5px;
+}
+
+.qt-slip-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(5px);
+    transition: all 0.3s;
+}
+.qt-slip-actions.ready {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+.qt-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1.5px solid var(--qt-border);
+    background: var(--qt-surface);
+    color: var(--qt-ink);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+.qt-mini-btn:active { transform: scale(0.94); }
+.qt-mini-btn.primary {
+    background: var(--qt-accent);
+    border-color: var(--qt-accent);
+    color: #fff;
+}
+body.dark-mode .qt-mini-btn.primary,
+body.dark-mode .qt-auto-btn.running,
+body.dark-mode .qt-herb-badge { color: #20251E; }
+
+/* Antique Brass Music Box Apparatus */
+.qt-box-zone {
+    flex: 0 0 auto;
+    width: min(98%, 430px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 4px;
+}
+.qt-box-svg-wrap {
+    width: 100%;
+    max-width: 390px;
+    position: relative;
+    touch-action: none;
+}
+.qt-box-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.qt-crank-hitbox { cursor: grab; touch-action: none; }
+.qt-crank-hitbox:active { cursor: grabbing; }
+
+.qt-comb-tooth { transition: transform 0.08s, filter 0.12s; transform-origin: center bottom; cursor: pointer; }
+.qt-comb-tooth.plucked { stroke: #FFF5D1 !important; transform: scaleY(1.22); filter: drop-shadow(0 0 6px #F4DC9A); }
+.qt-preview-seal { animation: qtSealDrop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes qtSealDrop { 0% { transform: scale(1.65) rotate(-18deg); opacity: 0.4; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+.qt-progress-track {
+    width: min(88%, 340px);
+    height: 6px;
+    border-radius: 99px;
+    background: var(--qt-border);
+    overflow: hidden;
+    margin-top: 2px;
+}
+.qt-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--qt-accent), var(--qt-brass));
+    transition: width 0.08s linear;
+}
+.qt-controls-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    text-align: center;
+}
+.qt-hint-text { font-size: 0.74rem; color: var(--qt-sub); font-weight: 500; line-height: 1.4; }
+.qt-auto-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 13px;
+    border-radius: 99px;
+    border: 1.5px solid var(--qt-accent);
+    background: var(--qt-accent-soft);
+    color: var(--qt-accent);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.qt-auto-btn.running { background: var(--qt-accent); color: #fff; }
+
+.qt-note-float {
+    position: absolute;
+    pointer-events: none;
+    z-index: 20;
+    color: var(--qt-brass);
+    animation: qtNoteRise 1.3s ease-out forwards;
+}
+@keyframes qtNoteRise {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.7) rotate(-10deg); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--nx, 14px), -60px) scale(1.2) rotate(16deg); }
+}
+
+/* Bookplate Craft Overlay & Herbarium Overlay */
+.qt-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    padding: 4px 4px 10px;
+    box-sizing: border-box;
+    animation: qtFadeIn 0.25s ease;
+}
+.qt-overlay.open { display: flex; }
+@keyframes qtFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.qt-ov-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--qt-border);
+    margin-bottom: 8px;
+}
+.qt-ov-title { font-size: 0.96rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+.qt-ov-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; }
+
+.qt-craft-label { font-size: 0.74rem; font-weight: 700; color: var(--qt-sub); margin: 10px 0 6px; }
+.qt-flower-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.qt-flower-card {
+    background: var(--qt-surface);
+    border: 1.8px solid var(--qt-border);
+    border-radius: 14px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+.qt-flower-card.selected {
+    border-color: var(--qt-accent);
+    background: var(--qt-accent-soft);
+    transform: translateY(-2px);
+}
+.qt-flower-name { font-size: 0.7rem; font-weight: 700; }
+
+.qt-row-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.qt-preview-card {
+    background: var(--qt-paper);
+    border: 1.8px solid var(--qt-paper-edge);
+    border-radius: 16px;
+    padding: 15px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    color: #524B48;
+}
+.qt-preview-seal {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+}
+.qt-preview-quote {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: #524B48;
+    padding-right: 28px;
+}
+
+.qt-herb-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px; }
+.qt-herb-item {
+    background: var(--qt-paper);
+    border: 1.5px solid var(--qt-paper-edge);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+}
+.qt-herb-item.is-gold { border-color: var(--qt-brass); }
+.qt-herb-flower {
+    flex: 0 0 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--qt-surface);
+    border-radius: 12px;
+    border: 1px solid var(--qt-border);
+}
+.qt-herb-body { flex: 1 1 auto; min-width: 0; }
+.qt-herb-quote { font-family: 'Noto Serif TC', serif; font-size: 0.9rem; line-height: 1.58; margin-bottom: 5px; }
+.qt-herb-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.7rem; color: var(--qt-sub); }
+.qt-icon-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 99px;
+    border: 1px solid var(--qt-border);
+    background: var(--qt-surface);
+    color: var(--qt-ink);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.qt-empty {
+    text-align: center;
+    padding: 44px 18px;
+    color: var(--qt-sub);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+}
+
+@media (max-height: 680px) {
+    .qt-box-svg-wrap { max-width: 315px; }
+    .qt-tape-slip { padding: 8px 20px; gap: 4px; }
+    .qt-quote-text { font-size: 0.92rem; min-height: 2.6em; }
+}
+
+/* v4.0 A11y Focus Glow & Touch Ergonomics */
+.qt-app button:focus-visible, .qt-app [role="button"]:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; box-shadow: 0 0 0 4px rgba(122,159,110,0.22); }
+.qt-tiny-pill, .qt-mini-btn, .qt-icon-pill, .qt-cart-btn { min-height: 32px; }
+body.dark-mode .qt-app { --qt-accent: #9BC58B; }
+body.dark-mode .qt-mini-btn.primary, body.dark-mode .qt-auto-btn.running { color: #1E201C; }
