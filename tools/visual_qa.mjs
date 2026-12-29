@@ -230,6 +230,27 @@ try {
     if (homeMetrics.searchPx < 15.9) {
       throw new Error(`iOS zoom risk on ${vp.name}: #search-input fontSize=${homeMetrics.searchPx}px < 16px`);
     }
+    // Verify Option A collapsible Home Dock Bar (collapse -> 0 overflow + active filter safety strip -> expand)
+    await cdp.evalJS(`(() => {
+      document.querySelector('.mood-card')?.click();
+      document.getElementById('home-deck-toggle-btn')?.click();
+    })()`);
+    await new Promise((r) => setTimeout(r, 150));
+    const dockCollapsed = await cdp.evalJS(`(() => ({
+      vw: window.innerWidth,
+      sw: document.documentElement.scrollWidth,
+      deckHidden: document.getElementById('home-collapsible-deck')?.classList.contains('is-collapsed'),
+      stripVisible: !document.getElementById('hd-filter-strip')?.hidden,
+      tbTop: Math.round(document.getElementById('toolbox')?.getBoundingClientRect().top || 999)
+    }))()`);
+    if (dockCollapsed.sw > dockCollapsed.vw + 2 || !dockCollapsed.deckHidden || !dockCollapsed.stripVisible || dockCollapsed.tbTop > 420) {
+      throw new Error(`Home collapsible dock check failed on ${vp.name}: ${JSON.stringify(dockCollapsed)}`);
+    }
+    await cdp.evalJS(`(() => {
+      document.getElementById('hd-clear-filters-btn')?.click();
+      document.getElementById('home-deck-toggle-btn')?.click();
+    })()`);
+    await new Promise((r) => setTimeout(r, 120));
     if (saveShots) {
       const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(outDir, `qa_${vp.name}_${vp.lang}_home.png`), Buffer.from(shot.data, 'base64'));

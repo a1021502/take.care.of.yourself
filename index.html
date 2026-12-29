@@ -321,6 +321,36 @@
         <span class="home-letter-badge" id="home-letter-badge"></span>
     </button>
 
+    <div class="home-dock-bar" id="home-dock-bar" role="region" data-i18n-aria="aria.homeDock" aria-label="溫室摘要與篩選控制列">
+        <div class="hd-main-row">
+            <div class="hd-left">
+                <button type="button" class="hd-dew-btn" id="hd-insights-btn" data-i18n-aria="aria.openInsights" aria-label="開啟情緒洞察">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.4C12 3.4 6.2 10.2 6.2 14.3a5.8 5.8 0 0 0 11.6 0C17.8 10.2 12 3.4 12 3.4Z" fill="#D9EFF8" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                    <span class="hd-dew-lbl" data-i18n="home.dewdrops">暖光露水</span>
+                    <strong id="hd-dew-count">0</strong>
+                    <span class="hd-sep" aria-hidden="true">·</span>
+                    <span class="hd-insights-lbl" data-i18n="home.insights">情緒洞察</span>
+                </button>
+                <span class="hd-mood-badge" id="hd-mood-pill" hidden></span>
+            </div>
+            <div class="hd-right">
+                <button type="button" class="hd-pill hd-fav-pill" id="hd-fav-btn" aria-pressed="false" data-i18n-aria="aria.favFilter" aria-label="只顯示收藏的功能">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.2s-7.2-4.6-8.7-8.7C2.1 8.1 4.4 5 7.5 5c1.8 0 3.4 1 4.5 2.6C13.1 6 14.7 5 16.5 5c3.1 0 5.4 3.1 4.2 6.5-1.5 4.1-8.7 8.7-8.7 8.7Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    <span data-i18n="home.fav">收藏</span>
+                </button>
+                <button type="button" class="hd-pill hd-toggle-pill" id="home-deck-toggle-btn" aria-expanded="true" aria-controls="home-collapsible-deck">
+                    <span id="home-deck-toggle-label" data-i18n="home.deckCollapse">收合篩選</span>
+                    <svg class="hd-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="hd-filter-strip" id="hd-filter-strip" hidden>
+            <span class="hd-filter-text" id="hd-filter-text"></span>
+            <button type="button" class="hd-filter-clear" id="hd-clear-filters-btn" data-i18n="home.clearFilters">清除</button>
+        </div>
+    </div>
+
+    <div class="home-collapsible-deck" id="home-collapsible-deck">
     <section class="home-sanctuary-card" id="home-sanctuary-card" data-i18n-aria="aria.sanctuaryCard" aria-label="今日心靈溫室狀態">
         <div class="sp-top-row">
             <div class="sp-metrics">
@@ -388,6 +418,7 @@
             </div>
         </div>
     </section>
+    </div>
 
     <section class="toolbox-grid" id="toolbox">
         </section>

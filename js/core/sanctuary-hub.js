@@ -424,6 +424,18 @@ window.SafeSanctuary = (() => {
         const weatherHost = card.querySelector('#sp-today-weather');
         if (dewEl) dewEl.textContent = String(stats.log.totalDewdrops);
         if (memEl) memEl.textContent = getContextualMemoryLine();
+        const hdDew = document.getElementById('hd-dew-count');
+        const hdMood = document.getElementById('hd-mood-pill');
+        if (hdDew) hdDew.textContent = String(stats.log.totalDewdrops);
+        if (hdMood) {
+            if (todayMood && MOOD_META[todayMood.moodId]) {
+                hdMood.textContent = L(MOOD_META[todayMood.moodId].zh, MOOD_META[todayMood.moodId].en);
+                hdMood.hidden = false;
+            } else {
+                hdMood.textContent = '';
+                hdMood.hidden = true;
+            }
+        }
         if (weatherHost) {
             let tierChip = '';
             if (window.SafeMembership) {

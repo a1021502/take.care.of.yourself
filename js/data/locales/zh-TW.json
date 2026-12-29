@@ -20,6 +20,9 @@
   "home.triageCompany": "想被陪・找麵糰",
   "home.calmBanner": "低焦慮簡約模式已開啟 · 已暫停漂浮動畫與次要雜訊",
   "home.calmExit": "切回標準模式",
+  "home.deckCollapse": "收合篩選",
+  "home.deckExpand": "展開篩選",
+  "home.clearFilters": "清除",
   "settings.title": "個人設定",
   "settings.profileSection": "我的檔案",
   "settings.nickname": "你的稱呼",
@@ -81,5 +84,7 @@
   "aria.favFilter": "只顯示收藏的功能",
   "aria.featureGuide": "查看功能教學",
   "aria.sanctuaryCard": "今日心靈溫室狀態",
-  "aria.quickTriage": "此刻狀態一鍵直達"
+  "aria.quickTriage": "此刻狀態一鍵直達",
+  "aria.homeDock": "溫室摘要與篩選控制列",
+  "aria.openInsights": "開啟情緒洞察"
 }

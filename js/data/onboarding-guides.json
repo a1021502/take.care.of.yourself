@@ -88,6 +88,22 @@
         ]
       },
       {
+        "target": "#home-deck-toggle-btn",
+        "action": "tap",
+        "title": [
+          "熟悉後可一鍵收合上方區塊",
+          "Fold Top Panels Anytime"
+        ],
+        "body": [
+          "熟悉這 14 個角落後，可以點這裡把溫室狀態、搜尋與心情區收合成一行精簡列，讓所有角落直接出現在第一畫面！現在點一下試試看。",
+          "Once you know the 14 rooms, tap here to fold the status, search, and mood panels into a slim bar so every room sits right on the first screen. Try tapping it now!"
+        ],
+        "after": [
+          "是不是清爽很多呢？收合後依然保留暖光露水、情緒洞察與收藏捷徑，隨時再點一次就能展開回來！",
+          "Much cleaner, right? Warm Dewdrops, Insights, and Saved stay one tap away—tap again anytime to expand!"
+        ]
+      },
+      {
         "target": "#toolbox .feature-card, #toolbox",
         "action": "observe",
         "title": [

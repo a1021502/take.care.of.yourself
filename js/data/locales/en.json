@@ -20,6 +20,9 @@
   "home.triageCompany": "Cozy · Dough Pet",
   "home.calmBanner": "Low-Anxiety Calm UI active · motion & clutter paused",
   "home.calmExit": "Standard UI",
+  "home.deckCollapse": "Hide Filters",
+  "home.deckExpand": "Show Filters",
+  "home.clearFilters": "Clear",
   "settings.title": "Settings",
   "settings.profileSection": "Profile",
   "settings.nickname": "Your Name",
@@ -81,5 +84,7 @@
   "aria.favFilter": "Show saved favorite tools only",
   "aria.featureGuide": "Open interactive feature guide",
   "aria.sanctuaryCard": "Today's Sanctuary Pulse",
-  "aria.quickTriage": "One-tap grounding shortcuts"
+  "aria.quickTriage": "One-tap grounding shortcuts",
+  "aria.homeDock": "Sanctuary summary and filter controls",
+  "aria.openInsights": "Open mood insights"
 }

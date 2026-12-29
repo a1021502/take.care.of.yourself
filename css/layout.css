@@ -9,6 +9,113 @@
         h1 { font-weight: 900; font-size: clamp(1.65rem, 5vw, 2rem); margin: 0; color: var(--primary-btn, var(--primary-dark)); letter-spacing: 0.8px; transition: color 0.5s; line-height: 1.22; overflow-wrap: break-word; }
         p.subtitle { font-size: 0.95rem; color: var(--text-sub); margin-top: 6px; font-weight: 500; }
 
+        /* --- 首頁單行溫室摘要與折疊控制列（方案 A） --- */
+        .home-dock-bar {
+            width: 100%; max-width: 500px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
+            padding: 8px 11px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow-soft);
+            position: relative; z-index: 2;
+            display: flex; flex-direction: column; gap: 7px;
+            transition: margin-bottom 0.22s ease, border-color 0.2s ease;
+        }
+        .home-dock-bar.is-collapsed { margin-bottom: 16px; }
+        .hd-main-row {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; flex-wrap: wrap; min-width: 0;
+        }
+        .hd-left, .hd-right {
+            display: inline-flex; align-items: center; gap: 6px;
+            flex-wrap: wrap; min-width: 0;
+        }
+        .hd-dew-btn {
+            display: inline-flex; align-items: center; gap: 5px;
+            min-height: 34px; padding: 5px 11px; border-radius: 999px;
+            border: 1px solid rgba(122,159,110,0.3);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-family: inherit; font-size: 0.77rem; font-weight: 800;
+            cursor: pointer; transition: transform 0.14s, border-color 0.18s;
+            max-width: 100%;
+        }
+        .hd-dew-btn:hover { border-color: var(--primary); }
+        .hd-dew-btn:active { transform: scale(0.96); }
+        .hd-sep { opacity: 0.55; }
+        .hd-mood-badge {
+            display: inline-flex; align-items: center;
+            padding: 4px 9px; border-radius: 999px;
+            background: var(--bg); border: 1px solid var(--border-color);
+            color: var(--text-sub); font-size: 0.72rem; font-weight: 700;
+            white-space: nowrap;
+        }
+        .hd-mood-badge[hidden] { display: none; }
+        .hd-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            min-height: 34px; padding: 5px 11px; border-radius: 999px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg); color: var(--text-main);
+            font-family: inherit; font-size: 0.77rem; font-weight: 800;
+            cursor: pointer; white-space: nowrap;
+            transition: transform 0.14s, border-color 0.18s, background 0.18s, color 0.18s;
+        }
+        .hd-pill:hover { border-color: var(--primary); color: var(--primary-dark); }
+        .hd-pill:active { transform: scale(0.96); }
+        .hd-fav-pill { color: #B46A5A; border-color: rgba(214, 125, 104, 0.34); }
+        .hd-fav-pill.active {
+            background: #D67D68; border-color: #D67D68; color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(214, 125, 104, 0.28);
+        }
+        .hd-toggle-pill {
+            background: var(--primary-light);
+            border-color: rgba(122, 159, 110, 0.42);
+            color: var(--primary-dark);
+        }
+        .hd-chevron { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+        .home-dock-bar.is-collapsed .hd-chevron { transform: rotate(180deg); }
+        .hd-filter-strip {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; padding-top: 6px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.76rem; color: var(--primary-dark); font-weight: 700;
+        }
+        .hd-filter-strip[hidden] { display: none; }
+        .hd-filter-text { min-width: 0; overflow-wrap: anywhere; }
+        .hd-filter-clear {
+            flex-shrink: 0; min-height: 28px; padding: 3px 10px;
+            border-radius: 999px; border: 1px solid rgba(122, 159, 110, 0.45);
+            background: var(--primary-light); color: var(--primary-dark);
+            font-family: inherit; font-size: 0.73rem; font-weight: 800;
+            cursor: pointer;
+        }
+        .hd-filter-clear:hover { border-color: var(--primary); }
+        body.dark-mode .hd-fav-pill { color: #F0B4A6; border-color: rgba(235, 166, 149, 0.36); }
+        body.dark-mode .hd-fav-pill.active { background: #C8715C; border-color: #C8715C; color: #FFFDF9; }
+        body.calm-mode .home-dock-bar { box-shadow: none; }
+        body.calm-mode .hd-chevron { transition: none; }
+
+        /* 可折疊之首頁三大區塊容器（溫室狀態卡 + 搜尋列 + 心情天氣篩選） */
+        .home-collapsible-deck {
+            width: 100%;
+            display: flex; flex-direction: column; align-items: center;
+            animation: homeDeckReveal 0.22s ease;
+        }
+        .home-collapsible-deck.is-collapsed { display: none; }
+        @keyframes homeDeckReveal {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 390px) {
+            .hd-dew-lbl, .hd-sep { display: none; }
+            .hd-mood-badge { display: none; }
+            .hd-dew-btn, .hd-pill { padding: 5px 9px; font-size: 0.74rem; }
+        }
+        html[data-font-scale="122"] .hd-dew-lbl,
+        html[data-font-scale="122"] .hd-sep { display: none; }
+
         /* --- 搜尋欄 --- */
         .search-container { width: 100%; max-width: 500px; margin-bottom: 24px; position: relative; z-index: 2; }
         .search-icon-wrap {
@@ -610,6 +717,7 @@
             header,
             .calm-mode-banner,
             .home-letter-banner,
+            .home-dock-bar,
             .home-sanctuary-card,
             .search-container,
             .triage-section,
@@ -641,6 +749,7 @@
             header,
             .calm-mode-banner,
             .home-letter-banner,
+            .home-dock-bar,
             .home-sanctuary-card,
             .search-container,
             .triage-section,
@@ -665,6 +774,7 @@
             header,
             .calm-mode-banner,
             .home-letter-banner,
+            .home-dock-bar,
             .home-sanctuary-card,
             .search-container,
             .triage-section,

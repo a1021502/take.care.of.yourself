@@ -15,6 +15,62 @@ function bindKeyboardActivate(el, handler) {
 
 let splashDismissed = false;
 let deferredInstallPrompt = null;
+let isHomeDeckCollapsed = Boolean(SafeStorage.getJSON('safeSpaceHomeDeckCollapsed', false));
+
+function syncHomeDockState() {
+    const dockBar = document.getElementById('home-dock-bar');
+    const deck = document.getElementById('home-collapsible-deck');
+    const toggleBtn = document.getElementById('home-deck-toggle-btn');
+    const toggleLbl = document.getElementById('home-deck-toggle-label');
+    const hdFavBtn = document.getElementById('hd-fav-btn');
+    const filterStrip = document.getElementById('hd-filter-strip');
+    const filterText = document.getElementById('hd-filter-text');
+    const isEn = window.SafeI18n && window.SafeI18n.isEn();
+
+    if (dockBar) dockBar.classList.toggle('is-collapsed', isHomeDeckCollapsed);
+    if (deck) {
+        deck.classList.toggle('is-collapsed', isHomeDeckCollapsed);
+        deck.setAttribute('aria-hidden', String(isHomeDeckCollapsed));
+    }
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(!isHomeDeckCollapsed));
+    if (toggleLbl) {
+        toggleLbl.textContent = isHomeDeckCollapsed
+            ? (isEn ? 'Show Filters' : '展開篩選')
+            : (isEn ? 'Hide Filters' : '收合篩選');
+    }
+    if (hdFavBtn) {
+        hdFavBtn.classList.toggle('active', isFavFilterActive);
+        hdFavBtn.setAttribute('aria-pressed', String(isFavFilterActive));
+    }
+    if (filterStrip && filterText) {
+        const hasMoodOrSearch = selectedMoods.size > 0 || searchKeyword !== '';
+        if (isHomeDeckCollapsed && hasMoodOrSearch) {
+            const parts = [];
+            if (selectedMoods.size > 0 && typeof moodsDB !== 'undefined') {
+                const labels = [...selectedMoods].map((id) => {
+                    const m = moodsDB.find((x) => x.id === id);
+                    return m ? ((isEn && m.labelEn) ? m.labelEn : m.label) : id;
+                });
+                parts.push(isEn ? `Mood: ${labels.join(', ')}` : `心情：${labels.join('、')}`);
+            }
+            if (searchKeyword) {
+                parts.push(isEn ? `Search: "${searchKeyword}"` : `搜尋：「${searchKeyword}」`);
+            }
+            filterText.textContent = (isEn ? 'Filtered · ' : '篩選中 · ') + parts.join(' · ');
+            filterStrip.hidden = false;
+        } else {
+            filterStrip.hidden = true;
+            filterText.textContent = '';
+        }
+    }
+}
+
+function setHomeDeckCollapsed(collapsed, { persist = true } = {}) {
+    isHomeDeckCollapsed = Boolean(collapsed);
+    if (persist) SafeStorage.setJSON('safeSpaceHomeDeckCollapsed', isHomeDeckCollapsed);
+    syncHomeDockState();
+}
+window.setHomeDeckCollapsed = setHomeDeckCollapsed;
 
 function dismissSplashImmediately() {
     if (splashDismissed) return;
@@ -226,6 +282,14 @@ function initApp() {
     bindClick('fav-fab-wrap', toggleFavFilter);
     bindClick('home-open-insights-btn', () => window.SafeSanctuary?.openDashboard('insights'));
     bindClick('home-open-therapy-btn', () => window.SafeSanctuary?.openDashboard('therapy'));
+    bindClick('hd-insights-btn', () => window.SafeSanctuary?.openDashboard('insights'));
+    bindClick('hd-fav-btn', toggleFavFilter);
+    bindClick('hd-clear-filters-btn', resetAllFilters);
+    bindClick('home-deck-toggle-btn', () => {
+        const btn = document.getElementById('home-deck-toggle-btn');
+        if (btn) window.SafeFX?.ripple(btn, '#7A9F6E', 54);
+        setHomeDeckCollapsed(!isHomeDeckCollapsed, { persist: true });
+    });
     document.querySelectorAll('#sp-quick-triage [data-triage-go]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const fid = btn.dataset.triageGo;
@@ -243,6 +307,7 @@ function initApp() {
     if (settingsModal) settingsModal.addEventListener('click', closeSettings);
 
     renderMoodButtons();
+    setHomeDeckCollapsed(isHomeDeckCollapsed, { persist: false });
     updateResults();
     initPetSystem();
     initSettings();
@@ -264,6 +329,7 @@ function initApp() {
             updateGreeting();
             renderMoodButtons();
             updateResults();
+            syncHomeDockState();
             refreshBackupSummary();
             refreshPinStatusUI();
             updateDueFutureLettersBanner();
@@ -297,6 +363,9 @@ function initApp() {
             const settingsOpen = settingsEl && settingsEl.classList.contains('show');
             const lockOpen = Boolean(document.getElementById('safe-lock-overlay') || window.SafePrivacyLock?.isLocked?.());
             if (!featureOpen && !settingsOpen && !lockOpen && window.SafeOnboarding) {
+                if (!window.SafeOnboarding.isSeen('home') && isHomeDeckCollapsed) {
+                    setHomeDeckCollapsed(false, { persist: false });
+                }
                 window.SafeOnboarding.show('home', { force: false });
             }
         }, delay);
@@ -525,6 +594,7 @@ function initSettings() {
                 closeFeatureModal();
             }
             if (typeof resetAllFilters === 'function') resetAllFilters();
+            setHomeDeckCollapsed(false, { persist: false });
             window.scrollTo(0, 0);
             setTimeout(() => {
                 window.SafeOnboarding?.show('home', { force: true });
@@ -965,6 +1035,7 @@ function updateResults() {
     // 更新收藏按鈕
     favFabBtn.classList.toggle('active', isFavFilterActive);
     favFabBtn.setAttribute('aria-pressed', String(isFavFilterActive));
+    syncHomeDockState();
 
     // 篩選邏輯（支援中英文不分大小寫搜尋 + 情緒安全隱藏空間過濾）
     const hiddenRooms = window.SafeSanctuary && typeof window.SafeSanctuary.getHiddenRooms === 'function'
