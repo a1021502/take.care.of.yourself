@@ -46,9 +46,9 @@ function syncHomeDockState() {
         const hasMoodOrSearch = selectedMoods.size > 0 || searchKeyword !== '';
         if (isHomeDeckCollapsed && hasMoodOrSearch) {
             const parts = [];
-            if (selectedMoods.size > 0 && typeof moodsDB !== 'undefined') {
+            if (selectedMoods.size > 0 && typeof moodOptions !== 'undefined') {
                 const labels = [...selectedMoods].map((id) => {
-                    const m = moodsDB.find((x) => x.id === id);
+                    const m = moodOptions.find((x) => x.id === id);
                     return m ? ((isEn && m.labelEn) ? m.labelEn : m.label) : id;
                 });
                 parts.push(isEn ? `Mood: ${labels.join(', ')}` : `心情：${labels.join('、')}`);
@@ -1037,25 +1037,149 @@ function updateResults() {
     favFabBtn.setAttribute('aria-pressed', String(isFavFilterActive));
     syncHomeDockState();
 
-    // 篩選邏輯（支援中英文不分大小寫搜尋 + 情緒安全隱藏空間過濾）
+    // 篩選邏輯（支援中英文、同義異體字、心情詞彙與多詞搜尋 + 情緒安全隱藏空間過濾）
     const hiddenRooms = window.SafeSanctuary && typeof window.SafeSanctuary.getHiddenRooms === 'function'
         ? window.SafeSanctuary.getHiddenRooms()
         : [];
-    let filtered = featuresDB.filter(item => {
-        if (hiddenRooms.includes(item.id) && item.id !== 'sos') return false;
-        const matchKeyword = searchKeyword === ""
-            || item.name.toLowerCase().includes(searchKeyword)
-            || (item.nameEn || '').toLowerCase().includes(searchKeyword)
-            || item.keywords.toLowerCase().includes(searchKeyword)
-            || item.tag.toLowerCase().includes(searchKeyword)
-            || (item.tagEn || '').toLowerCase().includes(searchKeyword);
+    const visiblePool = featuresDB.filter((item) => !hiddenRooms.includes(item.id) || item.id === 'sos');
+    const keywordMatches = searchKeyword === ''
+        ? visiblePool
+        : visiblePool.filter((item) => featureMatchesQuery(item, searchKeyword));
+    const filtered = keywordMatches.filter((item) => {
         const itemMoodsSet = new Set(item.moods);
         const hasMoodIntersection = [...selectedMoods].some(mood => itemMoodsSet.has(mood));
         const matchMood = selectedMoods.size === 0 || hasMoodIntersection;
         const matchFav = !isFavFilterActive || favorites.includes(item.id);
-        return matchKeyword && matchMood && matchFav;
+        return matchMood && matchFav;
     });
+    renderSearchInstantResults(filtered, keywordMatches);
     renderFeatures(filtered, hiddenRooms.length);
+}
+
+const SEARCH_CHAR_MAP = {
+    '糰': '團', '紓': '舒', '癒': '育', '臺': '台', '裏': '裡', '着': '著',
+    '压': '壓', '虑': '慮', '气': '氣', '恼': '惱', '烦': '煩', '罗': '羅',
+    '画': '畫', '猫': '貓', '疗': '療', '愈': '育', '缓': '緩', '静': '靜',
+    '转': '轉', '弯': '彎', '话': '話', '爱': '愛', '宠': '寵', '练': '練',
+    '习': '習', '护': '護', '顾': '顧', '绪': '緒', '觉': '覺', '帮': '幫',
+    '欢': '歡', '乐': '樂', '书': '書', '问': '問', '动': '動', '难': '難',
+    '过': '過', '累': '累', '脑': '腦', '涂': '塗', '鸦': '鴉', '运': '運'
+};
+
+function normalizeSearchText(str) {
+    return String(str || '')
+        .toLowerCase()
+        .replace(/[\u3000\s,，、。．.\/\\\-_·・|()（）「」『』\[\]!?！？:：]+/g, ' ')
+        .replace(/./g, (ch) => SEARCH_CHAR_MAP[ch] || ch)
+        .trim();
+}
+
+function getFeatureSearchHaystack(item) {
+    const moodLabels = (item.moods || []).map((mid) => {
+        if (typeof moodOptions === 'undefined') return mid;
+        const m = moodOptions.find((x) => x.id === mid);
+        return m ? `${m.id} ${m.label} ${m.labelEn || ''}` : mid;
+    }).join(' ');
+    return normalizeSearchText([
+        item.name,
+        item.nameEn || '',
+        item.tag,
+        item.tagEn || '',
+        item.keywords || '',
+        moodLabels
+    ].join(' '));
+}
+
+function featureMatchesQuery(item, rawQuery) {
+    const normQ = normalizeSearchText(rawQuery);
+    if (!normQ) return true;
+    const hay = getFeatureSearchHaystack(item);
+    const compactHay = hay.replace(/\s+/g, '');
+    const tokens = normQ.split(' ').filter(Boolean);
+    return tokens.every((tok) => {
+        if (hay.includes(tok) || compactHay.includes(tok)) return true;
+        // 支援中文複合詞前綴匹配（如「塔羅牌」命中「塔羅」、「深呼吸」命中「呼吸」）
+        if (tok.length >= 2 && /[\u4e00-\u9fff]/.test(tok)) {
+            for (let i = 0; i <= tok.length - 2; i++) {
+                const sub = tok.slice(i, i + 2);
+                if (compactHay.includes(sub)) return true;
+            }
+        }
+        return false;
+    });
+}
+
+function renderSearchInstantResults(filtered, keywordOnlyMatches) {
+    const box = document.getElementById('search-instant-results');
+    const clearBtn = document.getElementById('search-clear-btn');
+    const countBadge = document.getElementById('search-count-badge');
+    const hasText = Boolean(searchInput && searchInput.value.trim().length > 0);
+    const isEn = window.SafeI18n && window.SafeI18n.isEn();
+
+    if (searchInput) searchInput.classList.toggle('has-value', hasText);
+    if (clearBtn) clearBtn.hidden = !hasText;
+    if (countBadge) {
+        if (searchKeyword) {
+            countBadge.textContent = isEn ? `${filtered.length} found` : `${filtered.length} 個`;
+            countBadge.hidden = false;
+        } else {
+            countBadge.hidden = true;
+            countBadge.textContent = '';
+        }
+    }
+    if (!box) return;
+    if (!searchKeyword) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+    }
+
+    if (filtered.length === 0) {
+        const extra = keywordOnlyMatches.length > 0
+            ? `<button type="button" class="sir-relax-btn" id="sir-relax-btn">${isEn ? `Show ${keywordOnlyMatches.length} match(es) across all rooms` : `顯示全部空間中符合的 ${keywordOnlyMatches.length} 個結果`}</button>`
+            : '';
+        box.innerHTML = `
+            <div class="sir-empty">
+                <span>${isEn ? `No matching rooms for "${escapeHTML(searchKeyword)}"` : `找不到符合「${escapeHTML(searchKeyword)}」的空間`}</span>
+                ${extra}
+            </div>`;
+        box.hidden = false;
+        const relaxBtn = box.querySelector('#sir-relax-btn');
+        if (relaxBtn) {
+            relaxBtn.onclick = () => {
+                selectedMoods.clear();
+                isFavFilterActive = false;
+                updateResults();
+            };
+        }
+        return;
+    }
+
+    box.innerHTML = `
+        <div class="sir-list">
+            ${filtered.slice(0, 6).map((f) => {
+                const name = (isEn && f.nameEn) ? f.nameEn : f.name;
+                const tag = (isEn && f.tagEn) ? f.tagEn : f.tag;
+                return `<button type="button" class="sir-item" data-sir-id="${escapeHTML(f.id)}">
+                    <span class="sir-ico">${getFeatureIcon(f.id)}</span>
+                    <span class="sir-meta">
+                        <span class="sir-name">${escapeHTML(name)}</span>
+                        <span class="sir-tag">${escapeHTML(tag)}</span>
+                    </span>
+                </button>`;
+            }).join('')}
+        </div>`;
+    box.hidden = false;
+    box.querySelectorAll('[data-sir-id]').forEach((btn) => {
+        btn.onclick = () => {
+            const feat = featuresDB.find((x) => x.id === btn.dataset.sirId);
+            if (feat) {
+                if (searchInput) searchInput.blur();
+                window.SafeFX?.ripple(btn, '#7A9F6E', 64);
+                openFeature(feat);
+            }
+        };
+    });
 }
 
 function renderFeatures(list, hiddenCount = 0) {
@@ -1174,17 +1298,71 @@ function toggleCardFav(event, id) {
     }
 }
 
-searchInput.addEventListener('input', (e) => {
-    searchKeyword = e.target.value.toLowerCase().trim();
-    if(searchKeyword !== "") ensureHistoryState();
+let isSearchComposing = false;
+
+function commitSearchInput(rawVal) {
+    searchKeyword = String(rawVal || '').trim();
     updateResults();
-});
+}
+
+if (searchInput) {
+    searchInput.addEventListener('compositionstart', () => {
+        isSearchComposing = true;
+    });
+    searchInput.addEventListener('compositionend', (e) => {
+        isSearchComposing = false;
+        commitSearchInput(e.target.value);
+    });
+    searchInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        const clearBtn = document.getElementById('search-clear-btn');
+        const hasText = val.trim().length > 0;
+        searchInput.classList.toggle('has-value', hasText);
+        if (clearBtn) clearBtn.hidden = !hasText;
+        // 注音／拼音組字中不中斷輸入法，也不推進 history 避免 Android 返回鍵收鍵盤時清空搜尋
+        if (isSearchComposing && e.isComposing) return;
+        commitSearchInput(val);
+    });
+    searchInput.addEventListener('change', (e) => {
+        isSearchComposing = false;
+        commitSearchInput(e.target.value);
+    });
+    searchInput.addEventListener('search', (e) => {
+        isSearchComposing = false;
+        commitSearchInput(e.target.value);
+    });
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !isSearchComposing && !e.isComposing) {
+            e.preventDefault();
+            commitSearchInput(searchInput.value);
+            searchInput.blur();
+            const instant = document.getElementById('search-instant-results');
+            const target = (instant && !instant.hidden) ? instant : document.getElementById('toolbox');
+            if (target && typeof target.scrollIntoView === 'function') {
+                target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+    });
+}
+
+const searchClearBtnEl = document.getElementById('search-clear-btn');
+if (searchClearBtnEl) {
+    searchClearBtnEl.addEventListener('click', () => {
+        isSearchComposing = false;
+        searchKeyword = '';
+        if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+        }
+        updateResults();
+    });
+}
 
 function resetAllFilters() {
     selectedMoods.clear();
     isFavFilterActive = false;
     searchKeyword = "";
-    searchInput.value = "";
+    if (searchInput) searchInput.value = "";
     updateResults();
 }
 

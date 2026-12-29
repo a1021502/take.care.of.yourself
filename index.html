@@ -394,11 +394,18 @@
         <div class="sp-personal-top" id="sp-personal-top"></div>
     </section>
 
-    <div class="search-container">
-        <span class="search-icon-wrap" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.8 15.8L20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </span>
-        <input type="text" id="search-input" data-i18n-aria="aria.searchTools" aria-label="搜尋自我照顧功能" data-i18n-placeholder="home.searchPlaceholder" placeholder="搜尋：塔羅、呼吸、毛孩、迷惘...">
+    <div class="search-container" id="search-container">
+        <div class="search-input-wrap">
+            <span class="search-icon-wrap" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.8 15.8L20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <input type="search" id="search-input" enterkeyhint="search" inputmode="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-aria="aria.searchTools" aria-label="搜尋自我照顧功能" data-i18n-placeholder="home.searchPlaceholder" placeholder="搜尋：塔羅、呼吸、毛孩、焦慮...">
+            <span class="search-count-badge" id="search-count-badge" hidden></span>
+            <button type="button" class="search-clear-btn" id="search-clear-btn" hidden data-i18n-aria="home.clearFilters" aria-label="清除搜尋">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <div class="search-instant-results" id="search-instant-results" role="region" aria-live="polite" hidden></div>
     </div>
 
     <section class="triage-section">
