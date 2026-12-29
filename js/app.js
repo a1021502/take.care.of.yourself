@@ -1151,7 +1151,7 @@ function renderSearchInstantResults(filtered, keywordOnlyMatches, hiddenSet = ne
         if (relaxBtn) {
             relaxBtn.onclick = () => {
                 selectedMoods.clear();
-                isFavFilterActive = false;
+                setFavFilterActive(false);
                 updateResults();
             };
         }
@@ -1207,7 +1207,7 @@ function renderFeatures(list, hiddenCount = 0, hiddenSet = new Set()) {
             searchKeyword = '';
             if (searchInput) searchInput.value = '';
             selectedMoods.clear();
-            isFavFilterActive = false;
+            setFavFilterActive(false);
             updateResults();
         };
         const rst = toolboxEl.querySelector('#home-empty-restore-btn');
@@ -1276,8 +1276,13 @@ function toggleMood(moodId) {
     updateResults();
 }
 
+function setFavFilterActive(active) {
+    isFavFilterActive = Boolean(active);
+    SafeStorage.setJSON('safeSpaceFavFilterActive', isFavFilterActive);
+}
+
 function toggleFavFilter() {
-    isFavFilterActive = !isFavFilterActive;
+    setFavFilterActive(!isFavFilterActive);
     if (isFavFilterActive && favFabBtn) {
         window.SafeFX?.burst(favFabBtn, { count: 10, shape: 'petal', colors: ['#D67D68', '#F4DC9A', '#F4C4B8'], speed: 3.2 });
     }
@@ -1387,7 +1392,7 @@ if (searchClearBtnEl) {
 
 function resetAllFilters() {
     selectedMoods.clear();
-    isFavFilterActive = false;
+    setFavFilterActive(false);
     searchKeyword = "";
     if (searchInput) searchInput.value = "";
     updateResults();

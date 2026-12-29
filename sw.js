@@ -4,7 +4,7 @@
  * per-file caching so one flaky network hiccup never aborts offline readiness.
  */
 
-const CACHE_NAME = 'safe-space-v4.5.2';
+const CACHE_NAME = 'safe-space-v4.5.3';
 const TAROT_OFFLINE_CACHE = 'safe-space-tarot-offline-v4.5.0';
 
 const CORE_PRECACHE_URLS = [

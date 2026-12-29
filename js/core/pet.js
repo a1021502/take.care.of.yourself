@@ -6,6 +6,15 @@ let petMoveInterval;
 let isDragging = false;
 let speechTimeout;
 let lastInteractionTime = 0;
+let lastReturnGreetTime = 0;
+
+const returnWelcomeMessages = [
+    ['歡迎回來～我一直在這裡等你 <span class="kaomoji">( ˘ ³˘)♥</span>', 'Welcome back~ I was right here waiting <span class="kaomoji">( ˘ ³˘)♥</span>'],
+    ['你回來囉！剛剛辛苦了 <span class="kaomoji">( ´ ▽ ` )ﾉ</span>', 'You are back! You did well out there <span class="kaomoji">( ´ ▽ ` )ﾉ</span>'],
+    ['嘿咻～回來平安空間休息一下吧 <span class="kaomoji">(´• ω •`)</span>', 'Hey there~ come rest in Safe Space <span class="kaomoji">(´• ω •`)</span>'],
+    ['看到你回來真好 <span class="kaomoji">(❁´◡`❁)</span>', 'So glad to see you back <span class="kaomoji">(❁´◡`❁)</span>'],
+    ['慢慢來，我在這裡陪你喔 <span class="kaomoji">(つ´ω`)つ</span>', 'Take it slow, I am here with you <span class="kaomoji">(つ´ω`)つ</span>']
+];
 
 const comfortMessages = [
     ['記得喝水喔 <span class="kaomoji">( ˘ ³˘)♥</span>', 'Remember to sip some water <span class="kaomoji">( ˘ ³˘)♥</span>'],
@@ -77,9 +86,46 @@ function initPetSystem() {
 
     window.addEventListener('resize', clampPetToViewport);
     window.addEventListener('orientationchange', () => setTimeout(clampPetToViewport, 140));
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            setTimeout(() => greetPetOnReturn(), 220);
+        }
+    });
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) setTimeout(() => greetPetOnReturn(), 220);
+    });
     setupPetInteraction();
     updatePetVisibility(true);
 }
+
+function greetPetOnReturn(opts = {}) {
+    if (!petEl || !isPetActive || isDragging || document.hidden) return;
+    const calmOn = Boolean(document.body && document.body.classList.contains('calm-mode'));
+    if (calmOn) return;
+    const splashEl = document.getElementById('splash-screen');
+    if (splashEl && splashEl.style.display !== 'none' && getComputedStyle(splashEl).display !== 'none') return;
+    const activeModal = document.getElementById('active-feature-container');
+    if (activeModal && activeModal.style.display === 'flex') return;
+    const settingsEl = document.getElementById('settings-modal');
+    if (settingsEl && settingsEl.classList.contains('show')) return;
+    if (document.getElementById('safe-lock-overlay') || document.getElementById('safe-onboard-backdrop')) return;
+
+    const now = Date.now();
+    if (!opts.force && now - lastReturnGreetTime < 6000) return;
+    lastReturnGreetTime = now;
+
+    clampPetToViewport();
+    const body = petEl.querySelector('.pet-svg-body');
+    if (body) {
+        body.classList.remove('pet-shake');
+        void petEl.offsetWidth;
+        body.classList.add('pet-shake');
+    }
+    const pair = returnWelcomeMessages[Math.floor(Math.random() * returnWelcomeMessages.length)];
+    const msg = (window.SafeI18n && window.SafeI18n.isEn()) ? pair[1] : pair[0];
+    showSpeech(msg, 3600);
+}
+window.greetPetOnReturn = greetPetOnReturn;
 
 function updatePetVisibility(silent = false) {
     const calmOn = Boolean(typeof document !== 'undefined' && document.body && document.body.classList.contains('calm-mode'));

@@ -447,6 +447,9 @@ function closeFeatureModal() {
     if (window.SafePrivacyLock && typeof window.SafePrivacyLock.enforceLockAfterSos === 'function') {
         window.SafePrivacyLock.enforceLockAfterSos();
     }
+    if (typeof window.greetPetOnReturn === 'function') {
+        setTimeout(() => window.greetPetOnReturn(), 280);
+    }
 }
 
 // --- 綁定 UI 上的「關閉按鈕 (X)」與「教學按鈕 (?)」邏輯 ---

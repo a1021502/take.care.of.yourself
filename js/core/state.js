@@ -15,7 +15,7 @@ let isCalmMode = Boolean(SafeStorage.getJSON('safeSpaceCalmMode', false));
 let isSkipSplash = Boolean(SafeStorage.getJSON('safeSpaceSkipSplash', false));
 
 let selectedMoods = new Set();
-let isFavFilterActive = false;
+let isFavFilterActive = Boolean(SafeStorage.getJSON('safeSpaceFavFilterActive', false));
 let searchKeyword = "";
 
 // DOM Elements
