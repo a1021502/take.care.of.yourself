@@ -79,8 +79,9 @@
         .setting-input {
             border: 2px solid var(--border-color); background: rgba(255,255,255,0.1);
             padding: 8px 11px; border-radius: 12px;
-            font-family: inherit; font-weight: 700; color: var(--text-main);
-            width: 112px; flex-shrink: 0; text-align: right; transition: border 0.3s;
+            font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--text-main);
+            width: min(132px, 44%); min-width: 0; flex-shrink: 0; text-align: right; transition: border 0.3s;
+            box-sizing: border-box;
         }
         .setting-input:focus { border-color: var(--primary); background: var(--card-bg); }
 
@@ -150,11 +151,14 @@
             background: var(--card-bg);
             color: var(--primary-dark);
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.88rem;
             font-weight: 700;
             padding: 6px 10px;
             border-radius: 10px;
             cursor: pointer;
+            max-width: min(172px, 52%);
+            min-width: 0;
+            box-sizing: border-box;
         }
         .setting-select:focus { border-color: var(--primary); }
 
@@ -1175,7 +1179,7 @@
         .sh-room-name { font-size: 0.85rem; font-weight: 800; color: var(--text-main); }
         .sh-room-tag { font-size: 0.72rem; color: var(--text-sub); }
         .home-hidden-note {
-            grid-column: span 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+            grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
             padding: 10px 14px; border-radius: 16px;
             background: var(--card-bg); border: 1px dashed var(--border-color);
             font-size: 0.78rem; color: var(--text-sub);
@@ -1322,4 +1326,27 @@
         body.calm-mode .br-mixer-dock,
         body.calm-mode .an-popover {
             opacity: 0.78;
+        }
+
+        /* Tablet & Landscape Overlay Ergonomics */
+        @media (min-width: 640px) {
+            .settings-content { max-width: 440px; padding: 26px 28px; }
+            .safe-export-card { max-width: 500px; }
+        }
+        @media (min-width: 740px) {
+            .safe-hub-card { max-width: 640px; }
+        }
+        @media (max-height: 520px) {
+            .settings-content { max-height: 92dvh; padding: 16px 18px; }
+            .settings-header { margin-bottom: 10px; padding-bottom: 8px; }
+            .safe-export-card { max-height: 94dvh; padding: 12px 14px; gap: 7px; }
+            .safe-export-img-wrap { max-height: 46dvh; min-height: 96px; }
+            .safe-export-img-wrap img { max-height: 42dvh; }
+            .safe-lock-card { padding: 14px 16px; max-width: 320px; }
+            .safe-lock-badge { width: 42px; height: 42px; margin-bottom: 6px; }
+            .safe-lock-sub { margin-bottom: 10px; }
+            .safe-lock-pad { gap: 7px; margin-bottom: 10px; }
+            .sl-key { height: 44px; font-size: 1.05rem; }
+            .safe-hub-card { max-height: 94dvh; }
+            .safe-tour-bubble { max-height: calc(100dvh - 20px); overflow-y: auto; padding: 10px 12px; gap: 6px; }
         }

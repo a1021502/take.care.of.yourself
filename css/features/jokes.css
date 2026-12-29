@@ -825,3 +825,12 @@ body.dark-mode .jk-send-btn { color: #20251E; }
 /* v4.0 A11y Focus Glow & Touch Ergonomics */
 .jk-app button:focus-visible, .jk-app input:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; box-shadow: 0 0 0 4px rgba(122,159,110,0.22); }
 .jk-pill-btn { min-height: 36px; }
+
+@media (max-height: 520px) {
+    .jk-view { overflow-y: auto; }
+    .jk-swipe-stage { overflow: visible; justify-content: flex-start; gap: 6px; padding-bottom: 12px; }
+    .jk-deck-wrap { flex: 0 0 auto; min-height: 210px; height: 228px; width: min(96%, 400px); }
+    .jk-card-hero { min-height: 98px; flex: 1 1 46%; }
+    .jk-profile-sheet { padding: 4px 12px 9px; gap: 4px; }
+    .jk-profile-name { font-size: 1.05rem; }
+}

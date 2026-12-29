@@ -516,15 +516,21 @@ window.SafeOnboarding = (() => {
             const bRect = bubble.getBoundingClientRect();
             const bw = Math.round(bRect.width > 40 ? bRect.width : Math.min(vp.w * 0.92, 356));
             const bh = Math.round(bRect.height > 40 ? bRect.height : 190);
-            const safeTopMin = 56;
+            const safeTopMin = vp.h < 500 ? 44 : 56;
             const spaceBelow = vp.h - rect.bottom - 14;
             const spaceAbove = rect.top - safeTopMin - 12;
+            const spaceRight = vp.w - rect.right - 14;
+            const spaceLeft = rect.left - 14;
 
             let place = sess.lockedPlace;
             if (!place) {
                 if (spaceBelow >= bh) place = 'below';
                 else if (spaceAbove >= bh) place = 'above';
-                else place = spaceBelow >= spaceAbove ? 'below' : 'above';
+                else if (vp.h < 500 && vp.w >= 620 && Math.max(spaceRight, spaceLeft) >= Math.min(bw, 280)) {
+                    place = spaceRight >= spaceLeft ? 'right' : 'left';
+                } else {
+                    place = spaceBelow >= spaceAbove ? 'below' : 'above';
+                }
                 sess.lockedPlace = place;
             } else {
                 // Only re-flip if locked side genuinely lost too much space (>48px deficit)
@@ -537,11 +543,22 @@ window.SafeOnboarding = (() => {
                 }
             }
 
-            let bTop = place === 'below'
-                ? clamp(rect.bottom + 14, safeTopMin, Math.max(safeTopMin, vp.h - bh - 12))
-                : clamp(rect.top - bh - 14, safeTopMin, Math.max(safeTopMin, vp.h - bh - 12));
+            let bLeft;
+            let bTop;
             const targetCenterX = rect.left + rect.width / 2;
-            const bLeft = Math.round(clamp(targetCenterX - bw / 2, 12, Math.max(12, vp.w - bw - 12)));
+            const targetCenterY = rect.top + rect.height / 2;
+            if (place === 'right' || place === 'left') {
+                bLeft = place === 'right'
+                    ? clamp(rect.right + 14, 12, Math.max(12, vp.w - bw - 12))
+                    : clamp(rect.left - bw - 14, 12, Math.max(12, vp.w - bw - 12));
+                bTop = clamp(targetCenterY - bh / 2, safeTopMin, Math.max(safeTopMin, vp.h - bh - 10));
+            } else {
+                bTop = place === 'below'
+                    ? clamp(rect.bottom + 14, safeTopMin, Math.max(safeTopMin, vp.h - bh - 12))
+                    : clamp(rect.top - bh - 14, safeTopMin, Math.max(safeTopMin, vp.h - bh - 12));
+                bLeft = clamp(targetCenterX - bw / 2, 12, Math.max(12, vp.w - bw - 12));
+            }
+            bLeft = Math.round(bLeft);
             bTop = Math.round(bTop);
 
             const bk = `${bLeft}|${bTop}|${place}`;
@@ -550,8 +567,8 @@ window.SafeOnboarding = (() => {
                 bubble.style.left = bLeft + 'px';
                 bubble.style.top = bTop + 'px';
 
-                const overlapsTarget = !(bTop + bh <= rect.top - 4 || bTop >= rect.bottom + 4);
-                if (overlapsTarget) {
+                const overlapsTarget = !(bTop + bh <= rect.top - 4 || bTop >= rect.bottom + 4 || bLeft + bw <= rect.left - 4 || bLeft >= rect.right + 4);
+                if (overlapsTarget || place === 'left' || place === 'right') {
                     arrow.classList.add('hidden');
                 } else {
                     arrow.classList.remove('hidden');

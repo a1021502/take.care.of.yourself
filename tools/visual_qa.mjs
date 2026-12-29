@@ -209,23 +209,53 @@ try {
     })()`);
     await new Promise((r) => setTimeout(r, 350));
 
-    const homeMetrics = await cdp.evalJS(`(() => ({
-      vw: window.innerWidth,
-      sw: document.documentElement.scrollWidth,
-      hasTriage: Boolean(document.querySelector('#sp-quick-triage')),
-      triageCount: document.querySelectorAll('#sp-quick-triage .sp-triage-chip').length,
-      cardCount: document.querySelectorAll('.feature-card').length
-    }))()`);
+    const homeMetrics = await cdp.evalJS(`(() => {
+      const overlap = (a, b) => a && b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+      const cue = document.getElementById('home-scroll-explore');
+      const cr = cue ? cue.getBoundingClientRect() : null;
+      const fl = document.getElementById('home-settings-fab')?.getBoundingClientRect();
+      const fr = document.getElementById('quick-sos-btn')?.getBoundingClientRect();
+      const searchPx = parseFloat(getComputedStyle(document.getElementById('search-input')).fontSize);
+      return {
+        vw: window.innerWidth,
+        sw: document.documentElement.scrollWidth,
+        hasTriage: Boolean(document.querySelector('#sp-quick-triage')),
+        triageCount: document.querySelectorAll('#sp-quick-triage .sp-triage-chip').length,
+        cardCount: document.querySelectorAll('.feature-card').length,
+        cueVisible: Boolean(cue && cue.classList.contains('is-visible')),
+        cueOverlapFab: Boolean(cue && cue.classList.contains('is-visible') && (overlap(cr, fl) || overlap(cr, fr))),
+        searchPx
+      };
+    })()`);
     if (homeMetrics.sw > homeMetrics.vw + 2) {
       throw new Error(`Horizontal overflow on ${vp.name} Home (${vp.lang}): scrollWidth=${homeMetrics.sw} > vw=${homeMetrics.vw}`);
     }
     if (!homeMetrics.hasTriage || homeMetrics.triageCount !== 4 || homeMetrics.cardCount !== 14) {
       throw new Error(`Home structure check failed on ${vp.name}: ${JSON.stringify(homeMetrics)}`);
     }
+    if (!homeMetrics.cueVisible || homeMetrics.cueOverlapFab) {
+      throw new Error(`Home Explore-More scroll cue check failed on ${vp.name}: ${JSON.stringify(homeMetrics)}`);
+    }
+    if (homeMetrics.searchPx < 15.9) {
+      throw new Error(`iOS zoom risk on ${vp.name}: #search-input fontSize=${homeMetrics.searchPx}px < 16px`);
+    }
     if (saveShots) {
       const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(outDir, `qa_${vp.name}_${vp.lang}_home.png`), Buffer.from(shot.data, 'base64'));
     }
+
+    // Verify clicking Explore-More scrolls down & hides the cue cleanly, then scroll back to top
+    await cdp.evalJS(`document.getElementById('home-scroll-explore')?.click()`);
+    await new Promise((r) => setTimeout(r, 450));
+    const afterExplore = await cdp.evalJS(`(() => ({
+      scrollY: Math.round(window.scrollY || 0),
+      cueVisible: Boolean(document.getElementById('home-scroll-explore')?.classList.contains('is-visible'))
+    }))()`);
+    if (afterExplore.scrollY < 100 || afterExplore.cueVisible) {
+      throw new Error(`Explore-More click did not scroll/hide on ${vp.name}: ${JSON.stringify(afterExplore)}`);
+    }
+    await cdp.evalJS(`window.scrollTo(0, 0); if (window.syncHomeScrollExplore) window.syncHomeScrollExplore();`);
+    await new Promise((r) => setTimeout(r, 120));
 
     // Check Insights Modal (with Weekly Gentle Letter!)
     await cdp.evalJS(`(() => { window.SafeSanctuary.openDashboard('insights'); })()`);
@@ -260,6 +290,71 @@ try {
     }
     summary.push(`${vp.name}(${vp.lang},${vp.dark ? 'dark' : 'light'}): Home+Insights+14/14 rooms 0 overflow`);
   }
+
+  // Verify Tablet Portrait (768x1024) responsive columns + Phone Landscape (844x390) Splash & scrollable rooms
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 768, height: 1024, deviceScaleFactor: 2, mobile: true });
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
+  await new Promise((r) => setTimeout(r, 650));
+  await cdp.evalJS(`(async () => {
+    document.body.classList.remove('dark-mode');
+    if (window.dismissSplashImmediately) window.dismissSplashImmediately();
+    if (window.SafeI18n) await window.SafeI18n.loadLocale('zh-TW');
+    window.scrollTo(0, 0);
+    if (window.syncHomeScrollExplore) window.syncHomeScrollExplore();
+  })()`);
+  await new Promise((r) => setTimeout(r, 220));
+  const tabletCheck = await cdp.evalJS(`(() => {
+    const overlap = (a, b) => a && b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    const tb = document.getElementById('toolbox');
+    const mg = document.getElementById('mood-grid-container');
+    const cue = document.getElementById('home-scroll-explore');
+    const cr = cue?.getBoundingClientRect();
+    const fl = document.getElementById('home-settings-fab')?.getBoundingClientRect();
+    const fr = document.getElementById('quick-sos-btn')?.getBoundingClientRect();
+    return {
+      vw: window.innerWidth,
+      sw: document.documentElement.scrollWidth,
+      tbWidth: tb ? Math.round(tb.getBoundingClientRect().width) : 0,
+      cardCols: tb ? getComputedStyle(tb).gridTemplateColumns.split(' ').length : 0,
+      moodCols: mg ? getComputedStyle(mg).gridTemplateColumns.split(' ').length : 0,
+      cueVisible: Boolean(cue?.classList.contains('is-visible')),
+      cueOverlap: Boolean(cue?.classList.contains('is-visible') && (overlap(cr, fl) || overlap(cr, fr)))
+    };
+  })()`);
+  if (tabletCheck.sw > tabletCheck.vw + 2 || tabletCheck.cardCols !== 3 || tabletCheck.moodCols !== 6 || tabletCheck.tbWidth < 640 || !tabletCheck.cueVisible || tabletCheck.cueOverlap) {
+    throw new Error(`Tablet 768x1024 layout check failed: ${JSON.stringify(tabletCheck)}`);
+  }
+
+  // Phone Landscape (844x390): verify Splash fits without clipping & landscape rooms allow full reachability
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 2, mobile: true });
+  await cdp.evalJS(`localStorage.setItem('safeSpaceSkipSplash', 'false')`);
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
+  await new Promise((r) => setTimeout(r, 650));
+  const landSplash = await cdp.evalJS(`(() => {
+    const sc = document.querySelector('.splash-content');
+    const r = sc ? sc.getBoundingClientRect() : null;
+    return { vw: window.innerWidth, sw: document.documentElement.scrollWidth, ok: Boolean(r && r.height > 100 && r.bottom <= window.innerHeight + 6) };
+  })()`);
+  if (!landSplash.ok || landSplash.sw > landSplash.vw + 2) {
+    throw new Error(`Phone Landscape 844x390 Splash check failed: ${JSON.stringify(landSplash)}`);
+  }
+  await cdp.evalJS(`(() => { localStorage.setItem('safeSpaceSkipSplash', 'true'); if (window.dismissSplashImmediately) window.dismissSplashImmediately(); })()`);
+  await new Promise((r) => setTimeout(r, 200));
+  for (const fid of ['jokes', 'worry_jar', 'answer_book']) {
+    await cdp.evalJS(`(async () => { openFeature(featuresDB.find(f => f.id === '${fid}')); await ensureFeatureLoaded('${fid}'); })()`);
+    await new Promise((r) => setTimeout(r, 250));
+    const lm = await cdp.evalJS(`(() => {
+      const area = document.getElementById('feature-content-area');
+      const oy = area ? getComputedStyle(area).overflowY : '';
+      return { vw: window.innerWidth, sw: document.documentElement.scrollWidth, scrollable: oy === 'auto' || oy === 'scroll' || oy === 'visible' };
+    })()`);
+    if (lm.sw > lm.vw + 2 || !lm.scrollable) {
+      throw new Error(`Phone Landscape 844x390 room ${fid} failed: ${JSON.stringify(lm)}`);
+    }
+    await cdp.evalJS(`closeFeatureModal()`);
+    await new Promise((r) => setTimeout(r, 80));
+  }
+  summary.push('Tablet768(3-col/6-mood) + PhoneLand844(Splash+ScrollableRooms): PASS');
 
   // Verify Font Scale 122% accessibility mode in both zh-TW and en across Home + core features
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });

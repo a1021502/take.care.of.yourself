@@ -24,8 +24,13 @@ function clampPetToViewport() {
     const rawX = parseFloat(petEl.style.left);
     const rawY = parseFloat(petEl.style.top);
     if (Number.isNaN(rawX) || Number.isNaN(rawY)) return;
-    const clampedX = Math.min(Math.max(12, window.innerWidth - 92), Math.max(12, rawX));
-    const clampedY = Math.min(Math.max(76, window.innerHeight - 96), Math.max(76, rawY));
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const petW = petEl.offsetWidth || (vw <= 360 ? 56 : 80);
+    const bottomReserve = vh <= 520 ? 78 : 104;
+    const topMin = vh <= 520 ? 52 : 76;
+    const clampedX = Math.min(Math.max(12, vw - petW - 12), Math.max(12, rawX));
+    const clampedY = Math.min(Math.max(topMin, vh - bottomReserve), Math.max(topMin, rawY));
     petEl.style.left = Math.round(clampedX) + 'px';
     petEl.style.top = Math.round(clampedY) + 'px';
 }
@@ -45,15 +50,18 @@ function updatePetAriaLabel() {
 function initPetSystem() {
     const savedX = SafeStorage.getText('petX', '');
     const savedY = SafeStorage.getText('petY', '');
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const petW = vw <= 360 ? 56 : 80;
 
     if (savedX && savedY) {
-        const clampedX = Math.min(window.innerWidth - 92, Math.max(12, parseFloat(savedX)));
-        const clampedY = Math.min(window.innerHeight - 96, Math.max(76, parseFloat(savedY)));
-        petEl.style.left = clampedX + 'px';
-        petEl.style.top = clampedY + 'px';
+        const clampedX = Math.min(vw - petW - 10, Math.max(10, parseFloat(savedX)));
+        const clampedY = Math.min(vh - 100, Math.max(14, parseFloat(savedY)));
+        petEl.style.left = Math.round(clampedX) + 'px';
+        petEl.style.top = Math.round(clampedY) + 'px';
     } else {
-        petEl.style.left = (window.innerWidth - 96) + 'px';
-        petEl.style.top = '88px';
+        petEl.style.left = Math.round(vw - petW - (vw < 500 ? 10 : 18)) + 'px';
+        petEl.style.top = (vw < 500 ? 14 : 88) + 'px';
     }
 
     petEl.setAttribute('role', 'button');
@@ -68,6 +76,7 @@ function initPetSystem() {
     });
 
     window.addEventListener('resize', clampPetToViewport);
+    window.addEventListener('orientationchange', () => setTimeout(clampPetToViewport, 140));
     setupPetInteraction();
     updatePetVisibility(true);
 }

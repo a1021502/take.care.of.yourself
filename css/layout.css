@@ -18,7 +18,7 @@
         #search-input {
             width: 100%; padding: 15px 22px 15px 46px; border-radius: 50px;
             border: 2px solid transparent; background: var(--card-bg);
-            font-size: 0.98rem; font-family: inherit; font-weight: 700;
+            font-size: 1rem; font-family: inherit; font-weight: 700;
             color: var(--text-main);
             box-shadow: var(--shadow-soft); box-sizing: border-box;
             transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -203,7 +203,7 @@
             width: 100%; height: 100vh; height: 100dvh;
             background: var(--bg); z-index: var(--z-feature);
             display: none; flex-direction: column;
-            padding: max(10px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+            padding: max(10px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
             box-sizing: border-box;
             overflow: hidden;
             overscroll-behavior: contain;
@@ -301,7 +301,7 @@
 
         /* --- 設定齒輪（置於首頁左下角，z-index 960 低於全螢幕功能頁 1000，永不遮擋功能按鈕） --- */
         .settings-fab {
-            position: fixed; bottom: max(24px, calc(16px + env(safe-area-inset-bottom))); left: 20px; z-index: var(--z-fab);
+            position: fixed; bottom: max(24px, calc(16px + env(safe-area-inset-bottom))); left: max(20px, env(safe-area-inset-left)); z-index: var(--z-fab);
             width: 60px; height: 60px; /* 加大 */
             background: var(--card-bg);
             border-radius: 50%;
@@ -318,7 +318,7 @@
         .quick-sos-fab {
             position: fixed;
             bottom: max(24px, calc(16px + env(safe-area-inset-bottom)));
-            right: 20px;
+            right: max(20px, env(safe-area-inset-right));
             z-index: var(--z-fab);
             height: 52px;
             padding: 0 18px 0 14px;
@@ -347,6 +347,86 @@
             border-color: rgba(235, 166, 149, 0.45);
             color: #F4C4B8;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        /* --- 首頁「往下探索更多」溫柔引導膠囊 --- */
+        .home-scroll-explore {
+            position: fixed;
+            left: 50%;
+            bottom: max(22px, calc(14px + env(safe-area-inset-bottom)));
+            transform: translateX(-50%) translateY(14px);
+            z-index: var(--z-fab);
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 10px 24px 7px;
+            border-radius: 999px;
+            border: 1.4px solid rgba(122, 159, 110, 0.24);
+            background: rgba(252, 250, 247, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--primary-dark);
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(74, 58, 44, 0.14), 0 2px 6px rgba(74, 58, 44, 0.06);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.32s var(--ease-paper, ease), transform 0.32s var(--ease-paper, ease), box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .home-scroll-explore.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+        .home-scroll-explore:hover {
+            border-color: rgba(122, 159, 110, 0.5);
+            box-shadow: 0 12px 28px rgba(78, 110, 68, 0.18);
+            transform: translateX(-50%) translateY(-2px);
+        }
+        .home-scroll-explore:active {
+            transform: translateX(-50%) scale(0.96);
+        }
+        .home-scroll-explore .hse-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+        .home-scroll-explore .hse-chevron {
+            color: var(--primary-btn, var(--primary-dark));
+            animation: hseChevronBob 2.4s var(--ease-breath, ease-in-out) infinite;
+        }
+        @keyframes hseChevronBob {
+            0%, 100% { transform: translateY(0); opacity: 0.78; }
+            50% { transform: translateY(3px); opacity: 1; }
+        }
+        body.dark-mode .home-scroll-explore {
+            background: rgba(56, 53, 51, 0.94);
+            border-color: rgba(155, 197, 139, 0.32);
+            color: var(--primary-dark);
+            box-shadow: 0 10px 28px rgba(10, 8, 6, 0.45);
+        }
+        body.dark-mode .home-scroll-explore .hse-chevron { color: var(--primary); }
+        body.calm-mode .home-scroll-explore {
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+        }
+        body.calm-mode .home-scroll-explore .hse-chevron { animation: none; }
+        body.safe-tour-active .home-scroll-explore { opacity: 0 !important; pointer-events: none !important; }
+
+        /* 手機窄螢幕：將「往下探索更多」輕輕抬升至底部雙顆懸浮鈕上方，完全不重疊 */
+        @media (max-width: 559px) {
+            .home-scroll-explore {
+                bottom: max(84px, calc(74px + env(safe-area-inset-bottom)));
+                padding: 9px 22px 6px;
+            }
+            .home-scroll-explore .hse-text { font-size: 0.82rem; }
         }
 
         /* --- 功能模組按需載入過場畫面 --- */
@@ -554,20 +634,126 @@
             .sp-triage-chip { padding: 6px 8px; font-size: 0.7rem; align-items: flex-start; }
             .sp-triage-chip > span { white-space: normal; line-height: 1.25; overflow: visible; text-overflow: clip; }
             #spirit-pet { width: 56px; height: 56px; }
-            .settings-fab, .fav-fab { width: 46px; height: 46px; bottom: max(16px, env(safe-area-inset-bottom)); }
-            .settings-fab { left: 14px; }
-            .fav-fab { right: 14px; }
+            .settings-fab {
+                width: 48px; height: 48px;
+                left: max(14px, env(safe-area-inset-left));
+                bottom: max(16px, calc(12px + env(safe-area-inset-bottom)));
+            }
+            .settings-fab .gear-icon { width: 26px; height: 26px; }
+            .quick-sos-fab {
+                height: 46px; padding: 0 13px 0 11px; font-size: 0.8rem; gap: 5px;
+                right: max(14px, env(safe-area-inset-right));
+                bottom: max(16px, calc(12px + env(safe-area-inset-bottom)));
+            }
+            .home-scroll-explore {
+                bottom: max(74px, calc(66px + env(safe-area-inset-bottom)));
+                padding: 8px 18px 5px;
+            }
+            .fav-fab { width: 60px; height: 60px; }
+            .fav-text { font-size: 0.7rem; }
             .toolbox-grid { gap: 11px; }
         }
 
-        /* Spacious Desktop Sanctuary Layout (keeps warm centered rhythm without narrow 500px tunnel) */
-        @media (min-width: 900px) {
+        /* Short Landscape Phones & Split-Screen Tablets (max-height: 520px) */
+        @media (max-height: 520px) {
+            .settings-fab { width: 46px; height: 46px; bottom: max(12px, env(safe-area-inset-bottom)); left: max(14px, env(safe-area-inset-left)); }
+            .settings-fab .gear-icon { width: 24px; height: 24px; }
+            .quick-sos-fab { height: 44px; padding: 0 14px 0 11px; font-size: 0.8rem; bottom: max(12px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); }
+            .home-scroll-explore { bottom: max(12px, env(safe-area-inset-bottom)); padding: 6px 18px 4px; }
+            .home-scroll-explore .hse-text { font-size: 0.78rem; }
+            #active-feature-container {
+                padding: max(6px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+            }
+            .modal-header { min-height: 34px; margin-bottom: 0; }
+            .modal-util-btn { padding: 5px 10px; font-size: 0.76rem; }
+            .close-btn { padding: 5px 12px; font-size: 0.82rem; }
+            #feature-title-display { font-size: 1.15rem !important; margin-bottom: 3px !important; }
+            #feature-content-area {
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+            #feature-content-area > .jk-app,
+            #feature-content-area > .wj-app,
+            #feature-content-area > .cv-app,
+            #feature-content-area > .an-app,
+            #feature-content-area > .br-app,
+            #feature-content-area > .cl-app,
+            #feature-content-area > .dbt-wrapper,
+            #feature-content-area > .qt-app,
+            #feature-content-area > .tk-app,
+            #feature-content-area > .wb-app,
+            #feature-content-area > .qn-app,
+            #feature-content-area > .sos-app {
+                height: auto;
+                min-height: 100%;
+                overflow: visible;
+                padding-bottom: 12px;
+            }
+        }
+
+        /* Tablet Portrait Layout (iPad Mini / iPad Air / Android Tablets: 640px-959px) */
+        @media (min-width: 640px) {
             header,
+            .calm-mode-banner,
+            .home-letter-banner,
             .home-sanctuary-card,
             .search-container,
             .triage-section,
-            .toolbox-grid { max-width: 760px; }
+            .toolbox-grid { max-width: min(92vw, 720px); }
             .sp-triage-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            .mood-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-            .toolbox-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+            .toolbox-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        }
+
+        /* Tablet Wide (iPad 768px / iPad Air 820px+): single-row 6 moods & spacious rooms */
+        @media (min-width: 740px) {
+            .mood-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+            .mood-card { min-height: 106px; }
+            #feature-content-area > .dbt-wrapper,
+            #feature-content-area > .an-app,
+            #feature-content-area > .br-app,
+            #feature-content-area > .cl-app,
+            #feature-content-area > .cv-app,
+            #feature-content-area > .jk-app,
+            #feature-content-area > .qn-app,
+            #feature-content-area > .qt-app,
+            #feature-content-area > .sos-app,
+            #feature-content-area > .tk-app,
+            #feature-content-area > .wb-app,
+            #feature-content-area > .wj-app { max-width: 680px; }
+        }
+
+        /* Tablet Landscape & Laptop Layout (960px-1219px) */
+        @media (min-width: 960px) {
+            header,
+            .calm-mode-banner,
+            .home-letter-banner,
+            .home-sanctuary-card,
+            .search-container,
+            .triage-section,
+            .toolbox-grid { max-width: 840px; }
+            .toolbox-grid { gap: 18px; }
+            #feature-content-area > .dbt-wrapper,
+            #feature-content-area > .an-app,
+            #feature-content-area > .br-app,
+            #feature-content-area > .cl-app,
+            #feature-content-area > .cv-app,
+            #feature-content-area > .jk-app,
+            #feature-content-area > .qn-app,
+            #feature-content-area > .qt-app,
+            #feature-content-area > .sos-app,
+            #feature-content-area > .tk-app,
+            #feature-content-area > .wb-app,
+            #feature-content-area > .wj-app { max-width: 720px; }
+        }
+
+        /* Wide Desktop Sanctuary Layout (1220px+) */
+        @media (min-width: 1220px) {
+            header,
+            .calm-mode-banner,
+            .home-letter-banner,
+            .home-sanctuary-card,
+            .search-container,
+            .triage-section,
+            .toolbox-grid { max-width: 960px; }
+            .toolbox-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
         }

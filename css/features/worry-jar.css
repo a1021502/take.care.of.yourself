@@ -340,3 +340,13 @@ body.dark-mode .wj-w-pill.active {
     justify-content: space-between;
     gap: 8px;
 }
+
+@media (max-width: 360px) {
+    .wj-ctrl-row { flex-wrap: wrap; gap: 5px; }
+    .wj-btn { padding: 5px 8px; font-size: 0.68rem; }
+    .wj-jar-tab { padding: 5px 4px; font-size: 0.66rem; }
+}
+@media (max-height: 520px) {
+    .wj-jar-stage { min-height: 145px; height: 168px; flex: 0 0 auto; }
+    .wj-dock { padding: 6px 9px; gap: 5px; }
+}

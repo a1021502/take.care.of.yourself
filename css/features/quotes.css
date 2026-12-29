@@ -676,6 +676,10 @@ body.dark-mode .qt-herb-badge { color: #20251E; }
     .qt-tape-slip { padding: 8px 20px; gap: 4px; }
     .qt-quote-text { font-size: 0.92rem; min-height: 2.6em; }
 }
+@media (max-height: 520px) {
+    .qt-stage { overflow: visible; padding: 2px 0 10px; }
+    .qt-box-svg-wrap { max-width: 260px; }
+}
 
 /* v4.0 A11y Focus Glow & Touch Ergonomics */
 .qt-app button:focus-visible, .qt-app [role="button"]:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; box-shadow: 0 0 0 4px rgba(122,159,110,0.22); }

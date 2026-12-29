@@ -286,6 +286,12 @@
     .ab-container { gap: 8px; }
 }
 
+@media (max-height: 520px) {
+    .ab-book { width: 148px; height: 212px; }
+    .ab-container { gap: 6px; padding: 2px 0 8px; }
+    .ab-hint { font-size: 0.78rem; }
+}
+
 /* Dark Mode (warm espresso pages to harmonize with Greenhouse Night) */
 .dark-mode .ab-book { box-shadow: 0 0 30px rgba(24, 18, 12, 0.8), 0 0 12px rgba(201, 162, 39, 0.22); }
 .dark-mode .ab-pages { background-color: #322D29; box-shadow: inset 15px 0 20px rgba(0,0,0,0.32), 1px 1px 0 #423B35, 2px 2px 0 #423B35, 3px 3px 0 #423B35, 4px 4px 0 #423B35, 5px 5px 0 #423B35, 6px 6px 0 #423B35, 25px 25px 50px rgba(0,0,0,0.88); }
