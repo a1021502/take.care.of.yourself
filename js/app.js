@@ -1037,14 +1037,17 @@ function updateResults() {
     favFabBtn.setAttribute('aria-pressed', String(isFavFilterActive));
     syncHomeDockState();
 
-    // 篩選邏輯（支援中英文、同義異體字、心情詞彙與多詞搜尋 + 情緒安全隱藏空間過濾）
+    // 篩選邏輯（支援中英文、同義異體字、心情詞彙與多詞搜尋；搜尋時一併包含已隱藏空間並標示）
     const hiddenRooms = window.SafeSanctuary && typeof window.SafeSanctuary.getHiddenRooms === 'function'
         ? window.SafeSanctuary.getHiddenRooms()
         : [];
-    const visiblePool = featuresDB.filter((item) => !hiddenRooms.includes(item.id) || item.id === 'sos');
+    const hiddenSet = new Set(hiddenRooms);
+    const searchPool = searchKeyword === ''
+        ? featuresDB.filter((item) => !hiddenSet.has(item.id) || item.id === 'sos')
+        : featuresDB.slice();
     const keywordMatches = searchKeyword === ''
-        ? visiblePool
-        : visiblePool.filter((item) => featureMatchesQuery(item, searchKeyword));
+        ? searchPool
+        : searchPool.filter((item) => featureMatchesQuery(item, searchKeyword));
     const filtered = keywordMatches.filter((item) => {
         const itemMoodsSet = new Set(item.moods);
         const hasMoodIntersection = [...selectedMoods].some(mood => itemMoodsSet.has(mood));
@@ -1052,8 +1055,8 @@ function updateResults() {
         const matchFav = !isFavFilterActive || favorites.includes(item.id);
         return matchMood && matchFav;
     });
-    renderSearchInstantResults(filtered, keywordMatches);
-    renderFeatures(filtered, hiddenRooms.length);
+    renderSearchInstantResults(filtered, keywordMatches, hiddenSet);
+    renderFeatures(filtered, hiddenRooms.length, hiddenSet);
 }
 
 const SEARCH_CHAR_MAP = {
@@ -1109,7 +1112,7 @@ function featureMatchesQuery(item, rawQuery) {
     });
 }
 
-function renderSearchInstantResults(filtered, keywordOnlyMatches) {
+function renderSearchInstantResults(filtered, keywordOnlyMatches, hiddenSet = new Set()) {
     const box = document.getElementById('search-instant-results');
     const clearBtn = document.getElementById('search-clear-btn');
     const countBadge = document.getElementById('search-count-badge');
@@ -1157,13 +1160,17 @@ function renderSearchInstantResults(filtered, keywordOnlyMatches) {
 
     box.innerHTML = `
         <div class="sir-list">
-            ${filtered.slice(0, 6).map((f) => {
+            ${filtered.slice(0, 8).map((f) => {
                 const name = (isEn && f.nameEn) ? f.nameEn : f.name;
                 const tag = (isEn && f.tagEn) ? f.tagEn : f.tag;
-                return `<button type="button" class="sir-item" data-sir-id="${escapeHTML(f.id)}">
+                const isHiddenRoom = hiddenSet.has(f.id) && f.id !== 'sos';
+                const hiddenPill = isHiddenRoom
+                    ? `<span class="sir-hidden-pill">${isEn ? 'Hidden' : '已隱藏'}</span>`
+                    : '';
+                return `<button type="button" class="sir-item ${isHiddenRoom ? 'is-hidden-room' : ''}" data-sir-id="${escapeHTML(f.id)}">
                     <span class="sir-ico">${getFeatureIcon(f.id)}</span>
                     <span class="sir-meta">
-                        <span class="sir-name">${escapeHTML(name)}</span>
+                        <span class="sir-name-row"><span class="sir-name">${escapeHTML(name)}</span>${hiddenPill}</span>
                         <span class="sir-tag">${escapeHTML(tag)}</span>
                     </span>
                 </button>`;
@@ -1182,7 +1189,7 @@ function renderSearchInstantResults(filtered, keywordOnlyMatches) {
     });
 }
 
-function renderFeatures(list, hiddenCount = 0) {
+function renderFeatures(list, hiddenCount = 0, hiddenSet = new Set()) {
     toolboxEl.innerHTML = '';
     const isEn = window.SafeI18n && window.SafeI18n.isEn();
     if (list.length === 0) {
@@ -1209,16 +1216,17 @@ function renderFeatures(list, hiddenCount = 0) {
     }
     list.forEach((feature, idx) => {
         const isFav = favorites.includes(feature.id);
+        const isHiddenRoom = hiddenSet.has(feature.id) && feature.id !== 'sos';
         const displayName = (isEn && feature.nameEn) ? feature.nameEn : feature.name;
         const displayTag = (isEn && feature.tagEn) ? feature.tagEn : feature.tag;
         const wrap = document.createElement('div');
-        wrap.className = 'feature-card';
+        wrap.className = 'feature-card' + (isHiddenRoom ? ' is-hidden-match' : '');
         wrap.style.setProperty('--card-i', String(Math.min(idx, 14)));
         wrap.innerHTML = `
             <button type="button" class="feature-card-hit" aria-label="${escapeHTML(displayName)}: ${escapeHTML(displayTag)}">
                 <div class="card-visual">${getFeatureIcon(feature.id)}</div>
                 <div class="card-title">${displayName}</div>
-                <div class="card-tag">${displayTag}</div>
+                <div class="card-tag">${isHiddenRoom ? `<span class="sir-hidden-pill">${isEn ? 'Hidden' : '已隱藏'}</span> ` : ''}${displayTag}</div>
             </button>
             <button type="button" class="card-fav-btn ${isFav ? 'is-active' : ''}" aria-label="${isFav ? (isEn ? 'Unfavorite' : '取消收藏') : (isEn ? 'Favorite' : '加入收藏')} ${escapeHTML(displayName)}" aria-pressed="${isFav}">
                 ${isFav ? SafeIcons.svg('heartFilled', 18) : SafeIcons.svg('heart', 18)}
@@ -1299,13 +1307,32 @@ function toggleCardFav(event, id) {
 }
 
 let isSearchComposing = false;
+const ZHUYIN_ONLY_RE = /^[\u3100-\u312F\u02D9\u02CA\u02C7\u02CB\s]+$/;
+
+function scrollSearchBarToTop() {
+    const sc = document.getElementById('search-container');
+    if (!sc) return;
+    const rect = sc.getBoundingClientRect();
+    // 若搜尋列距離頂部超過 36px，平滑捲動至畫面最上方，讓鍵盤上方留出完整空間一眼看到結果
+    if (rect.top > 36 || rect.top < 0) {
+        const targetY = Math.max(0, (window.scrollY || window.pageYOffset || 0) + rect.top - 12);
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
+    }
+}
 
 function commitSearchInput(rawVal) {
-    searchKeyword = String(rawVal || '').trim();
+    // 僅移除尚未選字的注音符號，保留已成形的中文字／英文／數字（修正 Samsung / Gboard 單字組字底線狀態下不觸發搜尋）
+    const cleaned = String(rawVal || '').replace(/[\u3100-\u312F\u02D9\u02CA\u02C7\u02CB]/g, '').trim();
+    searchKeyword = cleaned;
     updateResults();
+    if (cleaned) scrollSearchBarToTop();
 }
 
 if (searchInput) {
+    searchInput.addEventListener('focus', () => {
+        setTimeout(scrollSearchBarToTop, 160);
+    });
     searchInput.addEventListener('compositionstart', () => {
         isSearchComposing = true;
     });
@@ -1319,8 +1346,8 @@ if (searchInput) {
         const hasText = val.trim().length > 0;
         searchInput.classList.toggle('has-value', hasText);
         if (clearBtn) clearBtn.hidden = !hasText;
-        // 注音／拼音組字中不中斷輸入法，也不推進 history 避免 Android 返回鍵收鍵盤時清空搜尋
-        if (isSearchComposing && e.isComposing) return;
+        // 若整個字串只是尚未選字的純注音（如 ㄎㄚˇ），先等待選字；若已出現中文字（如「卡」）即使仍在底線組字中仍立即搜尋
+        if (hasText && ZHUYIN_ONLY_RE.test(val)) return;
         commitSearchInput(val);
     });
     searchInput.addEventListener('change', (e) => {

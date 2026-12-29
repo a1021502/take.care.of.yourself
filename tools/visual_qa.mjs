@@ -252,26 +252,36 @@ try {
     })()`);
     await new Promise((r) => setTimeout(r, 120));
 
-    // Verify Mobile Search (mood word, variant char, instant results above keyboard, clear button)
-    const searchProbe = vp.lang === 'en' ? 'anxious' : '塔羅牌';
+    // Verify Mobile Search (hidden room still searchable with badge + instant results visible above keyboard + clear button)
+    const searchProbe = vp.lang === 'en' ? 'tarot' : '卡';
     await cdp.evalJS(`(() => {
+      localStorage.setItem('safeSpaceHiddenRoomsV1', JSON.stringify(['tarot', 'dbt_cards']));
       const inp = document.getElementById('search-input');
       inp.value = ${JSON.stringify(searchProbe)};
       inp.dispatchEvent(new Event('input', { bubbles: true }));
     })()`);
-    await new Promise((r) => setTimeout(r, 140));
-    const searchCheck = await cdp.evalJS(`(() => ({
-      vw: window.innerWidth,
-      sw: document.documentElement.scrollWidth,
-      instantVisible: !document.getElementById('search-instant-results')?.hidden,
-      instantCount: document.querySelectorAll('#search-instant-results .sir-item').length,
-      clearVisible: !document.getElementById('search-clear-btn')?.hidden,
-      cardCount: document.querySelectorAll('.feature-card').length
-    }))()`);
-    if (searchCheck.sw > searchCheck.vw + 2 || !searchCheck.instantVisible || searchCheck.instantCount < 1 || !searchCheck.clearVisible || searchCheck.cardCount < 1) {
+    await new Promise((r) => setTimeout(r, 180));
+    const searchCheck = await cdp.evalJS(`(() => {
+      const box = document.getElementById('search-instant-results');
+      const br = box ? box.getBoundingClientRect() : null;
+      return {
+        vw: window.innerWidth,
+        sw: document.documentElement.scrollWidth,
+        instantVisible: Boolean(box && !box.hidden),
+        instantCount: document.querySelectorAll('#search-instant-results .sir-item').length,
+        hasHiddenBadge: Boolean(document.querySelector('#search-instant-results .sir-hidden-pill')),
+        aboveFold: Boolean(br && br.top >= 0 && br.top < window.innerHeight * 0.55),
+        clearVisible: !document.getElementById('search-clear-btn')?.hidden,
+        cardCount: document.querySelectorAll('.feature-card').length
+      };
+    })()`);
+    if (searchCheck.sw > searchCheck.vw + 2 || !searchCheck.instantVisible || searchCheck.instantCount < 1 || !searchCheck.hasHiddenBadge || !searchCheck.aboveFold || !searchCheck.clearVisible || searchCheck.cardCount < 1) {
       throw new Error(`Mobile search check failed on ${vp.name} (${searchProbe}): ${JSON.stringify(searchCheck)}`);
     }
-    await cdp.evalJS(`document.getElementById('search-clear-btn')?.click()`);
+    await cdp.evalJS(`(() => {
+      localStorage.removeItem('safeSpaceHiddenRoomsV1');
+      document.getElementById('search-clear-btn')?.click();
+    })()`);
     await new Promise((r) => setTimeout(r, 100));
     if (saveShots) {
       const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });

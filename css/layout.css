@@ -117,7 +117,7 @@
         html[data-font-scale="122"] .hd-sep { display: none; }
 
         /* --- 搜尋欄 --- */
-        .search-container { width: 100%; max-width: 500px; margin-bottom: 24px; position: relative; z-index: 3; }
+        .search-container { width: 100%; max-width: 500px; margin-bottom: 24px; position: relative; z-index: 3; scroll-margin-top: 12px; }
         .search-input-wrap { position: relative; width: 100%; display: flex; align-items: center; }
         .search-icon-wrap {
             position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
@@ -165,6 +165,9 @@
             box-shadow: var(--shadow-soft);
             display: flex; flex-direction: column; gap: 6px;
             box-sizing: border-box; width: 100%;
+            max-height: min(44dvh, 320px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
         .search-instant-results[hidden] { display: none; }
         .sir-list {
@@ -186,7 +189,15 @@
         .sir-ico { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
         .sir-ico svg { width: 30px; height: 30px; }
         .sir-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+        .sir-name-row { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
         .sir-name { font-size: 0.84rem; font-weight: 800; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sir-hidden-pill {
+            flex-shrink: 0; padding: 1px 6px; border-radius: 999px;
+            background: rgba(154, 123, 163, 0.16); color: var(--text-sub);
+            font-size: 0.64rem; font-weight: 800; line-height: 1.35;
+        }
+        .sir-item.is-hidden-room { border-style: dashed; }
+        .feature-card.is-hidden-match { border: 1.5px dashed rgba(154, 123, 163, 0.45); }
         .sir-tag { font-size: 0.7rem; font-weight: 700; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .sir-empty {
             display: flex; flex-direction: column; align-items: center; gap: 8px;
