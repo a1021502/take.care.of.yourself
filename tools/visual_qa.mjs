@@ -210,11 +210,6 @@ try {
     await new Promise((r) => setTimeout(r, 350));
 
     const homeMetrics = await cdp.evalJS(`(() => {
-      const overlap = (a, b) => a && b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
-      const cue = document.getElementById('home-scroll-explore');
-      const cr = cue ? cue.getBoundingClientRect() : null;
-      const fl = document.getElementById('home-settings-fab')?.getBoundingClientRect();
-      const fr = document.getElementById('quick-sos-btn')?.getBoundingClientRect();
       const searchPx = parseFloat(getComputedStyle(document.getElementById('search-input')).fontSize);
       return {
         vw: window.innerWidth,
@@ -222,19 +217,15 @@ try {
         hasTriage: Boolean(document.querySelector('#sp-quick-triage')),
         triageCount: document.querySelectorAll('#sp-quick-triage .sp-triage-chip').length,
         cardCount: document.querySelectorAll('.feature-card').length,
-        cueVisible: Boolean(cue && cue.classList.contains('is-visible')),
-        cueOverlapFab: Boolean(cue && cue.classList.contains('is-visible') && (overlap(cr, fl) || overlap(cr, fr))),
+        hasExploreCue: Boolean(document.getElementById('home-scroll-explore')),
         searchPx
       };
     })()`);
     if (homeMetrics.sw > homeMetrics.vw + 2) {
       throw new Error(`Horizontal overflow on ${vp.name} Home (${vp.lang}): scrollWidth=${homeMetrics.sw} > vw=${homeMetrics.vw}`);
     }
-    if (!homeMetrics.hasTriage || homeMetrics.triageCount !== 4 || homeMetrics.cardCount !== 14) {
+    if (!homeMetrics.hasTriage || homeMetrics.triageCount !== 4 || homeMetrics.cardCount !== 14 || homeMetrics.hasExploreCue) {
       throw new Error(`Home structure check failed on ${vp.name}: ${JSON.stringify(homeMetrics)}`);
-    }
-    if (!homeMetrics.cueVisible || homeMetrics.cueOverlapFab) {
-      throw new Error(`Home Explore-More scroll cue check failed on ${vp.name}: ${JSON.stringify(homeMetrics)}`);
     }
     if (homeMetrics.searchPx < 15.9) {
       throw new Error(`iOS zoom risk on ${vp.name}: #search-input fontSize=${homeMetrics.searchPx}px < 16px`);
@@ -243,19 +234,6 @@ try {
       const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(outDir, `qa_${vp.name}_${vp.lang}_home.png`), Buffer.from(shot.data, 'base64'));
     }
-
-    // Verify clicking Explore-More scrolls down & hides the cue cleanly, then scroll back to top
-    await cdp.evalJS(`document.getElementById('home-scroll-explore')?.click()`);
-    await new Promise((r) => setTimeout(r, 450));
-    const afterExplore = await cdp.evalJS(`(() => ({
-      scrollY: Math.round(window.scrollY || 0),
-      cueVisible: Boolean(document.getElementById('home-scroll-explore')?.classList.contains('is-visible'))
-    }))()`);
-    if (afterExplore.scrollY < 100 || afterExplore.cueVisible) {
-      throw new Error(`Explore-More click did not scroll/hide on ${vp.name}: ${JSON.stringify(afterExplore)}`);
-    }
-    await cdp.evalJS(`window.scrollTo(0, 0); if (window.syncHomeScrollExplore) window.syncHomeScrollExplore();`);
-    await new Promise((r) => setTimeout(r, 120));
 
     // Check Insights Modal (with Weekly Gentle Letter!)
     await cdp.evalJS(`(() => { window.SafeSanctuary.openDashboard('insights'); })()`);
@@ -300,28 +278,20 @@ try {
     if (window.dismissSplashImmediately) window.dismissSplashImmediately();
     if (window.SafeI18n) await window.SafeI18n.loadLocale('zh-TW');
     window.scrollTo(0, 0);
-    if (window.syncHomeScrollExplore) window.syncHomeScrollExplore();
   })()`);
   await new Promise((r) => setTimeout(r, 220));
   const tabletCheck = await cdp.evalJS(`(() => {
-    const overlap = (a, b) => a && b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
     const tb = document.getElementById('toolbox');
     const mg = document.getElementById('mood-grid-container');
-    const cue = document.getElementById('home-scroll-explore');
-    const cr = cue?.getBoundingClientRect();
-    const fl = document.getElementById('home-settings-fab')?.getBoundingClientRect();
-    const fr = document.getElementById('quick-sos-btn')?.getBoundingClientRect();
     return {
       vw: window.innerWidth,
       sw: document.documentElement.scrollWidth,
       tbWidth: tb ? Math.round(tb.getBoundingClientRect().width) : 0,
       cardCols: tb ? getComputedStyle(tb).gridTemplateColumns.split(' ').length : 0,
-      moodCols: mg ? getComputedStyle(mg).gridTemplateColumns.split(' ').length : 0,
-      cueVisible: Boolean(cue?.classList.contains('is-visible')),
-      cueOverlap: Boolean(cue?.classList.contains('is-visible') && (overlap(cr, fl) || overlap(cr, fr)))
+      moodCols: mg ? getComputedStyle(mg).gridTemplateColumns.split(' ').length : 0
     };
   })()`);
-  if (tabletCheck.sw > tabletCheck.vw + 2 || tabletCheck.cardCols !== 3 || tabletCheck.moodCols !== 6 || tabletCheck.tbWidth < 640 || !tabletCheck.cueVisible || tabletCheck.cueOverlap) {
+  if (tabletCheck.sw > tabletCheck.vw + 2 || tabletCheck.cardCols !== 3 || tabletCheck.moodCols !== 6 || tabletCheck.tbWidth < 640) {
     throw new Error(`Tablet 768x1024 layout check failed: ${JSON.stringify(tabletCheck)}`);
   }
 

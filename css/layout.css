@@ -349,86 +349,6 @@
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
-        /* --- 首頁「往下探索更多」溫柔引導膠囊 --- */
-        .home-scroll-explore {
-            position: fixed;
-            left: 50%;
-            bottom: max(22px, calc(14px + env(safe-area-inset-bottom)));
-            transform: translateX(-50%) translateY(14px);
-            z-index: var(--z-fab);
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            padding: 10px 24px 7px;
-            border-radius: 999px;
-            border: 1.4px solid rgba(122, 159, 110, 0.24);
-            background: rgba(252, 250, 247, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            color: var(--primary-dark);
-            font-family: inherit;
-            cursor: pointer;
-            box-shadow: 0 10px 26px rgba(74, 58, 44, 0.14), 0 2px 6px rgba(74, 58, 44, 0.06);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.32s var(--ease-paper, ease), transform 0.32s var(--ease-paper, ease), box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .home-scroll-explore.is-visible {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateX(-50%) translateY(0);
-        }
-        .home-scroll-explore:hover {
-            border-color: rgba(122, 159, 110, 0.5);
-            box-shadow: 0 12px 28px rgba(78, 110, 68, 0.18);
-            transform: translateX(-50%) translateY(-2px);
-        }
-        .home-scroll-explore:active {
-            transform: translateX(-50%) scale(0.96);
-        }
-        .home-scroll-explore .hse-text {
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            line-height: 1.25;
-            white-space: nowrap;
-        }
-        .home-scroll-explore .hse-chevron {
-            color: var(--primary-btn, var(--primary-dark));
-            animation: hseChevronBob 2.4s var(--ease-breath, ease-in-out) infinite;
-        }
-        @keyframes hseChevronBob {
-            0%, 100% { transform: translateY(0); opacity: 0.78; }
-            50% { transform: translateY(3px); opacity: 1; }
-        }
-        body.dark-mode .home-scroll-explore {
-            background: rgba(56, 53, 51, 0.94);
-            border-color: rgba(155, 197, 139, 0.32);
-            color: var(--primary-dark);
-            box-shadow: 0 10px 28px rgba(10, 8, 6, 0.45);
-        }
-        body.dark-mode .home-scroll-explore .hse-chevron { color: var(--primary); }
-        body.calm-mode .home-scroll-explore {
-            box-shadow: none;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-        }
-        body.calm-mode .home-scroll-explore .hse-chevron { animation: none; }
-        body.safe-tour-active .home-scroll-explore { opacity: 0 !important; pointer-events: none !important; }
-
-        /* 手機窄螢幕：將「往下探索更多」輕輕抬升至底部雙顆懸浮鈕上方，完全不重疊 */
-        @media (max-width: 559px) {
-            .home-scroll-explore {
-                bottom: max(84px, calc(74px + env(safe-area-inset-bottom)));
-                padding: 9px 22px 6px;
-            }
-            .home-scroll-explore .hse-text { font-size: 0.82rem; }
-        }
-
         /* --- 功能模組按需載入過場畫面 --- */
         .feature-loading-state {
             flex: 1 1 auto;
@@ -645,10 +565,6 @@
                 right: max(14px, env(safe-area-inset-right));
                 bottom: max(16px, calc(12px + env(safe-area-inset-bottom)));
             }
-            .home-scroll-explore {
-                bottom: max(74px, calc(66px + env(safe-area-inset-bottom)));
-                padding: 8px 18px 5px;
-            }
             .fav-fab { width: 60px; height: 60px; }
             .fav-text { font-size: 0.7rem; }
             .toolbox-grid { gap: 11px; }
@@ -659,8 +575,6 @@
             .settings-fab { width: 46px; height: 46px; bottom: max(12px, env(safe-area-inset-bottom)); left: max(14px, env(safe-area-inset-left)); }
             .settings-fab .gear-icon { width: 24px; height: 24px; }
             .quick-sos-fab { height: 44px; padding: 0 14px 0 11px; font-size: 0.8rem; bottom: max(12px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); }
-            .home-scroll-explore { bottom: max(12px, env(safe-area-inset-bottom)); padding: 6px 18px 4px; }
-            .home-scroll-explore .hse-text { font-size: 0.78rem; }
             #active-feature-container {
                 padding: max(6px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
             }

@@ -275,7 +275,6 @@ function openFeature(feature) {
 
     featureTitle.innerText = getLocalizedFeatureName(feature);
     modal.dataset.featureId = feature.id;
-    if (typeof window.syncHomeScrollExplore === 'function') window.syncHomeScrollExplore();
 
     // 清理上一個功能留下的生命週期資源
     if (typeof window.currentFeatureCleanup === 'function') {
@@ -443,7 +442,6 @@ function closeFeatureModal() {
     document.body.style.height = '';
     document.body.style.touchAction = 'auto';
     window.scrollTo(0, savedHomeScrollY);
-    if (typeof window.syncHomeScrollExplore === 'function') requestAnimationFrame(() => window.syncHomeScrollExplore());
     if (typeof window.updateDueFutureLettersBanner === 'function') window.updateDueFutureLettersBanner();
     if (window.SafeSanctuary && typeof window.SafeSanctuary.renderHomePulse === 'function') window.SafeSanctuary.renderHomePulse();
     if (window.SafePrivacyLock && typeof window.SafePrivacyLock.enforceLockAfterSos === 'function') {

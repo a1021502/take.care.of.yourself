@@ -20,7 +20,6 @@
   "home.triageCompany": "Cozy · Dough Pet",
   "home.calmBanner": "Low-Anxiety Calm UI active · motion & clutter paused",
   "home.calmExit": "Standard UI",
-  "home.exploreMore": "Explore More",
   "settings.title": "Settings",
   "settings.profileSection": "Profile",
   "settings.nickname": "Your Name",
@@ -82,6 +81,5 @@
   "aria.favFilter": "Show saved favorite tools only",
   "aria.featureGuide": "Open interactive feature guide",
   "aria.sanctuaryCard": "Today's Sanctuary Pulse",
-  "aria.quickTriage": "One-tap grounding shortcuts",
-  "aria.exploreMore": "Scroll down to explore more self-care rooms"
+  "aria.quickTriage": "One-tap grounding shortcuts"
 }

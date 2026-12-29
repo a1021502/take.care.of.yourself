@@ -25,34 +25,8 @@ function dismissSplashImmediately() {
         splashScreen.style.pointerEvents = 'none';
     }
     document.body.style.overflow = 'auto';
-    if (typeof window.syncHomeScrollExplore === 'function') {
-        window.syncHomeScrollExplore();
-        requestAnimationFrame(() => window.syncHomeScrollExplore());
-    }
 }
 window.dismissSplashImmediately = dismissSplashImmediately;
-
-function syncHomeScrollExplore() {
-    const btn = document.getElementById('home-scroll-explore');
-    if (!btn) return;
-    const activeFeature = document.getElementById('active-feature-container');
-    const featureOpen = Boolean(activeFeature && activeFeature.style.display === 'flex');
-    const settingsOpen = Boolean(settingsModal && settingsModal.classList.contains('show'));
-    const lockOpen = Boolean(document.getElementById('safe-lock-overlay'));
-    if (!splashDismissed || featureOpen || settingsOpen || lockOpen) {
-        btn.classList.remove('is-visible');
-        return;
-    }
-    const tb = document.getElementById('toolbox');
-    const vh = window.innerHeight || 700;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const docH = document.documentElement.scrollHeight || 0;
-    const remainingBelow = docH - (scrollY + vh);
-    const tbTop = tb ? tb.getBoundingClientRect().top : vh;
-    const hasMoreBelow = remainingBelow > 180 && tbTop > Math.min(vh * 0.48, 360) && scrollY < 160;
-    btn.classList.toggle('is-visible', hasMoreBelow);
-}
-window.syncHomeScrollExplore = syncHomeScrollExplore;
 
 function armFirstGestureAudio() {
     const unlock = () => {
@@ -252,21 +226,6 @@ function initApp() {
     bindClick('fav-fab-wrap', toggleFavFilter);
     bindClick('home-open-insights-btn', () => window.SafeSanctuary?.openDashboard('insights'));
     bindClick('home-open-therapy-btn', () => window.SafeSanctuary?.openDashboard('therapy'));
-    const scrollExploreBtn = document.getElementById('home-scroll-explore');
-    if (scrollExploreBtn) {
-        scrollExploreBtn.addEventListener('click', () => {
-            const tb = document.getElementById('toolbox');
-            if (!tb) return;
-            window.SafeFX?.ripple(scrollExploreBtn, '#7A9F6E', 64);
-            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const top = Math.max(0, tb.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 24);
-            window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
-            scrollExploreBtn.classList.remove('is-visible');
-        });
-    }
-    window.addEventListener('scroll', syncHomeScrollExplore, { passive: true });
-    window.addEventListener('resize', syncHomeScrollExplore);
-    window.addEventListener('orientationchange', () => setTimeout(syncHomeScrollExplore, 140));
     document.querySelectorAll('#sp-quick-triage [data-triage-go]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const fid = btn.dataset.triageGo;
@@ -359,7 +318,6 @@ function initApp() {
             setTimeout(() => {
                 splashScreen.style.display = 'none';
                 document.body.style.overflow = 'auto';
-                syncHomeScrollExplore();
                 scheduleHomeTour(180);
             }, 520);
 
@@ -907,7 +865,6 @@ function closeSettingsModalSafe() {
     clearTimeout(settingsCloseTimer);
     if (releaseSettingsTrap) { releaseSettingsTrap(); releaseSettingsTrap = null; }
     settingsModal.classList.remove('show');
-    if (typeof window.syncHomeScrollExplore === 'function') requestAnimationFrame(() => window.syncHomeScrollExplore());
     settingsCloseTimer = setTimeout(() => {
         if (!settingsModal.classList.contains('show')) settingsModal.style.display = 'none';
     }, 300);
@@ -925,7 +882,6 @@ function openSettings() {
     settingsModal.style.display = 'flex';
     void settingsModal.offsetWidth;
     settingsModal.classList.add('show');
-    if (typeof window.syncHomeScrollExplore === 'function') window.syncHomeScrollExplore();
     if (releaseSettingsTrap) releaseSettingsTrap();
     releaseSettingsTrap = window.SafeUI?.trapFocus ? window.SafeUI.trapFocus(settingsModal) : null;
     // 推入歷史紀錄以支援返回鍵關閉（file:// 與 content:// 降級保護）
@@ -1029,8 +985,6 @@ function updateResults() {
         return matchKeyword && matchMood && matchFav;
     });
     renderFeatures(filtered, hiddenRooms.length);
-    syncHomeScrollExplore();
-    requestAnimationFrame(() => syncHomeScrollExplore());
 }
 
 function renderFeatures(list, hiddenCount = 0) {
